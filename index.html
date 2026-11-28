@@ -648,6 +648,860 @@ dialog::backdrop {
 
   </section>
 
+<style>
+/* ANAY MAKERS LAB — LUXURY EXPANSION */
+
+.luxury-section {
+  padding: 100px 7%;
+  background: #101216;
+  color: white;
+  border-top: 1px solid #e8c47740;
+  scroll-margin-top: 170px;
+}
+
+.luxury-section h2 {
+  font-size: clamp(32px, 5vw, 60px);
+  letter-spacing: -1.5px;
+  margin: 18px 0 25px;
+}
+
+.luxury-section p {
+  color: #bfc0c5;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.luxury-label {
+  color: #e8c477;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.gold-line {
+  width: 80px;
+  height: 3px;
+  background: #e8c477;
+  margin: 25px 0;
+}
+
+.luxury-inner {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.luxury-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.luxury-card {
+  background: linear-gradient(145deg, #24262d, #15171c);
+  padding: 30px;
+  border: 1px solid #e8c47725;
+  border-radius: 12px;
+  transition: transform .3s, border-color .3s;
+}
+
+.luxury-card:hover {
+  transform: translateY(-8px);
+  border-color: #e8c477;
+}
+
+.luxury-card h3 {
+  color: #e8c477;
+  font-size: 23px;
+}
+
+.luxury-icon {
+  font-size: 40px;
+}
+
+.luxury-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.luxury-image {
+  width: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.luxury-center {
+  text-align: center;
+}
+
+.luxury-center p {
+  max-width: 750px;
+  margin: 20px auto;
+}
+
+.luxury-center .gold-line {
+  margin: 25px auto;
+}
+
+.luxury-button {
+  display: inline-block;
+  background: #e8c477;
+  color: #111318;
+  padding: 16px 28px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.luxury-outline {
+  display: inline-block;
+  border: 1px solid #e8c477;
+  color: #e8c477;
+  padding: 15px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.luxury-outline:hover {
+  background: #e8c477;
+  color: black;
+}
+
+.cinematic {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 75% 50%,
+    #4c3820,
+    #101216 65%
+  );
+}
+
+#showcaseImage {
+  transform: scale(.75);
+  will-change: transform;
+}
+
+.luxury-number {
+  color: #e8c477;
+  font-size: 45px;
+  font-weight: bold;
+}
+
+.luxury-faq details {
+  border-bottom: 1px solid #e8c47735;
+  padding: 24px 0;
+}
+
+.luxury-faq summary {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.luxury-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.luxury-links a {
+  color: #e8c477;
+  text-decoration: none;
+}
+
+.luxury-links a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background-size: 180% 180%;
+  animation: luxuryFlow 12s ease infinite;
+}
+
+@keyframes luxuryFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Replace the plain About section with the luxury version */
+
+.about {
+  background: #101216;
+  color: white;
+  padding: 100px 7%;
+  border-top: 1px solid #e8c47740;
+  scroll-margin-top: 170px;
+}
+
+.about h2 {
+  font-size: clamp(32px, 5vw, 60px);
+}
+
+.about p {
+  color: #bfc0c5;
+  font-size: 18px;
+}
+
+.about .eyebrow {
+  color: #e8c477 !important;
+}
+
+@media (max-width: 1000px) {
+  .luxury-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .luxury-split {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .luxury-section {
+    padding: 65px 6%;
+  }
+
+  .luxury-grid,
+  .luxury-split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+
+  .cinematic {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #showcaseImage {
+    transform: none !important;
+  }
+
+  .hero {
+    animation: none;
+  }
+}
+</style>
+
+<!-- INTERESTS AND INNOVATION -->
+
+<section class="luxury-section" id="interests">
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      WHAT WE LOVE / 01
+    </div>
+
+    <h2>Interests &amp; Innovation.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Exploring the technology, creativity and
+      engineering that inspire our next big idea.
+    </p>
+
+    <div class="luxury-grid">
+
+      <article class="luxury-card">
+        <div class="luxury-icon">🏎️</div>
+        <h3>Automobiles</h3>
+        <p>
+          Exploring automotive design, performance,
+          engineering and the future of transportation.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">💻</div>
+        <h3>Technology</h3>
+        <p>
+          Discovering computers, programming,
+          robotics and future innovations.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">⚙️</div>
+        <h3>3D Design</h3>
+        <p>
+          Transforming digital ideas into physical
+          creations through 3D modeling and printing.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">🚀</div>
+        <h3>Entrepreneurship</h3>
+        <p>
+          Building creative projects, learning
+          business and turning ideas into reality.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CINEMATIC ELEPHANT SHOWCASE -->
+
+<section
+  class="luxury-section cinematic"
+  id="showcase">
+
+  <div class="luxury-inner luxury-split">
+
+    <div>
+      <div class="luxury-label">
+        FEATURED CREATION / 02
+      </div>
+
+      <h2>Small object.<br>Big imagination.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Meet our colorful Elephant Planter.
+        A creative addition to desks, shelves
+        and small plant collections.
+      </p>
+
+      <p style="color:#e8c477;font-size:36px;font-weight:bold">
+        $10.00
+      </p>
+
+      <button onclick="showDetail('elephant')">
+        Explore Product
+      </button>
+
+      <button
+        onclick="add('elephant')"
+        style="margin-top:10px">
+        Add to Cart
+      </button>
+    </div>
+
+    <div>
+      <img
+        id="showcaseImage"
+        class="luxury-image"
+        src="Photoroom_20261124_131804.JPG"
+        alt="Colorful elephant planter"
+        loading="lazy">
+
+      <p style="text-align:center;letter-spacing:3px;font-size:12px">
+        MAKERS LAB / RAINBOW EDITION
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESIGN PHILOSOPHY -->
+
+<section class="luxury-section" id="design">
+
+  <div class="luxury-inner luxury-split">
+
+    <img
+      class="luxury-image"
+      src="IMG_2575.jpeg"
+      alt="Anay Makers Lab phone stand"
+      loading="lazy">
+
+    <div>
+
+      <div class="luxury-label">
+        DESIGNED WITH PURPOSE / 03
+      </div>
+
+      <h2>Creativity meets functionality.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Great ideas can start with something simple.
+        From useful phone stands to creative decorations,
+        we explore how design can improve everyday objects.
+      </p>
+
+      <p>
+        Every project is an opportunity to experiment,
+        learn and develop something new.
+      </p>
+
+      <a class="luxury-button" href="#shop">
+        Discover Our Products
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CUSTOM PRINTING -->
+
+<section
+  class="luxury-section luxury-center"
+  id="custom">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      YOUR IMAGINATION / 04
+    </div>
+
+    <h2>Have an idea?<br>Let's create something.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Looking for a special color, a creative gift
+      or a unique 3D-printed design?
+      Custom projects are subject to design,
+      material and production availability.
+    </p>
+
+    <div class="luxury-grid">
+
+      <div class="luxury-card">
+        <div class="luxury-icon">🎨</div>
+        <h3>Custom Colors</h3>
+        <p>Request your preferred color.</p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-icon">🎁</div>
+        <h3>Creative Gifts</h3>
+        <p>Explore personalized gift ideas.</p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-icon">📐</div>
+        <h3>Unique Designs</h3>
+        <p>Discuss a new design concept.</p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-icon">💡</div>
+        <h3>New Ideas</h3>
+        <p>Explore what could be created.</p>
+      </div>
+
+    </div>
+
+    <a class="luxury-button" href="#contact">
+      Custom Print Requests
+    </a>
+
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+
+<section
+  class="luxury-section luxury-center"
+  id="youtube"
+  style="background:radial-gradient(ellipse at center,#352020,#101216 70%)">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      WATCH &amp; EXPLORE / 05
+    </div>
+
+    <div style="font-size:65px;color:#ff4545;margin-top:25px">
+      ▶
+    </div>
+
+    <h2>Beyond the Workshop.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Explore videos, gaming, creative projects
+      and more on our YouTube channel.
+    </p>
+
+    <a
+      class="luxury-button"
+      href="https://www.youtube.com/@Bigbroisthegoat"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="background:#ff3333;color:white">
+
+      Visit YouTube Channel
+
+    </a>
+
+  </div>
+</section>
+
+<!-- HOW ORDERING WORKS -->
+
+<section class="luxury-section" id="ordering">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      SIMPLE &amp; EASY / 06
+    </div>
+
+    <h2>How Ordering Works.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      From discovering your favorite product
+      to confirming your order request.
+    </p>
+
+    <div class="luxury-grid">
+
+      <div class="luxury-card">
+        <div class="luxury-number">01</div>
+        <h3>Choose</h3>
+        <p>
+          Browse the collection and select
+          your favorite products.
+        </p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-number">02</div>
+        <h3>Add to Cart</h3>
+        <p>
+          Select colors and quantities,
+          then review your shopping cart.
+        </p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-number">03</div>
+        <h3>Confirm</h3>
+        <p>
+          Prepare an order request and confirm
+          availability and final pricing.
+        </p>
+      </div>
+
+      <div class="luxury-card">
+        <div class="luxury-number">04</div>
+        <h3>Production</h3>
+        <p>
+          Production and delivery arrangements
+          are confirmed before the order proceeds.
+        </p>
+      </div>
+
+    </div>
+
+    <a class="luxury-button" href="#shop">
+      Start Shopping
+    </a>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="luxury-section" id="why">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      THE MAKERS LAB DIFFERENCE / 07
+    </div>
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="gold-line"></div>
+
+    <div class="luxury-grid">
+
+      <article class="luxury-card">
+        <div class="luxury-icon">✦</div>
+        <h3>Made with Care</h3>
+        <p>
+          A focus on thoughtful design,
+          creativity and attention to detail.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">🌈</div>
+        <h3>Color Options</h3>
+        <p>
+          Explore available colors
+          for selected products.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">💡</div>
+        <h3>Creative Ideas</h3>
+        <p>
+          Discover interesting designs
+          and everyday accessories.
+        </p>
+      </article>
+
+      <article class="luxury-card">
+        <div class="luxury-icon">🛒</div>
+        <h3>Easy Shopping</h3>
+        <p>
+          Search, browse, compare prices
+          and prepare your order request.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+
+<section
+  class="luxury-section luxury-faq"
+  id="faq">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      CUSTOMER INFORMATION / 08
+    </div>
+
+    <h2>Frequently Asked Questions.</h2>
+
+    <div class="gold-line"></div>
+
+    <details>
+      <summary>What are your products made from?</summary>
+      <p>
+        Our products are created using 3D printing.
+        Material details can be confirmed for
+        individual products before ordering.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I request a different color?</summary>
+      <p>
+        Yes. Selected products include a custom
+        color request option. Availability must
+        be confirmed before ordering.
+      </p>
+    </details>
+
+    <details>
+      <summary>How do I place an order?</summary>
+      <p>
+        Add products to your shopping cart,
+        review the quantities and select
+        Proceed to Order Request.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I pay directly on this website?</summary>
+      <p>
+        Not currently. The website prepares
+        order requests and does not collect payments.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do you offer custom 3D printing?</summary>
+      <p>
+        Custom design ideas can be considered
+        depending on materials, design requirements
+        and production availability.
+      </p>
+    </details>
+
+    <details>
+      <summary>How long does production take?</summary>
+      <p>
+        Production time depends on the product,
+        quantity and available materials.
+        Timing is confirmed before ordering.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do you offer delivery?</summary>
+      <p>
+        Delivery or pickup arrangements must
+        be confirmed individually before ordering.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section
+  class="luxury-section luxury-center"
+  id="contact">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      GET IN TOUCH / 09
+    </div>
+
+    <h2>Let's Connect.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Have a question about a product,
+      a custom design or an order request?
+    </p>
+
+    <p>
+      Our business contact information
+      will be available once configured.
+    </p>
+
+    <button onclick="openCart()">
+      Review Your Shopping Cart
+    </button>
+
+    <a
+      class="luxury-outline"
+      href="https://www.youtube.com/@Bigbroisthegoat"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      Explore Our YouTube
+
+    </a>
+
+  </div>
+</section>
+
+<!-- PREMIUM BOTTOM NAVIGATION -->
+
+<section
+  class="luxury-section luxury-center"
+  style="padding:55px 6%;background:#090b0e">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      ANAY MAKERS LAB
+    </div>
+
+    <h2 style="font-size:35px">
+      Ideas. Designed. Made Real.
+    </h2>
+
+    <div class="luxury-links">
+
+      <a href="#shop">Shop</a>
+      <a href="#about">Our Story</a>
+      <a href="#interests">Interests</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#design">Design</a>
+      <a href="#custom">Custom Printing</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#ordering">Ordering</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+
+    </div>
+
+    <a class="luxury-outline" href="#">
+      ↑ Back to Top
+    </a>
+
+  </div>
+</section>
+
+<script>
+/* CINEMATIC SCROLL ANIMATION */
+
+(function () {
+
+  const image = document.getElementById("showcaseImage");
+  const section = document.getElementById("showcase");
+
+  if (!image || !section) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let pending = false;
+
+  function animateShowcase() {
+
+    pending = false;
+
+    if (reducedMotion.matches) {
+      image.style.transform = "none";
+      return;
+    }
+
+    const rect = section.getBoundingClientRect();
+
+    const progress = Math.max(
+      0,
+      Math.min(
+        1,
+        (window.innerHeight - rect.top) /
+        (window.innerHeight + rect.height * .3)
+      )
+    );
+
+    const scale = .75 + progress * .35;
+
+    image.style.transform = `scale(${scale})`;
+
+  }
+
+  window.addEventListener("scroll", function () {
+
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(animateShowcase);
+    }
+
+  }, { passive: true });
+
+  window.addEventListener("resize", animateShowcase);
+
+  animateShowcase();
+
+})();
+</script>
+
 </main>
 
 <footer>
