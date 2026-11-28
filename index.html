@@ -2152,9 +2152,17 @@ function checkout() {
 
     <div class="actions">
 
-      <button onclick="copyOrder()">
-        Copy Order Summary
-      </button>
+     <button onclick="sendOrderEmail(true)">
+  Send Order via Gmail
+</button>
+
+<button onclick="sendOrderEmail(false)">
+  Send Order via Email
+</button>
+
+<button class="secondary" onclick="copyOrder()">
+  Copy Order Summary
+</button>
 
       <button
         class="secondary"
@@ -2181,7 +2189,37 @@ function checkout() {
 }
 
 // COPY ORDER SUMMARY
+function sendOrderEmail(useGmail) {
 
+  const email = "anaypradhan10@gmail.com";
+  const subject = "Anay Makers Lab - New Order Request";
+  const body = document.getElementById("orderText").value;
+
+  if (email === "YOUR_APPROVED_BUSINESS_EMAIL") {
+    alert("Business email is not configured yet.");
+    return;
+  }
+
+  if (useGmail) {
+
+    const url =
+      "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=" + encodeURIComponent(email) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+  } else {
+
+    window.location.href =
+      "mailto:" + email +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+  }
+
+}
 async function copyOrder() {
 
   try {
