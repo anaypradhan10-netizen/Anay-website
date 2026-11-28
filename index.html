@@ -1659,6 +1659,8 @@ try {
 // AVAILABLE COLOR OPTIONS
 
 function colors(p) {
+  return ["Rainbow"];
+}
 
   if (p.id === "elephant") {
     return ["Rainbow"];
@@ -1923,7 +1925,25 @@ function showDetail(id) {
 
           Color:
 
-          <select id="color">
+          <input type="hidden" id="color" value="Rainbow">
+
+<div style="display:flex;align-items:center;gap:12px;margin:15px 0;">
+
+  <button type="button"
+    aria-label="Rainbow selected"
+    style="
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:conic-gradient(red,orange,yellow,green,blue,purple,red);
+      border:3px solid #e8c477;
+      box-shadow:0 0 0 2px #222;
+    ">
+  </button>
+
+  <strong>Rainbow ✓</strong>
+
+</div>
 
             ${colors(p).map(c =>
               `<option>${c}</option>`
