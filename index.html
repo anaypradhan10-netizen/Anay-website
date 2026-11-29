@@ -1360,7 +1360,186 @@ dialog::backdrop {
 
   </div>
 </section>
+<!-- MEET THE TEAM -->
 
+<style>
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  max-width: 1000px;
+  margin: 50px auto;
+}
+
+.team-card {
+  background: linear-gradient(145deg, #24262d, #101216);
+  border: 1px solid #e8c47780;
+  border-radius: 20px;
+  padding: 45px 30px;
+  text-align: center;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 35px #e8c47740;
+  border-color: #e8c477;
+}
+
+.team-avatar {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 25px;
+  border: 3px solid #e8c477;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #40321d, #111318);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  font-weight: bold;
+  color: #e8c477;
+  overflow: hidden;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-card h3 {
+  color: #e8c477;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.team-role {
+  color: #e8c477;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.team-skills {
+  border-top: 1px solid #e8c47740;
+  padding-top: 20px;
+  margin-top: 25px;
+  color: #e8c477;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card {
+    transition: none;
+  }
+
+  .team-card:hover {
+    transform: none;
+  }
+}
+</style>
+
+<section
+  class="luxury-section luxury-center"
+  id="team">
+
+  <div class="luxury-inner">
+
+    <div class="luxury-label">
+      THE MINDS BEHIND MAKERS LAB / 10
+    </div>
+
+    <h2>One Vision. Two Creative Minds.</h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Built by ambition. Powered by creativity.
+      Strengthened by friendship.
+    </p>
+
+    <div class="team-grid">
+
+      <!-- FOUNDER -->
+
+      <article class="team-card">
+
+        <div class="team-avatar">
+          AP
+        </div>
+
+        <h3>Anay Pradhan</h3>
+
+        <div class="team-role">
+          Founder, Owner &amp; CEO
+        </div>
+
+        <p>
+          The founder and creator of Anay Makers Lab.
+          Anay built the business from the ground up,
+          developing its website, creating products
+          and leading its vision for the future.
+        </p>
+
+        <p>
+          Passionate about automobiles, engineering,
+          technology, 3D printing and entrepreneurship.
+        </p>
+
+        <div class="team-skills">
+          LEADERSHIP · BUSINESS · INNOVATION
+        </div>
+
+      </article>
+
+      <!-- CREATIVE PARTNER -->
+
+      <article class="team-card">
+
+        <div class="team-avatar">
+          SS
+        </div>
+
+        <h3>Shouvik Shukla</h3>
+
+        <div class="team-role">
+          Creative Partner &amp; Best Friend
+        </div>
+
+        <p>
+          Shouvik brings fresh ideas, imagination
+          and creativity to the Anay Makers Lab journey.
+        </p>
+
+        <p>
+          As Anay's best friend and creative partner,
+          he contributes inspiration, brainstorming
+          and exciting new possibilities.
+        </p>
+
+        <div class="team-skills">
+          CREATIVITY · IDEAS · TEAMWORK
+        </div>
+
+      </article>
+
+    </div>
+
+    <p style="color:#e8c477;font-style:italic;">
+      "Great ideas are even better together."
+    </p>
+
+  </div>
+
+</section>
 <!-- CONTACT -->
 
 <section
@@ -1432,6 +1611,7 @@ dialog::backdrop {
       <a href="#ordering">Ordering</a>
       <a href="#why">Why Choose Us</a>
       <a href="#faq">FAQ</a>
+      <a href="#team">Meet the Team</a>
       <a href="#contact">Contact</a>
 
     </div>
