@@ -1310,9 +1310,8 @@ dialog::backdrop {
     <details>
       <summary>Can I request a different color?</summary>
       <p>
-        Yes. Selected products include a custom
-        color request option. Availability must
-        be confirmed before ordering.
+        Rainbow is currently the only available color.
+        Other colors may be offered in the future.
       </p>
     </details>
 
@@ -1645,11 +1644,7 @@ try {
       Number.isInteger(x.qty) &&
       x.qty > 0 &&
       x.qty <= 99 &&
-      [
-        "Standard",
-        "Custom color request",
-        "Rainbow"
-      ].includes(x.color)
+      x.color === "Rainbow"
     );
 
   }
@@ -1660,17 +1655,6 @@ try {
 
 function colors(p) {
   return ["Rainbow"];
-}
-
-  if (p.id === "elephant") {
-    return ["Rainbow"];
-  }
-
-  return [
-    "Standard",
-    "Custom color request"
-  ];
-
 }
 
 // PRODUCT PHOTOS
@@ -1921,41 +1905,13 @@ function showDetail(id) {
           ${money(p.price)}
         </div>
 
-        <label>
-
-          Color:
-
-          <input type="hidden" id="color" value="Rainbow">
-
-<div style="display:flex;align-items:center;gap:12px;margin:15px 0;">
-
-  <button type="button"
-    aria-label="Rainbow selected"
-    style="
-      width:48px;
-      height:48px;
-      border-radius:50%;
-      background:conic-gradient(red,orange,yellow,green,blue,purple,red);
-      border:3px solid #e8c477;
-      box-shadow:0 0 0 2px #222;
-    ">
-  </button>
-
-  <strong>Rainbow ✓</strong>
-
-</div>
-
-            ${colors(p).map(c =>
-              `<option>${c}</option>`
-            ).join("")}
-
-          </select>
-
-        </label>
-
-        <p>
-          Custom colors subject to availability.
-        </p>
+        <p><strong>Color:</strong></p>
+        <input type="hidden" id="color" value="Rainbow">
+        <div style="display:flex;align-items:center;gap:12px;margin:15px 0;">
+          <span aria-hidden="true" style="display:inline-block;width:48px;height:48px;border-radius:50%;background:conic-gradient(red,orange,yellow,green,blue,purple,red);border:3px solid #e8c477;box-shadow:0 0 0 2px #222;"></span>
+          <strong>Rainbow ✓</strong>
+        </div>
+        <p>Rainbow is currently the only available color.</p>
 
         <div class="actions">
 
@@ -2211,7 +2167,7 @@ function checkout() {
 // COPY ORDER SUMMARY
 function sendOrderEmail(useGmail) {
 
-  const email = "anaypradhan10@gmail.com";
+  const email = "YOUR_APPROVED_BUSINESS_EMAIL";
   const subject = "Anay Makers Lab - New Order Request";
   const body = document.getElementById("orderText").value;
 
