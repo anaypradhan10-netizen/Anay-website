@@ -500,6 +500,48 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+/* Cinematic homepage upgrade */
+.hero {
+  background: radial-gradient(
+    ellipse at center,
+    #302410 0%,
+    #101010 55%,
+    #050505 100%
+  );
+  overflow: hidden;
+}
+
+.hero h1 {
+  animation: cinematicReveal 1.4s ease both;
+}
+
+.hero p {
+  animation: cinematicReveal 1.8s ease both;
+}
+
+@keyframes cinematicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .hero p {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
 </style>
 </head>
 
