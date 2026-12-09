@@ -542,6 +542,44 @@ html {
     scroll-behavior: auto;
   }
 }
+/* PREMIUM PRODUCT CARDS */
+
+.grid .card {
+  border-radius: 18px;
+  transition: transform .35s, box-shadow .35s;
+}
+
+.grid .card:hover {
+  transform: translateY(-8px);
+  border-color: #e8c477;
+  box-shadow: 0 12px 35px #c49b4940;
+}
+
+.grid .card .photo {
+  transition: transform .5s ease;
+}
+
+.grid .card:hover .photo {
+  transform: scale(1.04);
+}
+
+.grid .info button:not(.secondary) {
+  background: linear-gradient(
+    135deg, #f5dfa6, #d4a84f
+  );
+  border-radius: 10px;
+}
+
+.grid .price {
+  color: #806022;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid .card:hover,
+  .grid .card:hover .photo {
+    transform: none;
+  }
+}
 </style>
 </head>
 
