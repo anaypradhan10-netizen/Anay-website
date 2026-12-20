@@ -823,7 +823,11 @@ function checkout() {
     <p>Review your request, then send it using your email app. The store will reply to confirm the order.</p>
     <p class="checkout-ref">Request reference: <strong>${checkoutState.reference}</strong></p>
     <label class="field">Fulfillment preference
-      <select id="fulfillment"><option>Please confirm options</option><option>Pickup</option><option>Local delivery</option><option>Shipping</option></select>
+      <select id="fulfillment">
+  <option>Please confirm options</option>
+  <option>Pickup</option>
+  <option>Local delivery</option>
+</select><option>Please confirm options</option><option>Pickup</option><option>Local delivery</option><option>Shipping</option></select>
     </label>
     <label class="field">Notes (optional)
       <textarea id="orderNote" rows="3" maxlength="500" placeholder="Any product questions or requests?"></textarea>
