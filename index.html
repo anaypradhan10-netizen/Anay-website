@@ -2,534 +2,1025 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shop creative 3D-printed gifts, articulated toys, phone stands and planters at Anay Makers Lab.">
-<meta name="theme-color" content="#050505">
-<link rel="canonical" href="https://anaymakerslab.com/">
-<title>Anay Makers Lab | Creative 3D-Printed Products</title>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Anay Makers Lab","url":"https://anaymakerslab.com/","description":"Creative 3D-printed gifts, toys, accessories and decor.","slogan":"Ideas. Designed. Made Real."}
-</script>
-<style>
-:root {
-  --ink:#efd18b; --charcoal:#10100e; --muted:#c4a96d;
-  --paper:#050505; --white:#0c0b09; --gold:#eec36a;
-  --gold-dark:#d6ad59; --line:#473718; --max:1360px;
-  --display:Georgia, 'Times New Roman', serif;
-  --sans:Arial, Helvetica, sans-serif;
-}
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:110px; }
-body { margin:0; font:16px/1.55 var(--sans); color:var(--ink); background:var(--paper); }
-button,input,select,textarea { font:inherit; }
-button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
-button { cursor:pointer; }
-button:disabled { cursor:not-allowed; opacity:.5; }
-a { color:inherit; text-decoration:none; }
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #ddbb72; outline-offset:4px; }
-img { display:block; max-width:100%; }
-h1,h2,h3,p { margin:0; }
-h1,h2 { font-family:var(--display); font-weight:400; line-height:1.04; letter-spacing:-.045em; }
-h2 { font-size:clamp(2.25rem,4.7vw,4.4rem); }
-p { line-height:1.65; }
-.container { width:min(var(--max),calc(100% - 96px)); margin:auto; }
-.eyebrow { font-size:.69rem; letter-spacing:.19em; text-transform:uppercase; font-weight:700; color:var(--gold-dark); }
-.button { display:inline-flex; align-items:center; justify-content:center; gap:12px; border:1px solid transparent; padding:14px 20px; border-radius:3px; font-weight:700; font-size:.9rem; line-height:1.25; text-align:center; transition:background .2s,transform .2s; }
-.button:hover { transform:translateY(-2px); }
-.button.gold { background:var(--gold); color:#ddbb72; }
-.button.dark { background:#080705; color:var(--gold); }
-.button.light { background:transparent; border-color:var(--line); color:var(--ink); }
-.button.outline { background:transparent; border-color:#634a20; color:#ddbb72; }
-.button.wide { width:100%; }
-.icon-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:transparent; border:0; color:inherit; border-radius:3px; min-height:42px; padding:9px 12px; }
-.icon-button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
-.announcement { text-align:center; background:#100e09; color:#ddbb72; padding:9px 16px; font-size:.74rem; letter-spacing:.1em; }
-.site-header { position:sticky; top:0; z-index:20; background:var(--white); border-bottom:1px solid var(--line); }
-.header-row { min-height:76px; display:flex; align-items:center; gap:22px; justify-content:space-between; }
-.logo { display:flex; align-items:center; gap:11px; flex-shrink:0; }
-.logo-mark { display:grid; place-items:center; width:40px; height:40px; background:#080705; color:var(--gold); font-family:var(--display); font-size:1.45rem; font-weight:bold; }
-.logo-text { font-size:.89rem; font-weight:800; letter-spacing:.055em; line-height:1.25; }
-.logo-text small { display:block; color:var(--muted); font-size:.61rem; font-weight:500; letter-spacing:.19em; margin-top:4px; }
-.primary-nav { display:flex; align-items:center; gap:23px; font-size:.87rem; font-weight:600; }
-.primary-nav a:hover { text-decoration:underline; text-underline-offset:6px; }
-.header-actions { display:flex; align-items:center; gap:3px; }
-.count-bubble { min-width:20px; height:20px; padding:0 4px; display:grid; place-items:center; background:#080705; color:var(--gold); border-radius:100px; font-size:.68rem; }
-.search-form { display:flex; gap:8px; padding:0 0 12px; }
-.search-form[hidden] { display:none; }
-.search-form input { flex:1; min-width:0; background:#080705; border:1px solid var(--line); padding:12px; border-radius:3px; }
-.hero { background:#ddbb72; color:var(--gold); overflow:hidden; }
-.hero-inner { display:grid; grid-template-columns:1fr 1fr; min-height:520px; }
-.hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:76px 40px 76px 0; }
-.hero-copy .eyebrow { color:var(--gold); }
-.hero h1 { font-size:clamp(3.5rem,6.5vw,7rem); margin:20px 0; }
-.hero h1 em { display:block; font-weight:400; color:var(--gold); }
-.hero-copy p { color:#ddbb72; max-width:445px; font-size:1.05rem; margin-bottom:30px; }
-.hero-visual { display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; padding:35px 0 35px 25px; min-width:0; }
-.hero-visual::before { content:""; position:absolute; inset:8% -30% 8% 3%; background:radial-gradient(ellipse at center,#00000099,transparent 65%); pointer-events:none; }
-.hero-image { position:relative; width:100%; min-height:350px; aspect-ratio:1.15; object-fit:contain; background:#100e09; border:1px solid #634a20; border-radius:4px; }
-.hero-caption { position:relative; display:flex; align-items:center; justify-content:space-between; width:100%; border-bottom:1px solid #ddbb72; padding:17px 0 11px; gap:12px; }
-.hero-caption small { color:#ddbb72; }
-.hero-caption button { color:var(--gold); }
-.trust-bar { border-bottom:1px solid var(--line); background:var(--white); }
-.trust-inner { display:grid; grid-template-columns:repeat(3,1fr); }
-.trust-item { padding:19px 20px; text-align:center; font-size:.86rem; color:var(--muted); }
-.trust-item + .trust-item { border-left:1px solid var(--line); }
-.trust-item strong { color:var(--ink); }
-.section { padding:76px 0; }
-.section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:30px; }
-.section-heading h2 { margin-top:8px; }
-.section-heading p { max-width:450px; color:var(--muted); }
-.featured { padding:44px 0 0; }
-.featured-inner { display:flex; gap:14px; align-items:center; justify-content:space-between; padding:17px 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.featured-inner span { color:var(--muted); font-size:.89rem; }
-.shop-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding-bottom:17px; border-bottom:1px solid var(--line); }
-.filters { display:flex; gap:6px; flex-wrap:wrap; }
-.filter { padding:9px 13px; border:1px solid var(--line); border-radius:3px; background:transparent; color:var(--ink); font-size:.85rem; font-weight:600; }
-.filter[aria-pressed="true"] { background:#080705; color:var(--gold); border-color:var(--ink); }
-.sort { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.85rem; }
-.sort select { min-width:122px; background:var(--white); border:1px solid var(--line); padding:10px; border-radius:3px; color:var(--ink); }
-.results { font-size:.86rem; color:var(--muted); margin:16px 0; }
-.product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-.product-card { background:var(--white); border:1px solid var(--line); border-radius:5px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
-.product-media { position:relative; overflow:hidden; background:#100e09; }
-.product-photo { width:100%; aspect-ratio:1/1; object-fit:contain; background:#100e09; transition:transform .35s; }
-.image-button { width:100%; padding:0; border:0; background:transparent; display:block; overflow:hidden; color:inherit; }
-.image-button:hover img { transform:scale(1.045); }
-.photo-fallback { display:grid; place-items:center; width:100%; aspect-ratio:1; color:var(--gold-dark); background:#100e09; font-family:var(--display); font-size:2.1rem; text-align:center; padding:10px; }
-.photo-fallback[hidden] { display:none; }
-.product-badge { position:absolute; top:11px; left:11px; padding:5px 8px; background:var(--white); font-size:.63rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; pointer-events:none; }
-.favorite { position:absolute; top:9px; right:9px; border:1px solid #634a20; border-radius:50%; width:39px; height:39px; background:var(--white); display:grid; place-items:center; color:#ddbb72; font-size:24px; line-height:1; }
-.favorite[aria-pressed="true"] { color:#ddbb72; }
-.product-info { padding:19px 16px; display:flex; flex:1; flex-direction:column; }
-.category-name { color:var(--muted); text-transform:uppercase; font-size:.67rem; letter-spacing:.12em; }
-.product-name { display:block; font-family:var(--display); font-weight:400; font-size:1.44rem; line-height:1.16; margin:7px 0 8px; text-align:left; border:0; padding:0; color:var(--ink); background:none; }
-.product-name:hover { text-decoration:underline; }
-.description { color:var(--muted); font-size:.86rem; flex:1; }
-.price { font-size:1.23rem; font-weight:700; margin:13px 0; }
-.product-info .button { padding:12px; }
-.product-info .button + .button { margin-top:8px; }
-.empty-state { grid-column:1/-1; background:var(--white); border:1px dashed var(--line); padding:40px 20px; text-align:center; }
-.empty-state .button { margin-top:12px; }
-.dark-section { background:#080705; color:#ddbb72; }
-.dark-section .eyebrow { color:var(--gold); }
-.dark-section p { color:#ddbb72; }
-.split { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
-.split h2 { margin:12px 0 18px; }
-.split p + p { margin-top:12px; }
-.split .button { margin-top:24px; }
-.editorial-photo { width:100%; object-fit:contain; aspect-ratio:1.3; background:#100e09; border-radius:4px; }
-.steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-top:30px; }
-.step { padding:22px 0; border-top:1px solid var(--line); }
-.step b { font-family:var(--display); font-size:2.2rem; color:var(--gold-dark); font-weight:400; }
-.step h3 { font-size:1.05rem; margin:10px 0 5px; }
-.step p { color:var(--muted); font-size:.9rem; }
-.feedback { padding:32px; border:1px solid var(--line); background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
-.feedback h2 { font-size:clamp(2rem,4vw,3.1rem); margin:10px 0; }
-.feedback p { color:var(--muted); }
-.feedback-note { border-left:1px solid var(--line); padding-left:30px; }
-.feedback-note strong { display:block; margin-bottom:7px; }
-.faq { display:grid; grid-template-columns:1fr 1.5fr; gap:60px; }
-.faq h2 { margin-top:10px; }
-details { border-bottom:1px solid var(--line); padding:18px 0; }
-summary { font-weight:700; cursor:pointer; }
-details p { color:var(--muted); margin-top:12px; font-size:.94rem; }
-.team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; }
-.team-card { border:1px solid var(--line); padding:26px; background:var(--white); }
-.team-card h3 { font-family:var(--display); font-size:1.7rem; margin:12px 0 6px; }
-.team-card p { color:var(--muted); font-size:.9rem; margin-top:12px; }
-.initials { display:grid; place-items:center; width:50px; height:50px; background:#080705; color:var(--gold); border-radius:50%; font-family:var(--display); font-size:1.25rem; }
-footer { background:#100e09; color:#ddbb72; padding:48px 0 22px; }
-.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:25px; }
-footer h3 { font-size:.9rem; margin-bottom:13px; color:var(--gold); }
-footer p,footer a { color:#ddbb72; font-size:.89rem; }
-footer a { display:block; margin:8px 0; }
-footer a:hover { color:var(--gold); }
-.footer-bottom { border-top:1px solid #634a20; margin-top:34px; padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:#ddbb72; font-size:.8rem; }
-dialog { border:0; padding:0; color:var(--ink); background:var(--white); box-shadow:0 0 60px #00000099; max-width:calc(100% - 28px); max-height:calc(100% - 28px); }
-dialog::backdrop { background:#00000099; }
-dialog[open].drawer { display:flex; flex-direction:column; animation:drawer-in .26s ease both; }
-.drawer { margin:0 0 0 auto; position:fixed; inset:0 0 0 auto; width:min(100%,470px); height:100%; max-width:100%; max-height:100%; }
-@keyframes drawer-in { from { transform:translateX(100%); } to { transform:translateX(0); } }
-.dialog-header { padding:20px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; align-items:center; }
-.dialog-header h2 { font-size:1.95rem; }
-.close-button { background:none; border:1px solid var(--line); width:40px; height:40px; border-radius:50%; color:var(--ink); font-size:1.5rem; }
-.drawer-body { flex:1; overflow:auto; padding:20px 24px; }
-.drawer-bottom { padding:20px 24px; border-top:1px solid var(--line); background:var(--white); }
-.cart-line { display:grid; grid-template-columns:78px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); }
-.cart-line .product-photo,.cart-line .photo-fallback { aspect-ratio:1; }
-.cart-line h3 { font-size:1rem; margin:0 0 3px; }
-.cart-line small { color:var(--muted); font-size:.79rem; }
-.cart-line-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:12px; }
-.qty { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:3px; }
-.qty button { background:transparent; border:0; padding:5px 12px; color:var(--ink); font-size:1.15rem; }
-.qty span { min-width:24px; text-align:center; }
-.remove { border:0; background:transparent; color:var(--muted); text-decoration:underline; font-size:.8rem; padding:6px 0; }
-.subtotal { display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem; margin-bottom:10px; }
-.notice { background:#100e09; color:#ddbb72; padding:12px; font-size:.85rem; margin:12px 0; border-radius:3px; }
-.detail { width:850px; border-radius:6px; }
-.detail-body { padding:24px; }
-.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:start; }
-.detail-grid h2 { margin:8px 0; font-size:clamp(2rem,4vw,3rem); }
-.detail-grid .product-photo { aspect-ratio:1; }
-.detail-grid .description { margin:12px 0; }
-.detail-grid .price { font-size:1.7rem; }
-.color-swatch { display:inline-block; vertical-align:middle; width:25px; height:25px; margin-right:8px; border-radius:50%; border:2px solid var(--gold); box-shadow:0 0 0 1px #ddbb72; background:linear-gradient(135deg,#81581c,#f7d78b,#9c6a21); }
-.detail-actions { display:grid; gap:9px; margin-top:18px; }
-.field { display:block; font-size:.86rem; font-weight:bold; margin:12px 0; }
-.field input,.field select,.field textarea { display:block; width:100%; border:1px solid var(--line); background:#080705; color:var(--ink); border-radius:3px; padding:11px; margin-top:5px; font-weight:normal; }
-textarea { resize:vertical; }
-#orderText { min-height:148px; font-size:.81rem; }
-.checkout-actions { display:grid; gap:9px; }
-.checkout-ref { font-size:.8rem; color:var(--muted); margin:8px 0; }
-.toast { position:fixed; z-index:50; bottom:20px; left:50%; transform:translateX(-50%); background:#080705; color:var(--gold); border:1px solid #ddbb72; max-width:calc(100% - 30px); padding:12px 18px; border-radius:5px; font-size:.9rem; box-shadow:0 8px 24px #00000099; pointer-events:none; }
-.toast:empty { display:none; }
-body:has(dialog[open]) { overflow:hidden; }
-.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.skip { position:absolute; left:8px; top:-100px; z-index:100; background:#080705; padding:12px; }
-.skip:focus { top:8px; }
-@media(max-width:1050px) {
-  .container { width:calc(100% - 48px); }
-  .primary-nav { gap:13px; }
-  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .hero-inner { min-height:450px; }
-  .hero-image { min-height:0; }
-  .split,.faq { gap:32px; }
-}
-@media(max-width:700px) {
-  html { scroll-padding-top:118px; }
-  .container { width:calc(100% - 32px); }
-  .announcement { font-size:.64rem; }
-  .header-row { gap:8px; flex-wrap:wrap; min-height:70px; padding:10px 0 7px; }
-  .logo-mark { width:34px; height:34px; font-size:1.2rem; }
-  .logo { gap:7px; }
-  .logo-text { font-size:.75rem; }
-  .logo-text small { font-size:.52rem; letter-spacing:.1em; }
-  .header-actions { gap:0; }
-  .header-actions .icon-button { padding:6px; min-height:36px; }
-  .header-actions .icon-button svg { width:19px; height:19px; }
-  .header-actions .action-label { display:none; }
-  .primary-nav { order:3; width:100%; justify-content:space-between; gap:8px; font-size:.78rem; padding:5px 0; }
-  .hero-inner,.split,.faq,.feedback { grid-template-columns:1fr; }
-  .hero-copy { padding:40px 0 12px; }
-  .hero h1 { font-size:clamp(3rem,12vw,5.1rem); }
-  .hero-copy p { font-size:.97rem; margin-bottom:22px; }
-  .hero-visual { padding:20px 0 28px; }
-  .hero-image { aspect-ratio:1.4; }
-  .trust-item { padding:11px 5px; font-size:.69rem; }
-  .trust-item strong { display:block; }
-  .section { padding:44px 0; }
-  .section-heading { align-items:flex-start; flex-direction:column; gap:10px; margin-bottom:22px; }
-  .featured-inner { padding:12px 0; align-items:flex-start; flex-direction:column; }
-  .product-grid { gap:10px; }
-  .product-info { padding:12px; }
-  .product-name { font-size:1.17rem; }
-  .description { font-size:.77rem; }
-  .product-badge { font-size:.56rem; max-width:calc(100% - 50px); }
-  .favorite { width:34px;height:34px;font-size:21px; }
-  .product-info .button { font-size:.76rem; padding:10px 5px; }
-  .steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-  .feedback { padding:20px; gap:18px; }
-  .feedback-note { border-left:0; border-top:1px solid var(--line); padding:18px 0 0; }
-  .team-grid,.detail-grid { grid-template-columns:1fr; }
-  .footer-grid { grid-template-columns:1fr 1fr; }
-  .footer-grid > div:first-child { grid-column:1/-1; }
-  .detail-body,.dialog-header,.drawer-body,.drawer-bottom { padding:16px; }
-}
-@media(max-width:350px) { .logo-text small { display:none; } .product-info { padding:9px; } .product-name { font-size:1.05rem; } .header-actions .icon-button { padding:4px; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
-/* Black and gold studio edition */
-:root {color-scheme:dark; --foil:linear-gradient(115deg,#bf8c37,#f8d88c 42%,#eab754 78%,#dba348); --ink:#f2d392; --paper:#050505; --white:#0c0b09;}
-body {background:#050505}
-.site-header {background:#050505f7; backdrop-filter:blur(15px)}
-.header-row {min-height:82px}
-.logo-mark {border:1px solid var(--gold); transform:rotate(45deg); width:32px; height:32px; margin:0 7px; background:none}
-.logo-mark i {transform:rotate(-45deg); font-weight:400; font-style:normal; line-height:1}
-.logo-text {letter-spacing:.115em;}
-.primary-nav {gap:clamp(14px,2.4vw,40px);font-weight:400}
-.primary-nav a:hover,.icon-button:hover,.text-link:hover {color:#ffdf8f}
-.count-bubble,.filter[aria-pressed=true],.button.dark,.button.gold {background:var(--foil); color:#080603; border-color:#c19446}
-.button {border-radius:4px; min-height:45px}
-.button.light,.button.outline {background:#080705;color:var(--gold);border-color:#735623}
-.button:hover,.filter:hover {border-color:#fcd37b;box-shadow:0 4px 25px #c28c2520}
-.hero {background:radial-gradient(ellipse at 77% 51%,#201606 0%,#0c090470 31%,transparent 62%),#050505}
-.hero-inner {grid-template-columns:1.12fr 1fr; min-height:0; align-items:center}
-.hero-copy {padding:65px 0;position:relative;z-index:1}
-.hero-copy .eyebrow,.section-heading .eyebrow {display:flex;align-items:center;gap:13px}
-.hero-copy .eyebrow:before,.section-heading .eyebrow:before {content:"";width:36px;height:1px;background:var(--gold)}
-.hero h1 {font-size:clamp(3rem,6.2vw,6.45rem);margin:26px 0 21px;line-height:1.04;letter-spacing:-.06em}
-.hero h1 em {font-size:1.13em;background:var(--foil);background-clip:text;-webkit-background-clip:text;color:transparent;padding:0 .08em .06em 0;}
-.hero-copy p {color:#c8ad76;max-width:395px;line-height:1.65}
-.hero-actions {display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-.text-link {font-size:.9rem;color:var(--gold);border-bottom:1px solid #906922;padding:5px 0}
-.hero-visual {padding:0;display:grid;place-items:center}
-.hero-visual:before {display:none}
-.feature-row {display:flex;align-items:center;justify-content:space-between;gap:14px;border-block:1px solid var(--line);padding:18px 0}
-.feature-row button {background:none;border:0;color:var(--ink);font-family:var(--display);font-size:1.12rem;padding:7px 0}
-.feature-row b {font:normal .8rem var(--sans);color:var(--gold);margin:0 8px}
-.feature-row button:hover {text-decoration:underline;text-underline-offset:5px}
-.section-heading h2 {font-size:clamp(2.5rem,4.4vw,4.2rem)}
-.section-heading p {font-size:.9rem}
-#shop {padding:55px 0 80px}
-.product-card,.team-card,.feedback {background:linear-gradient(140deg,#131007,#090909 65%);border:1px solid var(--line);transition:border-color .25s}
-.product-card:hover {border-color:#c69b4e}
-.product-media {background:#090806;border-bottom:1px solid #463616}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.product-badge,.favorite {background:#080705;color:var(--gold);border:1px solid #936e30}
-.favorite[aria-pressed=true] {background:var(--gold);color:#080705}
-.product-info .button.light {border:0;background:none;min-height:32px;padding:6px}
-.product-name,.price {color:var(--ink)}
-.dark-section,footer {background:#090805;border-block:1px solid var(--line)}
-footer {background:#030303}
-.dark-section p,footer p,footer a,.footer-bottom {color:var(--muted)}
-.notice {background:#211906;color:var(--ink)}
-dialog {background:#0b0a07;border:1px solid var(--line)}
-dialog::backdrop {background:#000c;backdrop-filter:blur(5px)}
-.drawer-body {min-height:0}
-.drawer-bottom {max-height:52dvh;overflow:auto}
-.field input,.field textarea,.field select,.search-form input,.sort select {background:#050505;color:var(--ink)}
-::placeholder {color:#b19861}
-.color-swatch {display:none}
-.photo-fallback {background:radial-gradient(ellipse,#382807,#0a0906 70%);color:var(--gold)}
-.gift-art {display:block;width:46%;aspect-ratio:1.22;border:2px solid var(--gold);position:relative;background:linear-gradient(90deg,transparent 43%,#efbf63 43% 57%,transparent 57%);margin-top:20%}
-.gift-art:before {content:"";position:absolute;inset:-5% -7% 78%;border:2px solid var(--gold);background:#151004}
-.gift-art:after {content:"∞";position:absolute;left:50%;top:-72%;transform:translateX(-50%);font:normal 2.9em/1 Georgia;color:var(--gold)}
-.cart-line .gift-art:after{font-size:.75em}
-@media(max-width:920px){
- .hero h1 {font-size:5.9vw}
- .feature-row button {font-size:.95rem}
- .header-row {gap:10px}
- .header-actions .action-label {display:none}
- .header-actions .icon-button {padding:6px}
- .primary-nav {gap:14px}
- .hero-actions {gap:14px}
+<title>Anay Makers Lab | 3D Printing Studio</title>
+
+<meta name="description"
+content="Discover creative 3D printed toys, gifts, accessories and decorations from Anay Makers Lab.">
+
+<style>
+
+:root {
+  --black: #050505;
+  --dark: #10100e;
+  --gold: #e8c477;
+  --bright: #ffe4a1;
+  --muted: #b39963;
+  --border: #49391e;
 }
-@media(max-width:700px){
- .hero-inner {display:flex;flex-direction:column;align-items:stretch}
- .hero-copy {padding:47px 0 0}
- .hero h1 {font-size:clamp(2.55rem,11vw,4.8rem);margin:17px 0}
- .hero-copy p {margin-bottom:20px}
- .hero-visual {margin:4px auto 12px;width:min(92%,380px)}
- .feature-row {display:grid;grid-template-columns:1fr;gap:0}
- .feature-row button {display:flex;align-items:center;text-align:left;min-height:42px}
- .feature-row b {margin-left:auto}
- .hero-actions .button {font-size:.82rem;padding:13px}
- .hero-actions .text-link {font-size:.82rem}
- .hero-copy .eyebrow {font-size:.62rem}
- .product-badge {display:none}
- .header-row {min-height:0;gap:4px}
- .primary-nav {gap:5px}
- .logo-text {font-size:.68rem}
- .logo-mark {width:26px;height:26px}
- .gift-art:after {font-size:1.55em}
- #shop {padding:40px 0}
+
+* {
+  box-sizing: border-box;
 }
-@media(max-width:365px){.header-actions .icon-button {padding:4px;gap:3px}.hero-actions{gap:10px}.hero-actions .button {padding:10px}.hero-actions .text-link{font-size:.75rem}}
-.gift-art:after {font-size:clamp(2.4rem,6vw,5rem);top:0;transform:translate(-50%,-79%)}
-.cart-line .gift-art:after {font-size:1.45rem}
-.spotlight {border:1px solid var(--line);border-radius:8px;margin:32px 0;max-width:490px}
-.spotlight img {width:100%;aspect-ratio:1.25;object-fit:cover}
-.spotlight .caption {display:block;background:#070707;color:var(--gold);padding:14px}
-.product-media img {object-fit:contain;background:#080808}
-@media(max-width:700px){.spotlight {margin:20px 0 5px}}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: var(--gold);
+  color: black;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+button:hover {
+  background: var(--bright);
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--bright);
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #050505f5;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1500px;
+  margin: auto;
+  padding: 20px 5%;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+  letter-spacing: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  background:
+    radial-gradient(
+      ellipse at 85% 40%,
+      #513915,
+      #171107 35%,
+      #050505 75%
+    );
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 75px,
+    #e8c47709 76px 77px
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 900px;
+  animation: entrance .9s ease;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 115px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--bright);
+}
+
+.hero p {
+  max-width: 550px;
+  font-size: 19px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.outline:hover {
+  background: var(--gold);
+  color: black;
+}
+
+section {
+  scroll-margin-top: 110px;
+}
+
+.wrap {
+  max-width: 1500px;
+  margin: auto;
+  padding: 65px 5%;
+}
+
+h2 {
+  font-size: clamp(32px, 5vw, 58px);
+  margin: 15px 0 25px;
+  letter-spacing: -1px;
+}
+
+.gold-line {
+  height: 2px;
+  background: var(--gold);
+  width: 85px;
+  margin: 22px 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+input, select, textarea {
+  padding: 14px;
+  background: #0c0c0a;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a28b5b;
+}
+
+#search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.categories button {
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gold);
+}
+
+.categories button.active {
+  background: var(--gold);
+  color: black;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0b;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 45px #e8c47716;
+}
+
+.photo {
+  width: 100%;
+  height: 270px;
+  object-fit: contain;
+  background: #11100d;
+  display: block;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 3px;
+  background:
+    radial-gradient(#39280e,#0d0d0b);
+}
+
+.info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.info h3 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.info p {
+  margin: 0;
+  flex: 1;
+  font-size: 14px;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--bright);
+}
+
+.premium {
+  padding: 85px 7%;
+  border-top: 1px solid var(--border);
+  background: #090908;
+}
+
+.center {
+  text-align: center;
+}
+
+.center p {
+  max-width: 750px;
+  margin: 20px auto;
+}
+
+.center .gold-line {
+  margin: 25px auto;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.feature {
+  background: linear-gradient(
+    145deg,#19150d,#090908
+  );
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.feature:hover {
+  border-color: var(--gold);
+}
+
+.number {
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  max-width: 1000px;
+  margin: 40px auto;
+  gap: 25px;
+}
+
+.avatar {
+  border: 2px solid var(--gold);
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+summary {
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+dialog {
+  background: #0b0b09;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  width: min(550px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(5px);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-header h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.close {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+}
+
+.close:hover {
+  color: black;
+}
+
+#cartBody {
+  padding: 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#cartFooter {
+  padding: 22px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+  max-height: 45dvh;
+  overflow-y: auto;
+}
+
+.cart-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item h3 {
+  margin: 0;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.quantity button {
+  padding: 8px 13px;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.field {
+  display: block;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.payment-box {
+  background: #151109;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.payment-box h3 {
+  margin-top: 0;
+}
+
+.notice {
+  padding: 15px;
+  background: #181308;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#orderText {
+  min-height: 210px;
+}
+
+footer {
+  text-align: center;
+  padding: 50px 5%;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  margin: 10px;
+  display: inline-block;
+}
+
+#receipt {
+  display: none;
+}
+
+@media(max-width:1000px) {
+  .grid,.features {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  nav {
+    display: none;
+  }
+}
+
+@media(max-width:600px) {
+  .top {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .logo small {
+    letter-spacing: 3px;
+  }
+
+  .hero {
+    min-height: 420px;
+    padding: 50px 6%;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .photo {
+    height: 165px;
+  }
+
+  .info {
+    padding: 12px;
+  }
+
+  .info h3 {
+    font-size: 17px;
+  }
+
+  .info button {
+    padding: 12px 6px;
+    font-size: 13px;
+  }
+
+  .price {
+    font-size: 22px;
+  }
+
+  .features,.team {
+    grid-template-columns: 1fr;
+  }
+
+  .premium {
+    padding: 55px 6%;
+  }
+
+  .wrap {
+    padding: 45px 4%;
+  }
+}
+
+@media print {
+  body > *:not(#receipt),
+  dialog[open],
+  dialog::backdrop {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  #receipt {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 14pt/1.6 Arial;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
+
 <body>
 
-<a class="skip" href="#shop">Skip to products</a>
+<header>
 
-<header class="site-header">
-  <div class="container header-row">
-    <a href="#" class="logo" aria-label="Anay Makers Lab home">
-      <span class="logo-mark" aria-hidden="true"><i>A</i></span>
-      <span class="logo-text">ANAY MAKERS LAB<small>3D PRINT STUDIO</small></span>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation">
-      <a href="#shop">Shop</a><a href="#custom">Custom prints</a><a href="#about">Our story</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" id="searchToggle" aria-label="Search products" aria-expanded="false" aria-controls="searchForm">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-      </button>
-      <button class="icon-button" id="wishlistOpen" aria-label="Open wishlist">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.4c0 4.6-8.8 10-8.8 10s-8.8-5.4-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg>
-        <span id="wishlistCount" class="count-bubble">0</span>
-      </button>
-      <button class="icon-button" id="cartOpen" aria-label="Open shopping cart">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2 12h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-        <span class="action-label">Cart</span><span id="cartCount" class="count-bubble">0</span>
-      </button>
-    </div>
-  </div>
-  <form id="searchForm" class="container search-form" role="search" hidden>
-    <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
-    <button type="submit" class="button dark">Search</button>
-  </form>
+<div class="top">
+
+<a class="logo" href="#">
+ANAY MAKERS LAB
+<small>DESIGN STUDIO</small>
+</a>
+
+<nav>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#interests">INTERESTS</a>
+<a href="#team">TEAM</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<button onclick="openCart()">
+Cart (<span id="cartCount">0</span>)
+</button>
+
+</div>
+
 </header>
+
 <main>
-  <section class="hero" id="showcase">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow">Independent 3D print studio</div>
-        <h1>Ideas. Designed.<br><em>Made real.</em></h1>
-        <p>From a tiny otter that bends to a stand for your phone, discover what a little filament can become.</p>
-        <div class="hero-actions">
-          <a class="button gold" href="#shop">Shop the collection <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#custom">Custom prints →</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <button class="image-button spotlight" data-action="details" data-id="elephant">
-          <img src="Photoroom_20261124_131804.JPG" alt="Rainbow elephant planter" data-product-image>
-          <span class="photo-fallback" hidden>Elephant Planter</span>
-          <span class="caption">Dumbo Elephant Planter · $10.00 ↗</span>
-        </button>
-      </div>
-    </div>
-  </section>
-  <section class="container feature-row" aria-label="Featured products">
-    <span class="eyebrow">Studio picks</span>
-    <button data-action="details" data-id="otter">Articulated Otter <b>$5</b> ↗</button>
-    <button data-action="details" data-id="stand">Phone Stand <b>$8</b> ↗</button>
-    <button data-action="details" data-id="elephant">Elephant Planter <b>$10</b> ↗</button>
-  </section>
-  <section class="section container" id="shop">
-    <div class="section-heading">
-      <div><div class="eyebrow">3D-printed goods</div><h2 id="heading">The collection.</h2></div>
-    </div>
-    <div class="shop-controls">
-      <div class="filters" id="nav" role="group" aria-label="Filter by category">
-        <button class="filter" data-category="All" aria-pressed="true">All products</button>
-        <button class="filter" data-category="Toys" aria-pressed="false">Toys</button>
-        <button class="filter" data-category="Accessories" aria-pressed="false">Accessories</button>
-        <button class="filter" data-category="Gifts" aria-pressed="false">Gifts</button>
-        <button class="filter" data-category="Decor" aria-pressed="false">Decor</button>
-      </div>
-      <label class="sort">Sort by
-        <select id="sort">
-          <option value="featured">Featured</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="name">Name: A–Z</option>
-        </select>
-      </label>
-    </div>
-    <p id="count" class="results" aria-live="polite"></p>
-    <div id="grid" class="product-grid"></div>
-    <noscript><p>Please enable JavaScript to browse products and prepare orders.</p></noscript>
-  </section>
-  <section class="section dark-section" id="design">
-    <div class="container split">
-      <div>
-        <img src="IMG_2575.jpeg" class="editorial-photo" loading="lazy" alt="Anay Makers Lab 3D-printed phone stand" data-product-image>
-        <span class="photo-fallback" hidden>Phone Stand</span>
-      </div>
-      <div>
-        <div class="eyebrow">Designed with purpose</div><h2>Small objects.<br>Big imagination.</h2>
-        <p>From a useful phone stand to a flexible articulated otter, great ideas can start with something simple. We explore how design and technology can bring them into everyday life.</p>
-        <button class="button gold" data-action="details" data-id="stand">Discover our phone stand →</button>
-      </div>
-    </div>
-  </section>
-  <section class="section container" id="ordering">
-    <div class="eyebrow">Simple ordering</div><h2>How to order.</h2>
-    <div class="steps">
-      <article class="step"><b>01</b><h3>Choose</h3><p>Explore the collection and pick your favorite products.</p></article>
-      <article class="step"><b>02</b><h3>Review your cart</h3><p>Check quantities, color and your estimated subtotal.</p></article>
-      <article class="step"><b>03</b><h3>Request your order</h3><p>Send the email request so we can confirm availability, final pricing and fulfillment.</p></article>
-      <article class="step"><b>04</b><h3>Get your creation</h3><p>Production and pickup or delivery are arranged after confirmation.</p></article>
-    </div>
-  </section>
-  <section class="section container" id="reviews">
-    <div class="feedback">
-      <div><div class="eyebrow">Customer feedback</div><h2>Made for real people.</h2><p>We welcome feedback about our designs and your ordering experience.</p></div>
-      <div class="feedback-note">
-        <strong>Phone Stand</strong>
-        <p>Have you tried our phone stand? Tell us how it fits your phone and what you’d improve.</p>
-        
-        <button class="button light" style="margin-top:16px" id="reviewContact">Share feedback by email</button>
-      </div>
-    </div>
-  </section>
-  <section class="section dark-section" id="custom">
-    <div class="container split">
-      <div><div class="eyebrow">Your imagination</div><h2>Have an idea?<br>Let's create it.</h2></div>
-      <div><p>Looking for a creative gift or a custom 3D-printed design? Tell us about your idea. Custom requests depend on design, materials and production availability. Rainbow is our current color option.</p>
-        <button class="button gold" id="customContact">Request a custom print →</button>
-      </div>
-    </div>
-  </section>
-  <section class="section container" id="about">
-    <div class="split">
-      <div><div class="eyebrow">Our story</div><h2>Built on big ideas.</h2></div>
-      <div><p>Anay Makers Lab explores technology, engineering, entrepreneurship and 3D printing. Our goal is to turn imagination into real products through creativity and innovation.</p><p id="interests">Our interests include automobiles, programming, robotics, digital design and the future of technology.</p><a class="button light" href="#team">Meet the team →</a></div>
-    </div>
-  </section>
-  <section class="section container" id="why" style="padding-top:0">
-    <div class="eyebrow">The Makers Lab difference</div><h2>Why choose us?</h2>
-    <div class="steps">
-      <article class="step"><h3>Made with care</h3><p>Thoughtful design and attention to detail.</p></article>
-      <article class="step"><h3>Colorful creations</h3><p>Discover our current rainbow collection.</p></article>
-      <article class="step"><h3>Creative ideas</h3><p>Fun designs and useful everyday accessories.</p></article>
-      <article class="step"><h3>Easy shopping</h3><p>Browse, save favorites and prepare an order request.</p></article>
-    </div>
-  </section>
-  <section class="section container" id="team" style="padding-top:0">
-    <div class="eyebrow">Meet the team</div><h2>One vision. Two creative minds.</h2>
-    <div class="team-grid">
-      <article class="team-card"><div class="initials">AP</div><h3>Anay</h3><div class="eyebrow">Founder, Owner &amp; CEO</div><p>The creator of Anay Makers Lab, leading product design, the website and the business vision.</p></article>
-      <article class="team-card"><div class="initials">SS</div><h3>Shouvik</h3><div class="eyebrow">Creative Partner</div><p>Contributes inspiration, imaginative ideas and creative brainstorming.</p></article>
-    </div>
-  </section>
-  <section class="section dark-section" id="youtube">
-    <div class="container split"><div><div class="eyebrow">Beyond the workshop</div><h2>Watch. Explore. Create.</h2></div><div><p>Discover videos, creative projects and gaming on our YouTube channel.</p><a class="button outline" href="https://www.youtube.com/@Bigbroisthegoat" target="_blank" rel="noopener noreferrer">Visit YouTube ↗</a></div></div>
-  </section>
-  <section class="section container faq" id="faq">
-    <div><div class="eyebrow">Need help?</div><h2>Frequently asked questions.</h2></div>
-    <div>
-      <details><summary>What are your products made from?</summary><p>Our products are made using 3D printing. Material details can be confirmed for each product before an order is finalized.</p></details>
-      <details><summary>Can I choose a different color?</summary><p>Rainbow is the current color option. Other colors may become available in the future.</p></details>
-      <details><summary>How do I order?</summary><p>Add products to your cart, review your order, then use Gmail or your email app to send the request. We will confirm the details.</p></details>
-      <details><summary>Do I need an account?</summary><p>No account is required. You can browse and prepare an order request as a guest.</p></details>
-      <details><summary>Can I pay directly on the website?</summary><p>Online payments are not available yet. Payment arrangements are confirmed separately before fulfillment.</p></details>
-      <details><summary>How long does an order take?</summary><p>Timing depends on product, quantity and materials. Availability and estimated timing are confirmed by email.</p></details>
-      <details><summary>Do you offer delivery or pickup?</summary><p>Delivery and pickup options, including any charges, are confirmed individually before ordering.</p></details>
-      <details><summary>Can I order a custom design?</summary><p>Yes, you can send a request for a custom project. We will confirm whether the design is feasible.</p></details>
-    </div>
-  </section>
-  <section class="section dark-section" id="contact">
-    <div class="container split"><div><div class="eyebrow">Get in touch</div><h2>Let's connect.</h2></div><div><p>Questions about your order, a product or a custom project? Contact the store through email.</p><button class="button gold" id="generalContact">Contact the store →</button></div></div>
-  </section>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="eyebrow">
+WELCOME TO ANAY MAKERS LAB
+</div>
+
+<h1>
+IDEAS.<br>
+DESIGNED.<br>
+<span>MADE REAL.</span>
+</h1>
+
+<p>
+Explore creative 3D-printed products,
+unique gifts and everyday accessories.
+</p>
+
+<div class="hero-actions">
+
+<button onclick="goShop()">
+Explore Products →
+</button>
+
+<button class="outline"
+onclick="location.hash='about'">
+Our Story
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="wrap" id="shop">
+
+<div class="eyebrow">
+THE MAKERS COLLECTION
+</div>
+
+<h2>Shop Products</h2>
+
+<div class="gold-line"></div>
+
+<div class="tools">
+
+<input
+id="search"
+type="search"
+placeholder="Search products..."
+aria-label="Search products">
+
+<select id="sort" aria-label="Sort products">
+<option value="featured">Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+
+</div>
+
+<div class="categories" id="categories"></div>
+
+<p id="productCount"></p>
+
+<div class="grid" id="grid"></div>
+
+</section>
+
+<section class="premium center" id="about">
+
+<div class="eyebrow">OUR STORY</div>
+
+<h2>Built on Big Ideas.</h2>
+
+<div class="gold-line"></div>
+
+<p>
+Anay Makers Lab is a creative project
+combining engineering, technology,
+entrepreneurship and 3D printing.
+</p>
+
+<p>
+Our goal is to turn imagination into
+real products through design and innovation.
+</p>
+
+<button onclick="goShop()">
+Discover Our Collection
+</button>
+
+</section>
+
+<section class="premium" id="interests">
+
+<div class="eyebrow">WHAT WE LOVE</div>
+
+<h2>Interests &amp; Innovation.</h2>
+
+<div class="features">
+
+<article class="feature">
+<h3>Automobiles</h3>
+<p>Exploring automotive design and engineering.</p>
+</article>
+
+<article class="feature">
+<h3>Technology</h3>
+<p>Discovering computers, robotics and coding.</p>
+</article>
+
+<article class="feature">
+<h3>3D Printing</h3>
+<p>Turning digital designs into physical creations.</p>
+</article>
+
+<article class="feature">
+<h3>Entrepreneurship</h3>
+<p>Learning how to build and grow a business.</p>
+</article>
+
+</div>
+
+</section>
+
+<section class="premium" id="ordering">
+
+<div class="eyebrow">SIMPLE AND EASY</div>
+
+<h2>How Ordering Works.</h2>
+
+<div class="features">
+
+<div class="feature">
+<div class="number">01</div>
+<h3>Explore</h3>
+<p>Choose your favorite products.</p>
+</div>
+
+<div class="feature">
+<div class="number">02</div>
+<h3>Add to Cart</h3>
+<p>Review products and quantities.</p>
+</div>
+
+<div class="feature">
+<div class="number">03</div>
+<h3>Request Order</h3>
+<p>Choose pickup or local delivery and send your request.</p>
+</div>
+
+<div class="feature">
+<div class="number">04</div>
+<h3>Receive</h3>
+<p>Confirm the final price and collection arrangements.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="premium center" id="team">
+
+<div class="eyebrow">MEET THE TEAM</div>
+
+<h2>Two Creative Minds.</h2>
+
+<div class="team">
+
+<article class="feature">
+
+<div class="avatar">AP</div>
+
+<h3>Anay Pradhan</h3>
+
+<strong>Founder, Owner &amp; CEO</strong>
+
+<p>
+Founder of Anay Makers Lab and creator
+of its products and website.
+</p>
+
+</article>
+
+<article class="feature">
+
+<div class="avatar">SS</div>
+
+<h3>Shouvik Shukla</h3>
+
+<strong>Creative Partner &amp; Best Friend</strong>
+
+<p>
+Contributing new ideas, imagination
+and creativity to the Makers Lab journey.
+</p>
+
+</article>
+
+</div>
+
+</section>
+
+<section class="premium center" id="youtube">
+
+<div class="eyebrow">WATCH AND EXPLORE</div>
+
+<h2>Beyond the Workshop.</h2>
+
+<p>
+Explore our gaming videos, creative projects
+and more on YouTube.
+</p>
+
+<a href="https://www.youtube.com/@Bigbroisthegoat"
+target="_blank"
+rel="noopener noreferrer">
+Visit YouTube Channel ↗
+</a>
+
+</section>
+
+<section class="premium" id="faq">
+
+<div class="eyebrow">CUSTOMER INFORMATION</div>
+
+<h2>Frequently Asked Questions.</h2>
+
+<details>
+<summary>What payment methods are available?</summary>
+<p>
+Cash is available for pickup.
+Local delivery payment arrangements are
+confirmed by email. Online payments are unavailable.
+</p>
+</details>
+
+<details>
+<summary>Can I choose another color?</summary>
+<p>Rainbow is currently the available color.</p>
+</details>
+
+<details>
+<summary>Do you offer shipping?</summary>
+<p>We currently offer pickup and local delivery only.</p>
+</details>
+
+<details>
+<summary>How long does printing take?</summary>
+<p>
+Printing time depends on product size,
+quantity and material availability.
+</p>
+</details>
+
+<details>
+<summary>Do you accept custom requests?</summary>
+<p>
+Yes. Custom designs depend on material
+availability and production requirements.
+</p>
+</details>
+
+</section>
+
+<section class="premium center" id="contact">
+
+<div class="eyebrow">GET IN TOUCH</div>
+
+<h2>Let's Create Something.</h2>
+
+<p>
+Have a custom design idea or a question
+about an existing order?
+</p>
+
+<button onclick="contactStore()">
+Custom Print Request
+</button>
+
+</section>
+
 </main>
+
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div><h3>ANAY MAKERS LAB</h3><p>Ideas. Designed. Made Real.</p><p style="margin-top:10px">Creative 3D-printed gifts, toys and accessories.</p></div>
-      <div><h3>Explore</h3><a href="#shop">Shop</a><a href="#custom">Custom prints</a><a href="#about">Our story</a><a href="#team">Meet the team</a><a href="#youtube">YouTube</a></div>
-      <div><h3>Customer help</h3><a href="#ordering">How ordering works</a><a href="#reviews">Customer feedback</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
-    </div>
-    <div class="footer-bottom"><span>© 2026 Anay Makers Lab</span><a href="#">Back to top ↑</a></div>
-  </div>
+
+<h3>ANAY MAKERS LAB</h3>
+
+<p>Ideas. Designed. Made Real.</p>
+
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#team">Team</a>
+<a href="#faq">FAQ</a>
+<a href="#">Back to Top ↑</a>
+
+<p>© 2026 Anay Makers Lab</p>
+
 </footer>
 
-<dialog id="detail" class="detail" aria-labelledby="detailTitle">
-  <div class="dialog-header"><h2 id="detailTitle">Product details</h2><button class="close-button" data-close="detail" aria-label="Close product details">×</button></div>
-  <div class="detail-body" id="detailBody"></div>
-</dialog>
-<dialog id="basket" class="drawer" aria-labelledby="basketTitle">
-  <div class="dialog-header"><h2 id="basketTitle">Your cart</h2><button class="close-button" data-close="basket" aria-label="Close cart">×</button></div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-bottom" id="cartFooter"></div>
-</dialog>
-<dialog id="wishlist" class="drawer" aria-labelledby="wishlistTitle">
-  <div class="dialog-header"><h2 id="wishlistTitle">Your wishlist</h2><button class="close-button" data-close="wishlist" aria-label="Close wishlist">×</button></div>
-  <div class="drawer-body" id="wishlistBody"></div>
-  <div class="drawer-bottom"><button class="button dark wide" data-close="wishlist">Continue shopping</button></div>
-</dialog>
-<div class="toast" id="status" role="status" aria-live="polite"></div>
-<script>
-// Product catalog and store contact retained from your existing website.
-const products = [
+<dialog id="basket" aria-labelledby="basketTitle">
 
+<div class="dialog-header">
+
+<h2 id="basketTitle">Your Cart</h2>
+
+<button class="close"
+aria-label="Close cart"
+onclick="basket.close()">
+✕
+</button>
+
+</div>
+
+<div id="cartBody"></div>
+<div id="cartFooter"></div>
+
+</dialog>
+
+<pre id="receipt"></pre>
+
+<script>
+
+// STORE SETTINGS
+
+const BUSINESS_EMAIL = "anaypradhan10@gmail.com";
+
+const products = [
   {
     id: "otter",
     name: "Articulated Otter",
@@ -537,9 +1028,8 @@ const products = [
     category: "Toys",
     tag: "Featured Product",
     img: "Photoroom_20261124_132825.JPG",
-    desc: "A fun, flexible articulated otter. Great for a desk, decoration or gift."
+    desc: "A flexible articulated otter for your desk or collection."
   },
-
   {
     id: "stand",
     name: "Phone Stand",
@@ -547,18 +1037,17 @@ const products = [
     category: "Accessories",
     tag: "Everyday Essential",
     img: "IMG_2575.jpeg",
-    desc: "A simple and useful 3D-printed stand designed to hold your phone."
+    desc: "A practical 3D-printed stand for your phone."
   },
-
   {
     id: "gift",
     name: "Holiday Gift",
     price: 5,
     category: "Gifts",
     tag: "Special Collection",
-    desc: "A fun 3D-printed gift for birthdays, holidays and special occasions."
+    img: "",
+    desc: "A creative gift for holidays and special occasions."
   },
-
   {
     id: "elephant",
     name: "Dumbo Elephant Planter",
@@ -566,378 +1055,668 @@ const products = [
     category: "Decor",
     tag: "Rainbow Edition",
     img: "Photoroom_20261124_131804.JPG",
-    desc: "A colorful elephant planter for small plants and decoration."
+    desc: "A colorful elephant planter for small plants."
   }
-
 ];
-
-const BUSINESS_EMAIL = 'anaypradhan10@gmail.com';
-
 
 const $ = id => document.getElementById(id);
 
-const money = amount => "$" + amount.toFixed(2);
-const productById = id => products.find(product => product.id === id);
-const CART_KEY = "aml-cart-v1";
-const WISHLIST_KEY = "aml-wishlist-v1";
+const basket = $("basket");
+
+const money = n => "$" + n.toFixed(2);
+
 let category = "All";
 let cart = [];
-let favorites = new Set();
 let checkoutState = null;
-let toastTimer;
 
-function readStorage(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
-  catch { return fallback; }
-}
-function writeStorage(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
-}
-// Retain existing carts and safely combine duplicate lines.
-const savedCart = readStorage(CART_KEY, []);
-if (Array.isArray(savedCart)) {
-  for (const item of savedCart) {
-    if (!item || !productById(item.id) || item.color !== "Rainbow" ||
-        !Number.isInteger(item.qty) || item.qty < 1) continue;
-    const existing = cart.find(line => line.id === item.id);
-    if (existing) existing.qty = Math.min(99, existing.qty + item.qty);
-    else cart.push({ id:item.id, color:"Rainbow", qty:Math.min(99,item.qty) });
+// LOAD SAVED CART
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("aml-cart-v1") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    cart = saved.filter(item =>
+      item &&
+      products.some(p => p.id === item.id) &&
+      Number.isInteger(item.qty) &&
+      item.qty > 0 &&
+      item.qty <= 99
+    );
   }
-}
-const savedFavorites = readStorage(WISHLIST_KEY, []);
-if (Array.isArray(savedFavorites)) favorites = new Set(savedFavorites.filter(id => productById(id)));
+} catch {}
 
-function notify(message) {
-  const status = $("status");
-  const activeDialog = document.querySelector("dialog[open]");
-  (activeDialog || document.body).append(status);
-  status.textContent = message;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { $("status").textContent = ""; }, 2200);
+// PRODUCT LOOKUP
+
+function productById(id) {
+  return products.find(p => p.id === id);
 }
-function closeDialog(id) {
-  const dialog = $(id);
-  if (dialog.open) dialog.close();
+
+// PRODUCT PHOTOS
+
+function photo(p) {
+  if (!p.img) {
+    return `
+      <div class="photo placeholder">
+        HOLIDAY<br>GIFT
+      </div>
+    `;
+  }
+
+  return `
+    <img
+      class="photo"
+      src="${p.img}"
+      alt="${p.name}"
+      loading="lazy"
+      onerror="this.onerror=null;
+      this.alt='Product photo unavailable'">
+  `;
 }
-function openDialog(id) {
-  for (const other of ["detail","basket","wishlist"]) if (other !== id) closeDialog(other);
-  if (!$(id).open) $(id).showModal();
-}
-function photo(product) {
-  if (product.img) return '<img class="product-photo" loading="lazy" src="' + product.img +
-    '" alt="' + product.name + '" data-product-image><div class="photo-fallback" hidden>' + product.name + '</div>';
-  return '<div class="photo-fallback" role="img" aria-label="Holiday Gift illustration"><span class="gift-art" aria-hidden="true"></span></div>';
-}
-// Use the repository asset first; when opened as a standalone download, try its original live URL.
-function installImageFallbacks() {
-  document.querySelectorAll("img[data-product-image]").forEach(img => {
-    if (img.dataset.fallbackReady) return;
-    img.dataset.fallbackReady = "true";
-    function handleError() {
-      if (!img.dataset.triedLive && location.hostname !== "anaymakerslab.com") {
-        img.dataset.triedLive = "true";
-        const filename = img.getAttribute("src").split("/").pop();
-        img.src = "https://anaymakerslab.com/" + encodeURIComponent(filename);
-      } else {
-        img.hidden = true;
-        img.style.display = "none";
-        const fallback = img.nextElementSibling;
-        if (fallback) fallback.hidden = false;
-      }
-    }
-    img.addEventListener("error", handleError);
-    if (img.complete && !img.naturalWidth) handleError();
-  });
-}
-function favoriteButton(product) {
-  const saved = favorites.has(product.id);
-  return '<button class="favorite" data-action="favorite" data-id="' + product.id +
-    '" aria-label="' + (saved ? "Remove " : "Save ") + product.name + ' ' +
-    (saved ? "from wishlist" : "to wishlist") + '" aria-pressed="' + saved + '">' +
-    (saved ? "♥" : "♡") + '</button>';
-}
+
+// PRODUCT DISPLAY
+
 function renderProducts() {
-  const query = $("search").value.trim().toLowerCase();
-  let list = products.filter(product => (category === "All" || category === product.category) &&
-    (product.name + " " + product.desc + " " + product.category + " Rainbow").toLowerCase().includes(query));
-  const sort = $("sort").value;
-  if (sort === "low") list.sort((a,b) => a.price-b.price);
-  if (sort === "high") list.sort((a,b) => b.price-a.price);
-  if (sort === "name") list.sort((a,b) => a.name.localeCompare(b.name));
-  $("heading").textContent = query ? "Search results." : category === "All" ? "The collection." : category + ".";
-  $("count").textContent = list.length + (list.length === 1 ? " product" : " products");
-  document.querySelectorAll("[data-category]").forEach(button =>
-    button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-  $("grid").innerHTML = list.map(product => `
-    <article class="product-card">
-      <div class="product-media">
-        <button class="image-button" data-action="details" data-id="${product.id}" aria-label="View ${product.name}">${photo(product)}</button>
-        <span class="product-badge">${product.tag}</span>
-        ${favoriteButton(product)}
+
+  const query = $("search").value
+    .trim()
+    .toLowerCase();
+
+  const list = products.filter(p =>
+    (category === "All" ||
+     category === p.category) &&
+    `${p.name} ${p.desc} ${p.category}`
+      .toLowerCase()
+      .includes(query)
+  );
+
+  if ($("sort").value === "low") {
+    list.sort((a,b) => a.price - b.price);
+  }
+
+  if ($("sort").value === "high") {
+    list.sort((a,b) => b.price - a.price);
+  }
+
+  $("productCount").textContent =
+    `${list.length} product${list.length === 1 ? "" : "s"}`;
+
+  $("grid").innerHTML = list.map(p => `
+
+    <article class="card">
+
+      ${photo(p)}
+
+      <div class="info">
+
+        <div class="tag">${p.tag}</div>
+
+        <h3>${p.name}</h3>
+
+        <p>${p.desc}</p>
+
+        <div class="price">${money(p.price)}</div>
+
+        <button onclick="addToCart('${p.id}')">
+          Add to Cart
+        </button>
+
+        <button class="outline"
+          onclick="buyNow('${p.id}')">
+          Order Now
+        </button>
+
       </div>
-      <div class="product-info">
-        <span class="category-name">${product.category} · Rainbow</span>
-        <button class="product-name" data-action="details" data-id="${product.id}">${product.name}</button>
-        <p class="description">${product.desc}</p>
-        <div class="price">${money(product.price)}</div>
-        <button class="button dark wide" data-action="add" data-id="${product.id}">Add to cart</button>
-        <button class="button light wide" data-action="details" data-id="${product.id}">View details</button>
-      </div>
-    </article>`).join("") || '<div class="empty-state"><strong>No matching products.</strong><p>Try another search or clear your filters.</p><button class="button dark" data-action="clear-filters">Show all products</button></div>';
-  installImageFallbacks();
+
+    </article>
+
+  `).join("") || "<p>No matching products.</p>";
+
+  $("categories").innerHTML = [
+    "All",
+    "Toys",
+    "Accessories",
+    "Gifts",
+    "Decor"
+  ].map(c => `
+
+    <button
+      class="${category === c ? "active" : ""}"
+      onclick="chooseCategory('${c}')">
+      ${c}
+    </button>
+
+  `).join("");
+
 }
-function saveCart() {
-  writeStorage(CART_KEY, cart);
-  $("cartCount").textContent = cart.reduce((sum,line) => sum + line.qty,0);
-}
-function setCartQuantity(id, qty) {
-  const item = cart.find(line => line.id === id);
-  if (!item) return;
-  if (qty <= 0) cart = cart.filter(line => line.id !== id);
-  else item.qty = Math.min(99,qty);
-  checkoutState = null;
-  saveCart();
-  if ($("basket").open) renderCart();
-}
-function addToCart(id, qty = 1) {
-  const product = productById(id);
-  if (!product) return;
-  qty = Math.max(1,Math.min(99,Math.floor(Number(qty) || 1)));
-  const item = cart.find(line => line.id === id);
-  if (item) {
-    if (item.qty === 99) { notify("Maximum quantity reached."); return; }
-    item.qty = Math.min(99,item.qty + qty);
-  } else cart.push({id,color:"Rainbow",qty});
-  checkoutState = null;
-  saveCart();
-  if ($("basket").open) renderCart();
-  notify(product.name + " added to cart");
-}
-function toggleFavorite(id) {
-  if (!productById(id)) return;
-  if (favorites.has(id)) { favorites.delete(id); notify("Removed from wishlist"); }
-  else { favorites.add(id); notify("Saved to wishlist"); }
-  writeStorage(WISHLIST_KEY,[...favorites]);
-  $("wishlistCount").textContent = favorites.size;
+
+function chooseCategory(c) {
+  category = c;
+  $("search").value = "";
   renderProducts();
-  if ($("wishlist").open) renderWishlist();
 }
-function renderWishlist() {
-  const list = products.filter(product => favorites.has(product.id));
-  $("wishlistBody").innerHTML = list.map(product => `
-    <div class="cart-line">
-      ${photo(product)}
-      <div><h3>${product.name}</h3><small>${money(product.price)}</small>
-        <div class="cart-line-actions"><button class="button dark" data-action="add" data-id="${product.id}">Add to cart</button>
-        <button class="remove" data-action="favorite" data-id="${product.id}">Remove</button></div>
-      </div>
-    </div>`).join("") || '<div class="empty-state"><strong>Your wishlist is empty.</strong><p>Tap the heart on a product to save it here.</p></div>';
-  installImageFallbacks();
+
+function goShop() {
+  $("shop").scrollIntoView();
 }
-function showDetail(id) {
-  const product = productById(id);
-  if (!product) return;
-  $("detailBody").innerHTML = `
-  <div class="detail-grid">
-    <div>${photo(product)}</div>
-    <div>
-      <div class="eyebrow">${product.tag}</div>
-      <h2>${product.name}</h2>
-      <p class="description">${product.desc}</p>
-      <div class="price">${money(product.price)}</div>
-      <p><span class="color-swatch" aria-hidden="true"></span><strong>Rainbow</strong></p>
-      <p class="description">Color and availability confirmed before order.</p>
-      <label class="field">Quantity
-        <input id="detailQty" type="number" min="1" max="99" step="1" value="1">
-      </label>
-      <div class="detail-actions">
-        <button class="button dark wide" data-action="detail-add" data-id="${id}">Add to cart</button>
-        <button class="button gold wide" data-action="buy" data-id="${id}">Buy now</button>
-      </div>
-    </div>
-  </div>`;
-  installImageFallbacks();
-  openDialog("detail");
+
+// SAVE CART
+
+function saveCart() {
+
+  try {
+    localStorage.setItem(
+      "aml-cart-v1",
+      JSON.stringify(cart)
+    );
+  } catch {}
+
+  $("cartCount").textContent =
+    cart.reduce((sum,item) =>
+      sum + item.qty, 0);
 }
-function total() { return cart.reduce((sum,line) => sum + productById(line.id).price * line.qty,0); }
+
+// ADD PRODUCT
+
+function addToCart(id) {
+
+  if (!productById(id)) return;
+
+  const item = cart.find(x => x.id === id);
+
+  if (item) {
+    if (item.qty >= 99) {
+      alert("Maximum quantity reached.");
+      return;
+    }
+
+    item.qty++;
+
+  } else {
+
+    cart.push({
+      id,
+      qty: 1,
+      color: "Rainbow"
+    });
+
+  }
+
+  checkoutState = null;
+
+  saveCart();
+  openCart();
+}
+
+function buyNow(id) {
+  addToCart(id);
+  checkout();
+}
+
+// CALCULATE TOTAL
+
+function total() {
+  return cart.reduce((sum,item) =>
+    sum + productById(item.id).price * item.qty,
+    0
+  );
+}
+
+// CHANGE QUANTITY
+
+function changeQuantity(index,amount) {
+
+  cart[index].qty += amount;
+
+  if (cart[index].qty <= 0) {
+    cart.splice(index,1);
+  } else {
+    cart[index].qty = Math.min(
+      cart[index].qty,99
+    );
+  }
+
+  checkoutState = null;
+
+  saveCart();
+  renderCart();
+}
+
+function removeItem(index) {
+  cart.splice(index,1);
+  checkoutState = null;
+  saveCart();
+  renderCart();
+}
+
+// SHOPPING CART
+
+function openCart() {
+
+  renderCart();
+
+  if (!basket.open) {
+    basket.showModal();
+  }
+
+  $("cartBody").scrollTop = 0;
+}
+
 function renderCart() {
-  $("basketTitle").textContent = "Your cart";
-  $("cartBody").innerHTML = cart.map(item => {
-    const product = productById(item.id);
-    return `<article class="cart-line">
-      ${photo(product)}
-      <div><h3>${product.name}</h3><small>Rainbow · ${money(product.price)} each</small>
-        <div class="cart-line-actions">
-          <div class="qty"><button data-action="decrease" data-id="${item.id}" aria-label="Decrease ${product.name} quantity">−</button>
-            <span>${item.qty}</span><button data-action="increase" data-id="${item.id}" aria-label="Increase ${product.name} quantity" ${item.qty >= 99 ? "disabled" : ""}>+</button></div>
-          <strong>${money(product.price*item.qty)}</strong>
-          <button class="remove" data-action="remove" data-id="${item.id}">Remove</button>
+
+  $("basketTitle").textContent = "Your Cart";
+
+  if (!cart.length) {
+
+    $("cartBody").innerHTML = `
+      <h3>Your cart is empty.</h3>
+      <p>Explore our collection to get started.</p>
+    `;
+
+    $("cartFooter").innerHTML = `
+      <button onclick="basket.close();goShop()">
+        Continue Shopping
+      </button>
+    `;
+
+    return;
+  }
+
+  $("cartBody").innerHTML = cart.map((item,i) => {
+
+    const p = productById(item.id);
+
+    return `
+
+      <div class="cart-item">
+
+        <h3>${p.name}</h3>
+
+        <p>
+          Rainbow · ${money(p.price)} each
+        </p>
+
+        <div class="quantity">
+
+          <button
+            aria-label="Decrease quantity"
+            onclick="changeQuantity(${i},-1)">
+            −
+          </button>
+
+          <strong>${item.qty}</strong>
+
+          <button
+            aria-label="Increase quantity"
+            onclick="changeQuantity(${i},1)">
+            +
+          </button>
+
+          <strong>
+            ${money(p.price * item.qty)}
+          </strong>
+
+          <button
+            class="outline"
+            onclick="removeItem(${i})">
+            Remove
+          </button>
+
         </div>
-      </div></article>`;
-  }).join("") || '<div class="empty-state"><strong>Your cart is empty.</strong><p>Find a favorite creation to start your order.</p></div>';
-  $("cartFooter").innerHTML = cart.length ? `
-    <div class="subtotal"><span>Subtotal</span><span>${money(total())}</span></div>
-    <p class="notice">No payment is collected here. Final price, availability and pickup or delivery are confirmed by email.</p>
-    <button class="button gold wide" data-action="checkout">Proceed to order request →</button>
-    <button class="button light wide" style="margin-top:9px" data-close="basket">Continue shopping</button>`
-    : '<button class="button dark wide" data-close="basket">Continue shopping</button>';
-  installImageFallbacks();
+
+      </div>
+
+    `;
+
+  }).join("");
+
+  $("cartFooter").innerHTML = `
+
+    <div class="subtotal">
+      <span>Subtotal</span>
+      <span>${money(total())}</span>
+    </div>
+
+    <button onclick="checkout()">
+      Checkout →
+    </button>
+
+    <button class="outline"
+      onclick="basket.close()">
+      Continue Shopping
+    </button>
+
+  `;
 }
-function openCart() { renderCart(); openDialog("basket"); $("cartBody").scrollTop = 0; }
+
+// AUTOMATIC ORDER REFERENCE
+
 function newReference() {
-  const date = new Date().toISOString().slice(0,10).replaceAll("-","");
-  const code = typeof crypto !== "undefined" && crypto.getRandomValues
-    ? Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase()
-    : Math.random().toString(36).slice(2,10).toUpperCase();
+
+  const date = new Date()
+    .toISOString()
+    .slice(0,10)
+    .replaceAll("-","");
+
+  const code = Array.from(
+    crypto.getRandomValues(new Uint8Array(4)),
+    n => n.toString(16).padStart(2,"0")
+  ).join("").toUpperCase();
+
   return "AML-" + date + "-" + code;
 }
+
+// CHECKOUT
+
+function checkout() {
+
+  if (!cart.length) return;
+
+  if (!checkoutState) {
+
+    checkoutState = {
+      reference: newReference(),
+      fulfillment: "Pickup",
+      note: ""
+    };
+
+  }
+
+  $("basketTitle").textContent = "Checkout";
+
+  $("cartBody").innerHTML = `
+
+    <div class="subtotal">
+      <span>Subtotal</span>
+      <span>${money(total())}</span>
+    </div>
+
+    <p>
+      Request number:
+      <strong>${checkoutState.reference}</strong>
+    </p>
+
+    <label class="field">
+
+      Delivery Method
+
+      <select id="fulfillment">
+        <option>Pickup</option>
+        <option>Local delivery</option>
+      </select>
+
+    </label>
+
+    <div class="payment-box">
+
+      <h3>Payment Method</h3>
+
+      <strong id="paymentMethod"></strong>
+
+      <p id="paymentDescription"></p>
+
+      <p>
+        Online payments are currently unavailable.
+      </p>
+
+    </div>
+
+    <label class="field">
+
+      Order Notes (Optional)
+
+      <textarea
+        id="orderNote"
+        rows="3"
+        maxlength="400"
+        placeholder="Product requests only. Do not enter payment details or addresses."></textarea>
+
+    </label>
+
+    <label class="field">
+
+      Order Summary
+
+      <textarea id="orderText" readonly></textarea>
+
+    </label>
+
+    <p class="notice">
+
+      Send your request through your email app.
+      We will confirm availability, final price
+      and pickup or delivery arrangements.
+      No payment has been collected.
+
+    </p>
+
+    <p id="copyStatus" role="status"></p>
+
+  `;
+
+  $("cartFooter").innerHTML = `
+
+    <button onclick="sendOrder(true)">
+      Open Gmail Draft ↗
+    </button>
+
+    <button class="outline"
+      onclick="sendOrder(false)">
+      Open Email Draft
+    </button>
+
+    <button class="outline"
+      onclick="copyOrder()">
+      Copy Order Summary
+    </button>
+
+    <button class="outline"
+      onclick="printOrder()">
+      Print / Save PDF
+    </button>
+
+    <button class="outline"
+      onclick="renderCart()">
+      Back to Cart
+    </button>
+
+  `;
+
+  $("fulfillment").value =
+    checkoutState.fulfillment;
+
+  $("orderNote").value =
+    checkoutState.note;
+
+  $("fulfillment").addEventListener(
+    "change",updateOrderSummary
+  );
+
+  $("orderNote").addEventListener(
+    "input",updateOrderSummary
+  );
+
+  $("cartBody").scrollTop = 0;
+
+  updateOrderSummary();
+}
+
+// PAYMENT INFORMATION
+
+function paymentLabel() {
+
+  return $("fulfillment").value === "Pickup"
+    ? "Cash on Pickup"
+    : "Payment arranged by email";
+
+}
+
+// BUILD ORDER SUMMARY
+
 function buildOrderSummary() {
+
   const lines = cart.map(item => {
-    const product = productById(item.id);
-    return item.qty + " × " + product.name + " (Rainbow) — " + money(item.qty * product.price);
+
+    const p = productById(item.id);
+
+    return `${item.qty} × ${p.name} (Rainbow) — ${money(item.qty * p.price)}`;
+
   });
+
   return [
-    "Anay Makers Lab Order Request",
-    "Request reference: " + checkoutState.reference,
+
+    "ANAY MAKERS LAB",
+    "ORDER REQUEST",
+    "",
+    "Reference: " + checkoutState.reference,
     "",
     ...lines,
     "",
     "Subtotal: " + money(total()),
-    "Fulfillment preference: " + $("fulfillment").value,
-    $("orderNote").value.trim() ? "Notes: " + $("orderNote").value.trim() : "",
+    "Delivery: " + $("fulfillment").value,
+    "Payment: " + paymentLabel(),
     "",
-    "Please confirm availability, final price and fulfillment arrangements."
-  ].filter((line,index,arr) => line !== "" || arr[index-1] !== "").join("\n");
+    $("orderNote").value.trim()
+      ? "Notes: " + $("orderNote").value.trim()
+      : "",
+    "",
+    "Please confirm availability and final price.",
+    "Status: Awaiting confirmation.",
+    "No payment collected."
+
+  ].join("\\n").replaceAll("\\n", "\n");
+
 }
+
 function updateOrderSummary() {
-  checkoutState.fulfillment = $("fulfillment").value;
-  checkoutState.note = $("orderNote").value;
-  $("orderText").value = buildOrderSummary();
+
+  checkoutState.fulfillment =
+    $("fulfillment").value;
+
+  checkoutState.note =
+    $("orderNote").value;
+
+  $("paymentMethod").textContent =
+    paymentLabel();
+
+  $("paymentDescription").textContent =
+    $("fulfillment").value === "Pickup"
+      ? "Bring cash when collecting your confirmed order."
+      : "Local availability, delivery fees and payment arrangements will be confirmed by email.";
+
+  $("orderText").value =
+    buildOrderSummary();
+
+  $("receipt").textContent =
+    buildOrderSummary();
+
 }
-function checkout() {
-  if (!cart.length) return;
-  if (!checkoutState) checkoutState = {reference:newReference(), fulfillment:"Please confirm options", note:""};
-  $("cartBody").scrollTop = 0;
-  $("basketTitle").textContent = "Order request";
-  $("cartBody").innerHTML = `
-    <p>Review your request, then send it using your email app. The store will reply to confirm the order.</p>
-    <p class="checkout-ref">Request reference: <strong>${checkoutState.reference}</strong></p>
-    <label class="field">Fulfillment preference
-      <select id="fulfillment">
-  <option>Please confirm options</option>
-  <option>Pickup</option>
-  <option>Local delivery</option>
-</select><option>Please confirm options</option><option>Pickup</option><option>Local delivery</option><option>Shipping</option></select>
-    </label>
-    <label class="field">Notes (optional)
-      <textarea id="orderNote" rows="3" maxlength="500" placeholder="Any product questions or requests?"></textarea>
-    </label>
-    <label class="field">Order summary<textarea id="orderText" readonly></textarea></label>
-    <p class="notice">This is an order request, not a confirmed order. Avoid entering payment information or a home address in the notes.</p>`;
-  $("cartFooter").innerHTML = `
-    <div class="checkout-actions">
-      <button class="button gold wide" data-action="gmail">Send order via Gmail ↗</button>
-      <button class="button dark wide" data-action="email">Send via email app</button>
-      <button class="button light wide" data-action="copy">Copy order summary</button>
-      <button class="button light wide" data-action="back-cart">Back to cart</button>
-    </div>`;
-  $("fulfillment").value = checkoutState.fulfillment;
-  $("orderNote").value = checkoutState.note;
-  $("fulfillment").addEventListener("change",updateOrderSummary);
-  $("orderNote").addEventListener("input",updateOrderSummary);
-  updateOrderSummary();
-}
+
+// EMAIL ORDER REQUEST
+
 function sendOrder(useGmail) {
+
   if (!checkoutState || !cart.length) return;
-  const subject = "Anay Makers Lab - New Order Request " + checkoutState.reference;
+
+  const subject =
+    "Anay Makers Lab - Order " +
+    checkoutState.reference;
+
   const body = buildOrderSummary();
+
   if (useGmail) {
-    const url = new URL("https://mail.google.com/mail/");
+
+    const url = new URL(
+      "https://mail.google.com/mail/"
+    );
+
     url.searchParams.set("view","cm");
     url.searchParams.set("fs","1");
     url.searchParams.set("to",BUSINESS_EMAIL);
     url.searchParams.set("su",subject);
     url.searchParams.set("body",body);
-    window.open(url.href,"_blank","noopener,noreferrer");
+
+    window.open(
+      url.href,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
   } else {
-    location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    location.href =
+      "mailto:" + BUSINESS_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
   }
 }
+
+// COPY SUMMARY
+
 async function copyOrder() {
+
   const field = $("orderText");
+
   try {
-    await navigator.clipboard.writeText(field.value);
-    notify("Order summary copied");
+
+    await navigator.clipboard.writeText(
+      field.value
+    );
+
+    $("copyStatus").textContent =
+      "Order summary copied!";
+
   } catch {
+
     field.focus();
     field.select();
-    notify("Order summary selected. Copy it to your email.");
+
+    $("copyStatus").textContent =
+      "Select Copy to copy your order summary.";
+
   }
 }
-function contactStore(subject, body) {
-  location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+// PRINT ORDER
+
+function printOrder() {
+  $("receipt").textContent =
+    buildOrderSummary();
+
+  window.print();
 }
-document.addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.close) { closeDialog(button.dataset.close); return; }
-  if (button.dataset.category) {
-    category = button.dataset.category;
-    $("search").value = "";
-    renderProducts();
-    return;
-  }
-  const id = button.dataset.id;
-  const item = cart.find(line => line.id === id);
-  switch (button.dataset.action) {
-    case "add": addToCart(id); openCart(); break;
-    case "details": showDetail(id); break;
-    case "favorite": toggleFavorite(id); break;
-    case "detail-add": addToCart(id,$("detailQty").value); openCart(); break;
-    case "buy": addToCart(id,$("detailQty").value); openCart(); checkout(); break;
-    case "increase": if (item) setCartQuantity(id,item.qty+1); break;
-    case "decrease": if (item) setCartQuantity(id,item.qty-1); break;
-    case "remove": setCartQuantity(id,0); break;
-    case "checkout": checkout(); break;
-    case "back-cart": renderCart(); break;
-    case "gmail": sendOrder(true); break;
-    case "email": sendOrder(false); break;
-    case "copy": copyOrder(); break;
-    case "clear-filters": category = "All"; $("search").value = ""; renderProducts(); break;
-  }
-});
-$("cartOpen").addEventListener("click",openCart);
-$("wishlistOpen").addEventListener("click",() => { renderWishlist(); openDialog("wishlist"); });
-$("searchToggle").addEventListener("click",() => {
-  $("searchForm").hidden = !$("searchForm").hidden;
-  $("searchToggle").setAttribute("aria-expanded",String(!$("searchForm").hidden));
-  if (!$("searchForm").hidden) $("search").focus();
-});
-$("searchForm").addEventListener("submit",event => {
-  event.preventDefault();
+
+// CUSTOM PRINT REQUEST
+
+function contactStore() {
+
+  location.href =
+    "mailto:" + BUSINESS_EMAIL +
+    "?subject=" +
+    encodeURIComponent(
+      "Custom 3D Print Request"
+    );
+}
+
+// SEARCH AND PRICE SORTING
+
+$("search").addEventListener("input",() => {
   category = "All";
   renderProducts();
-  $("shop").scrollIntoView();
 });
-$("search").addEventListener("input",() => { category = "All"; renderProducts(); });
-$("sort").addEventListener("change",renderProducts);
-$("reviewContact").addEventListener("click",() => contactStore("Anay Makers Lab - Customer Feedback","Hello! Here is my feedback about my order:\n\n"));
-$("customContact").addEventListener("click",() => contactStore("Anay Makers Lab - Custom Print Request","Hello! I would like to request a custom print.\n\nIdea:\nQuantity:\n"));
-$("generalContact").addEventListener("click",() => contactStore("Anay Makers Lab - Store Question","Hello!\n\n"));
-for (const id of ["detail","basket","wishlist"]) {
-  $(id).addEventListener("close", () => {
-    if ($("status").parentElement === $(id)) document.body.append($("status"));
-  });
-  $(id).addEventListener("click",event => {
-    if (event.target !== $(id)) return;
-    const rect = $(id).getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(id);
-  });
-}
-$("wishlistCount").textContent = favorites.size;
-saveCart();
+
+$("sort").addEventListener(
+  "change",renderProducts
+);
+
+// START WEBSITE
+
 renderProducts();
-installImageFallbacks();
+saveCart();
+
 </script>
+
 </body>
 </html>
