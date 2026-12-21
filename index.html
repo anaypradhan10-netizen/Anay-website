@@ -429,6 +429,58 @@ dialog::backdrop {background:#000c;backdrop-filter:blur(5px)}
  * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style>
+/* PREMIUM TEAM LAYOUT */
+#team .team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 25px;
+}
+
+/* SMOOTH HOVER ANIMATIONS */
+.team-card,
+.product-card,
+.grid .card,
+.step,
+button {
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .team-card:hover,
+  .product-card:hover,
+  .grid .card:hover,
+  .step:hover {
+    transform: translateY(-8px) scale(1.025);
+    border-color: #e8c477;
+    box-shadow: 0 12px 35px #d4af3733;
+    z-index: 2;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #d4af3755;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .product-card,
+  .grid .card,
+  .step,
+  button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -640,17 +692,63 @@ dialog::backdrop {background:#000c;backdrop-filter:blur(5px)}
       <article class="step"><h3>Easy shopping</h3><p>Browse, save favorites and prepare an order request.</p></article>
     </div>
   </section>
-  <section class="section container" id="team" style="padding-top:0">
-    <div class="eyebrow">Meet the team</div><h2>One vision. Two creative minds.</h2>
-    <div class="team-grid">
-      <article class="team-card"><div class="initials">AP</div><h3>Anay</h3><div class="eyebrow">Founder, Owner &amp; CEO</div><p>Anay started Makers Lab, built its website and designs products. His love of automobiles and engineering shapes the ideas he brings to the printer.</p><div class="skills">DESIGN · CODE · LEADERSHIP</div></article>
-      <article class="team-card"><div class="initials">SS</div><h3>Shouvik</h3><div class="eyebrow">Creative Partner &amp; Best Friend</div><p>Shouvik brainstorms with Anay and brings fresh ideas to the workbench. Together they explore which designs to try next.</p><div class="skills">CREATIVITY · IDEAS · TEAMWORK</div></article>
-    </div>
-    <p class="team-quote">“Great ideas are even better together.”</p>
-  </section>
-  <section class="section dark-section" id="youtube">
-    <div class="container split"><div><div class="eyebrow">Beyond the workshop</div><h2>Watch. Explore. Create.</h2></div><div><p>Discover videos, creative projects and gaming on our YouTube channel.</p><a class="button outline" href="https://www.youtube.com/@Bigbroisthegoat" target="_blank" rel="noopener noreferrer">Visit YouTube ↗</a></div></div>
-  </section>
+<section class="section container" id="team" style="padding-top:0">
+
+  <div class="eyebrow">MEET THE TEAM</div>
+  <h2>Five Minds. One Vision.</h2>
+
+  <p>Built by ambition. Powered by creativity.
+  Strengthened by friendship.</p>
+
+  <div class="team-grid">
+
+    <article class="team-card">
+      <div class="initials">AP</div>
+      <h3>Anay Pradhan</h3>
+      <div class="eyebrow">Founder, Owner &amp; CEO</div>
+      <p>Leading the vision, engineering and future of Anay Makers Lab.</p>
+      <div class="skills">LEADERSHIP · BUSINESS · TECHNOLOGY</div>
+    </article>
+
+    <article class="team-card">
+      <div class="initials">SS</div>
+      <h3>Shouvik Shukla</h3>
+      <div class="eyebrow">Creative Partner &amp; Creative Director</div>
+      <p>Shaping creative ideas and the artistic direction of Makers Lab.</p>
+      <div class="skills">CREATIVITY · VISION · DESIGN</div>
+    </article>
+
+    <article class="team-card">
+      <div class="initials">AS</div>
+      <h3>Arjun Shastry</h3>
+      <div class="eyebrow">Creative Partner &amp; Product Designer</div>
+      <p>Exploring new product concepts and creative designs.</p>
+      <div class="skills">DESIGN · CONCEPTS · CREATIVITY</div>
+    </article>
+
+    <article class="team-card">
+      <div class="initials">GU</div>
+      <h3>Gleb Uzdyaev</h3>
+      <div class="eyebrow">Creative Partner &amp; Innovation Specialist</div>
+      <p>Exploring new technologies, ideas and possibilities.</p>
+      <div class="skills">INNOVATION · TECHNOLOGY · IDEAS</div>
+    </article>
+
+    <article class="team-card">
+      <div class="initials">JB</div>
+      <h3>Jitin Ballur</h3>
+      <div class="eyebrow">Creative Partner &amp; Product Manager</div>
+      <p>Helping organize product development, planning and improvements.</p>
+      <div class="skills">PRODUCTS · PLANNING · STRATEGY</div>
+    </article>
+
+  </div>
+
+  <p class="team-quote">
+    "Five friends. Endless ideas. One extraordinary vision."
+  </p>
+
+</section>
   <section class="section container faq" id="faq">
     <div><div class="eyebrow">Need help?</div><h2>Frequently asked questions.</h2></div>
     <div>
