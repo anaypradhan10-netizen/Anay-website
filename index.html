@@ -1318,6 +1318,65 @@ window.addEventListener("resize",queueShowcase);
 motionPreference.addEventListener?.("change",queueShowcase);
 queueShowcase();
 </script>
+<style>
+body.cart-page > main,
+body.cart-page > footer {
+  display: none;
+}
+
+body.cart-page:has(#basket[open]) {
+  overflow: auto;
+}
+
+body.cart-page #basket[open] {
+  position: relative;
+  inset: auto;
+  width: min(1200px, 94%);
+  height: auto;
+  min-height: 75vh;
+  max-height: none;
+  margin: 35px auto;
+  border-radius: 12px;
+  animation: none;
+}
+
+body.cart-page #basket::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+body.cart-page .drawer-body,
+body.cart-page .drawer-bottom {
+  overflow: visible;
+  max-height: none;
+}
+
+body.cart-page .cart-line {
+  grid-template-columns: 120px 1fr;
+}
+</style>
+
+<script>
+if (new URLSearchParams(location.search).get("view") === "cart") {
+  document.body.classList.add("cart-page");
+  document.title = "Shopping Cart | Anay Makers Lab";
+
+  history.replaceState(null, "", "cart.html");
+
+  openCart();
+
+  document.getElementById("basket")
+    .addEventListener("close", function () {
+      location.href = "index.html";
+    });
+}
+
+document.getElementById("cartOpen")
+  .addEventListener("click", function (event) {
+    event.stopImmediatePropagation();
+    location.href = "cart.html";
+  }, true);
+</script>
 </body>
 </html>
 
