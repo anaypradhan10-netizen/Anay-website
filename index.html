@@ -1377,6 +1377,37 @@ document.getElementById("cartOpen")
     location.href = "cart.html";
   }, true);
 </script>
+<style>
+body.cart-page #basket[open] {
+  position: fixed !important;
+  inset: 100px 0 0 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(100dvh - 100px) !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #050505;
+  box-shadow: none;
+}
+
+body.cart-page .drawer-body,
+body.cart-page .drawer-bottom,
+body.cart-page .dialog-header {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+body.cart-page .drawer-body {
+  overflow-y: auto;
+}
+
+body.cart-page .drawer-bottom {
+  flex-shrink: 0;
+}
+</style>
 </body>
 </html>
 
