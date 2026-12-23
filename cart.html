@@ -1,13 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shopping Cart | Anay Makers Lab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Cart | Anay Makers Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #efd18b;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 5%;
+  border-bottom: 1px solid #473718;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+a { color: #eec36a; text-decoration: none; }
+
+main {
+  max-width: 1400px;
+  margin: 45px auto;
+  padding: 0 25px;
+}
+
+h1 {
+  font: 44px Georgia, serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 25px;
+  align-items: start;
+}
+
+.items, .summary {
+  background: #0c0b09;
+  border: 1px solid #473718;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #473718;
+}
+
+.item img, .placeholder {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #151105;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+}
+
+button {
+  cursor: pointer;
+  background: #151105;
+  color: #eec36a;
+  border: 1px solid #735623;
+  padding: 10px 16px;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+button:hover {
+  box-shadow: 0 0 18px #d4af3744;
+  transform: translateY(-2px);
+}
+
+.checkout {
+  width: 100%;
+  background: linear-gradient(115deg,#bf8c37,#f8d88c,#dba348);
+  color: black;
+  font-weight: bold;
+  padding: 15px;
+}
+
+.remove {
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+@media(max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 85px 1fr; }
+  .item img, .placeholder {
+    width: 85px;
+    height: 85px;
+  }
+}
+</style>
 </head>
-<body style="background:#050505;color:#eec36a;">
-  <script>
-    window.location.replace("index.html?view=cart");
-  </script>
+
+<body>
+
+<header>
+  <strong>ANAY MAKERS LAB</strong>
+  <a href="index.html">Continue shopping →</a>
+</header>
+
+<main>
+  <h1>Shopping Cart</h1>
+
+  <div class="layout">
+    <section class="items" id="items"></section>
+
+    <aside class="summary">
+      <h2>Order Summary</h2>
+      <p id="count"></p>
+      <h2 id="subtotal">$0.00</h2>
+      <button class="checkout" id="checkout">
+        Proceed to checkout →
+      </button>
+      <p>Pay cash at pickup. Final pricing and delivery options will be confirmed by email.</p>
+    </aside>
+  </div>
+</main>
+
+<script>
+const products = {
+  otter: {
+    name: "Articulated Otter",
+    price: 5,
+    img: "Photoroom_20261124_132825.JPG"
+  },
+  stand: {
+    name: "Phone Stand",
+    price: 8,
+    img: "IMG_2575.jpeg"
+  },
+  gift: {
+    name: "Holiday Gift",
+    price: 5,
+    img: ""
+  },
+  elephant: {
+    name: "Dumbo Elephant Planter",
+    price: 10,
+    img: "Photoroom_20261124_131804.JPG"
+  }
+};
+
+let cart = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("aml-cart-v1") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    cart = saved.filter(item =>
+      item &&
+      Object.hasOwn(products, item.id) &&
+      Number.isInteger(item.qty) &&
+      item.qty > 0
+    );
+  }
+} catch {}
+
+function money(value) {
+  return "$" + value.toFixed(2);
+}
+
+function change(id, amount) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+
+  item.qty = Math.min(99, item.qty + amount);
+  cart = cart.filter(i => i.qty > 0);
+
+  save();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  save();
+}
+
+function save() {
+  localStorage.setItem(
+    "aml-cart-v1", JSON.stringify(cart)
+  );
+  render();
+}
+
+function render() {
+  let total = 0;
+  let count = 0;
+
+  document.getElementById("items").innerHTML =
+    cart.map(item => {
+      const p = products[item.id];
+
+      total += p.price * item.qty;
+      count += item.qty;
+
+      return `
+        <article class="item">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.name}">`
+            : `<div class="placeholder">🎁</div>`}
+
+          <div>
+            <h3>${p.name}</h3>
+            <p>Color: Rainbow</p>
+
+            <button onclick="change('${item.id}',-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="change('${item.id}',1)">+</button>
+
+            <button class="remove"
+              onclick="removeItem('${item.id}')">
+              Remove
+            </button>
+          </div>
+
+          <strong>${money(p.price * item.qty)}</strong>
+        </article>
+      `;
+    }).join("") || "<h2>Your cart is empty.</h2>";
+
+  document.getElementById("count").textContent =
+    count + " item(s)";
+
+  document.getElementById("subtotal").textContent =
+    money(total);
+
+  document.getElementById("checkout").disabled =
+    cart.length === 0;
+}
+
+document.getElementById("checkout").onclick = () => {
+  if (cart.length) {
+    location.href = "index.html?view=checkout";
+  }
+};
+
+render();
+</script>
+
 </body>
 </html>
