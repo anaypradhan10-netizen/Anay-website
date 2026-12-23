@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,42 +18,61 @@ body {
 
 header {
   padding: 25px 5%;
+  background: #090909;
   border-bottom: 1px solid #473718;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-a { color: #eec36a; text-decoration: none; }
+a {
+  color: #eec36a;
+  text-decoration: none;
+}
 
 main {
-  max-width: 1400px;
-  margin: 45px auto;
+  max-width: 1500px;
+  margin: 35px auto;
   padding: 0 25px;
 }
 
 h1 {
   font: 44px Georgia, serif;
+  margin-top: 0;
+}
+
+h2 {
+  font-family: Georgia, serif;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 25px;
   align-items: start;
 }
 
-.items, .summary {
+.panel {
   background: #0c0b09;
   border: 1px solid #473718;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 25px;
+  margin-bottom: 25px;
+}
+
+.summary {
+  position: sticky;
+  top: 100px;
 }
 
 .item {
   display: grid;
-  grid-template-columns: 140px 1fr auto;
-  gap: 20px;
+  grid-template-columns: 22px 140px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
   padding: 25px 0;
   border-bottom: 1px solid #473718;
 }
@@ -71,19 +91,31 @@ h1 {
   font-size: 50px;
 }
 
+input[type="checkbox"] {
+  accent-color: #d4af37;
+  width: 19px;
+  height: 19px;
+  cursor: pointer;
+}
+
 button {
   cursor: pointer;
   background: #151105;
   color: #eec36a;
   border: 1px solid #735623;
   padding: 10px 16px;
-  border-radius: 5px;
-  transition: 0.2s;
+  border-radius: 6px;
+  transition: .2s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   box-shadow: 0 0 18px #d4af3744;
   transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
 
 .checkout {
@@ -94,18 +126,115 @@ button:hover {
   padding: 15px;
 }
 
-.remove {
+.link-button {
   background: none;
   border: none;
+  padding: 8px;
   text-decoration: underline;
 }
 
-@media(max-width: 800px) {
-  .layout { grid-template-columns: 1fr; }
-  .item { grid-template-columns: 85px 1fr; }
-  .item img, .placeholder {
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #735623;
+  border-radius: 25px;
+  padding: 3px;
+}
+
+.quantity button {
+  border: none;
+  border-radius: 50%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.muted {
+  color: #b4a68a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.price {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.cart-total {
+  text-align: right;
+  padding-top: 20px;
+  font-size: 20px;
+}
+
+.recommendations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+  gap: 18px;
+}
+
+.product {
+  padding: 18px;
+  background: #100e09;
+  border: 1px solid #473718;
+  border-radius: 10px;
+  transition: .25s;
+}
+
+.product:hover {
+  border-color: #d4af37;
+  box-shadow: 0 8px 25px #d4af3722;
+  transform: translateY(-5px);
+}
+
+.product img, .product .placeholder {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.product button {
+  width: 100%;
+}
+
+@media(max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .item {
+    grid-template-columns: 22px 85px minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .item img, .item .placeholder {
     width: 85px;
     height: 85px;
+  }
+
+  .item .price {
+    grid-column: 3;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 32px;
   }
 }
 </style>
@@ -114,26 +243,74 @@ button:hover {
 <body>
 
 <header>
-  <strong>ANAY MAKERS LAB</strong>
+  <a href="index.html">
+    <strong>ANAY MAKERS LAB</strong>
+  </a>
+
   <a href="index.html">Continue shopping →</a>
 </header>
 
 <main>
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+
   <h1>Shopping Cart</h1>
 
-  <div class="layout">
-    <section class="items" id="items"></section>
+  <button class="link-button"
+    id="selectAll"
+    onclick="toggleAll()">
+    Deselect all items
+  </button>
 
-    <aside class="summary">
-      <h2>Order Summary</h2>
-      <p id="count"></p>
-      <h2 id="subtotal">$0.00</h2>
-      <button class="checkout" id="checkout">
-        Proceed to checkout →
-      </button>
-      <p>Pay cash at pickup. Final pricing and delivery options will be confirmed by email.</p>
-    </aside>
-  </div>
+  <div id="items"></div>
+
+  <div class="cart-total" id="cartTotal"></div>
+
+</section>
+
+<section class="panel">
+  <h2>Your Items</h2>
+  <h3 id="savedHeading">Saved for later</h3>
+  <div id="savedItems"></div>
+</section>
+
+</div>
+
+<aside class="panel summary">
+
+  <h2>Order Summary</h2>
+
+  <p id="count"></p>
+
+  <h2 id="subtotal">$0.00</h2>
+
+  <button class="checkout" id="checkout">
+    Proceed to checkout →
+  </button>
+
+  <p class="muted" id="checkoutNotice"></p>
+
+  <p class="muted">
+    Pay cash at pickup. Final pricing and delivery
+    options will be confirmed by email.
+  </p>
+
+</aside>
+
+</div>
+
+<section class="panel">
+
+  <h2>You Might Also Like</h2>
+
+  <div class="recommendations" id="recommendations"></div>
+
+</section>
+
 </main>
 
 <script>
@@ -160,47 +337,139 @@ const products = {
   }
 };
 
-let cart = [];
-
-try {
-  const saved = JSON.parse(
-    localStorage.getItem("aml-cart-v1") || "[]"
-  );
-
-  if (Array.isArray(saved)) {
-    cart = saved.filter(item =>
-      item &&
-      Object.hasOwn(products, item.id) &&
-      Number.isInteger(item.qty) &&
-      item.qty > 0
+function loadItems(key) {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(key) || "[]"
     );
+
+    return Array.isArray(data)
+      ? data.filter(item =>
+          item &&
+          Object.hasOwn(products, item.id) &&
+          Number.isInteger(item.qty) &&
+          item.qty > 0
+        )
+      : [];
+  } catch {
+    return [];
   }
-} catch {}
+}
+
+let cart = loadItems("aml-cart-v1");
+let saved = loadItems("aml-saved-v1");
+
+let deselected = new Set();
 
 function money(value) {
   return "$" + value.toFixed(2);
 }
 
-function change(id, amount) {
-  const item = cart.find(i => i.id === id);
-  if (!item) return;
-
-  item.qty = Math.min(99, item.qty + amount);
-  cart = cart.filter(i => i.qty > 0);
-
-  save();
-}
-
-function removeItem(id) {
-  cart = cart.filter(i => i.id !== id);
-  save();
+function photo(p) {
+  return p.img
+    ? `<img src="${p.img}" alt="${p.name}">`
+    : `<div class="placeholder">🎁</div>`;
 }
 
 function save() {
   localStorage.setItem(
     "aml-cart-v1", JSON.stringify(cart)
   );
+
+  localStorage.setItem(
+    "aml-saved-v1", JSON.stringify(saved)
+  );
+
   render();
+}
+
+function change(id, amount) {
+  const item = cart.find(i => i.id === id);
+
+  if (!item) return;
+
+  item.qty = Math.min(99, item.qty + amount);
+
+  if (item.qty <= 0) {
+    removeItem(id);
+    return;
+  }
+
+  save();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  deselected.delete(id);
+  save();
+}
+
+function toggleItem(id) {
+  if (deselected.has(id)) {
+    deselected.delete(id);
+  } else {
+    deselected.add(id);
+  }
+
+  render();
+}
+
+function toggleAll() {
+  if (cart.every(i => !deselected.has(i.id))) {
+    deselected = new Set(cart.map(i => i.id));
+  } else {
+    deselected.clear();
+  }
+
+  render();
+}
+
+function mergeItem(list, item) {
+  const existing = list.find(i => i.id === item.id);
+
+  if (existing) {
+    existing.qty = Math.min(99, existing.qty + item.qty);
+  } else {
+    list.push({...item});
+  }
+}
+
+function saveForLater(id) {
+  const item = cart.find(i => i.id === id);
+
+  if (!item) return;
+
+  mergeItem(saved, item);
+  removeItem(id);
+}
+
+function moveToCart(id) {
+  const item = saved.find(i => i.id === id);
+
+  if (!item) return;
+
+  mergeItem(cart, item);
+
+  saved = saved.filter(i => i.id !== id);
+  deselected.delete(id);
+
+  save();
+}
+
+function removeSaved(id) {
+  saved = saved.filter(i => i.id !== id);
+  save();
+}
+
+function addToCart(id) {
+  mergeItem(cart, {
+    id: id,
+    qty: 1,
+    color: "Rainbow"
+  });
+
+  deselected.delete(id);
+  save();
 }
 
 function render() {
@@ -210,47 +479,154 @@ function render() {
   document.getElementById("items").innerHTML =
     cart.map(item => {
       const p = products[item.id];
+      const selected = !deselected.has(item.id);
 
-      total += p.price * item.qty;
-      count += item.qty;
+      if (selected) {
+        total += p.price * item.qty;
+        count += item.qty;
+      }
 
       return `
         <article class="item">
-          ${p.img
-            ? `<img src="${p.img}" alt="${p.name}">`
-            : `<div class="placeholder">🎁</div>`}
+
+          <input type="checkbox"
+            aria-label="Select ${p.name}"
+            ${selected ? "checked" : ""}
+            onchange="toggleItem('${item.id}')">
+
+          ${photo(p)}
 
           <div>
             <h3>${p.name}</h3>
-            <p>Color: Rainbow</p>
 
-            <button onclick="change('${item.id}',-1)">−</button>
-            <span>${item.qty}</span>
-            <button onclick="change('${item.id}',1)">+</button>
+            <p class="muted">Color: Rainbow</p>
 
-            <button class="remove"
-              onclick="removeItem('${item.id}')">
-              Remove
-            </button>
+            <div class="actions">
+
+              <div class="quantity">
+                <button onclick="change('${item.id}',-1)">
+                  −
+                </button>
+
+                <span>${item.qty}</span>
+
+                <button onclick="change('${item.id}',1)">
+                  +
+                </button>
+              </div>
+
+              <button class="link-button"
+                onclick="removeItem('${item.id}')">
+                Delete
+              </button>
+
+              <button class="link-button"
+                onclick="saveForLater('${item.id}')">
+                Save for later
+              </button>
+
+            </div>
           </div>
 
-          <strong>${money(p.price * item.qty)}</strong>
+          <strong class="price">
+            ${money(p.price * item.qty)}
+          </strong>
+
         </article>
       `;
-    }).join("") || "<h2>Your cart is empty.</h2>";
+    }).join("") || "<h3>Your cart is empty.</h3>";
+
+  document.getElementById("selectAll").hidden =
+    cart.length === 0;
+
+  document.getElementById("selectAll").textContent =
+    cart.every(i => !deselected.has(i.id))
+      ? "Deselect all items"
+      : "Select all items";
 
   document.getElementById("count").textContent =
-    count + " item(s)";
+    "Subtotal (" + count + " item" +
+    (count === 1 ? "" : "s") + ")";
 
   document.getElementById("subtotal").textContent =
     money(total);
 
+  document.getElementById("cartTotal").textContent =
+    "Subtotal: " + money(total);
+
+  const allSelected =
+    cart.every(i => !deselected.has(i.id));
+
   document.getElementById("checkout").disabled =
-    cart.length === 0;
+    count === 0 || !allSelected;
+
+  document.getElementById("checkoutNotice").textContent =
+    !allSelected
+      ? "Select all items or save unwanted items for later before checkout."
+      : "";
+
+  document.getElementById("savedHeading").textContent =
+    "Saved for later (" + saved.length + ")";
+
+  document.getElementById("savedItems").innerHTML =
+    saved.map(item => {
+      const p = products[item.id];
+
+      return `
+        <article class="item">
+          <span></span>
+
+          ${photo(p)}
+
+          <div>
+            <h3>${p.name}</h3>
+            <p>Color: Rainbow</p>
+            <p>Quantity: ${item.qty}</p>
+
+            <button onclick="moveToCart('${item.id}')">
+              Move to cart
+            </button>
+
+            <button class="link-button"
+              onclick="removeSaved('${item.id}')">
+              Delete
+            </button>
+          </div>
+
+          <strong class="price">
+            ${money(p.price * item.qty)}
+          </strong>
+        </article>
+      `;
+    }).join("") ||
+    '<p class="muted">No saved items yet.</p>';
+
+  document.getElementById("recommendations").innerHTML =
+    Object.entries(products)
+      .filter(([id]) => !cart.some(i => i.id === id))
+      .map(([id,p]) => `
+        <article class="product">
+
+          ${photo(p)}
+
+          <h3>${p.name}</h3>
+
+          <p class="price">${money(p.price)}</p>
+
+          <button onclick="addToCart('${id}')">
+            Add to cart
+          </button>
+
+        </article>
+      `).join("") ||
+      '<p class="muted">Explore more products on our homepage.</p>';
 }
 
 document.getElementById("checkout").onclick = () => {
-  if (cart.length) {
+  if (
+    cart.length &&
+    cart.every(i => !deselected.has(i.id))
+  ) {
     location.href = "index.html?view=checkout";
   }
 };
