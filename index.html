@@ -1408,6 +1408,24 @@ body.cart-page .drawer-bottom {
   flex-shrink: 0;
 }
 </style>
+<script>
+if (new URLSearchParams(location.search).get("view") === "checkout") {
+  openCart();
+  checkout();
+}
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest(
+    '#cartOpen, [data-action="open-cart"]'
+  );
+
+  if (button) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    location.href = "cart.html";
+  }
+}, true);
+</script>
 </body>
 </html>
 
