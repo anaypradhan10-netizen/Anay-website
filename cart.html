@@ -7,235 +7,441 @@
 <title>Shopping Cart | Anay Makers Lab</title>
 
 <style>
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --panel: #100e0a;
+  --gold: #eec36a;
+  --ink: #f2d392;
+  --muted: #c4ad7e;
+  --line: #473718;
+  --foil: linear-gradient(115deg,#bf8c37,#f8d88c,#dba348);
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #050505;
-  color: #efd18b;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 25px 5%;
-  background: #090909;
-  border-bottom: 1px solid #473718;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Arial, sans-serif;
 }
 
 a {
-  color: #eec36a;
+  color: var(--gold);
   text-decoration: none;
 }
 
+a:hover { text-decoration: underline; }
+
+button,input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 1px solid #795b2b;
+  border-radius: 5px;
+  background: #171209;
+  color: var(--gold);
+  padding: 9px 14px;
+  transition: box-shadow .2s, transform .2s;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+button:not(:disabled):hover {
+  box-shadow: 0 4px 20px #eec36a25;
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #080705;
+  border-bottom: 1px solid var(--line);
+}
+
+.head {
+  max-width: 1440px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 24px;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.search input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px 0 0 5px;
+  background: #151209;
+  color: var(--ink);
+}
+
+.search button {
+  border-radius: 0 5px 5px 0;
+  background: var(--foil);
+  color: #080705;
+  font-weight: bold;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background: #100e09;
+  padding: 10px max(24px,calc((100% - 1392px)/2));
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
 main {
-  max-width: 1500px;
-  margin: 35px auto;
-  padding: 0 25px;
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px 24px 60px;
 }
 
-h1 {
-  font: 44px Georgia, serif;
-  margin-top: 0;
+h1,h2,h3,p { margin: 0; }
+
+h1,h2 {
+  font-family: Georgia,serif;
+  font-weight: 400;
 }
 
-h2 {
-  font-family: Georgia, serif;
+h1 { font-size: clamp(2.4rem,5vw,3.5rem); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.1rem; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+
+.muted {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.intro { margin-bottom: 25px; }
+.intro h1 { margin: 4px 0 8px; }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 25px;
+  grid-template-columns: minmax(0,1fr) 320px;
+  gap: 22px;
   align-items: start;
 }
 
 .panel {
-  background: #0c0b09;
-  border: 1px solid #473718;
-  border-radius: 12px;
-  padding: 25px;
-  margin-bottom: 25px;
+  background: linear-gradient(145deg,#141007,#0c0b09 75%);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 24px;
+  margin-bottom: 22px;
 }
 
-.summary {
-  position: sticky;
-  top: 100px;
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.link {
+  padding: 5px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: .83rem;
+}
+
+.link:not(:disabled):hover {
+  box-shadow: none;
+  transform: none;
 }
 
 .item {
   display: grid;
-  grid-template-columns: 22px 140px minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: center;
-  padding: 25px 0;
-  border-bottom: 1px solid #473718;
+  grid-template-columns: 22px minmax(100px,175px) minmax(0,1fr) auto;
+  gap: 17px;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
 }
 
-.item img, .placeholder {
-  width: 140px;
-  height: 140px;
+.item input {
+  margin-top: 7px;
+  accent-color: var(--gold);
+  width: 18px;
+  height: 18px;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: contain;
-  border-radius: 8px;
-  background: #151105;
+  display: block;
+  background: #181305;
+  border: 1px solid #3d2e13;
+  border-radius: 7px;
 }
 
-.placeholder {
+.gift {
   display: grid;
   place-items: center;
-  font-size: 50px;
+  font-size: clamp(2rem,5vw,3.5rem);
 }
 
-input[type="checkbox"] {
-  accent-color: #d4af37;
-  width: 19px;
-  height: 19px;
-  cursor: pointer;
+.item h3 {
+  font: 1.4rem/1.2 Georgia,serif;
+  margin-bottom: 8px;
 }
 
-button {
-  cursor: pointer;
-  background: #151105;
-  color: #eec36a;
-  border: 1px solid #735623;
-  padding: 10px 16px;
-  border-radius: 6px;
-  transition: .2s;
+.price {
+  font-size: 1.2rem;
+  white-space: nowrap;
+  color: var(--ink);
 }
 
-button:hover:not(:disabled) {
-  box-shadow: 0 0 18px #d4af3744;
-  transform: translateY(-2px);
-}
-
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.checkout {
-  width: 100%;
-  background: linear-gradient(115deg,#bf8c37,#f8d88c,#dba348);
-  color: black;
-  font-weight: bold;
-  padding: 15px;
-}
-
-.link-button {
-  background: none;
-  border: none;
-  padding: 8px;
-  text-decoration: underline;
-}
-
-.quantity {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid #735623;
-  border-radius: 25px;
-  padding: 3px;
-}
-
-.quantity button {
-  border: none;
-  border-radius: 50%;
+.status {
+  font-size: .8rem;
+  color: var(--gold);
+  margin: 8px 0;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 9px 15px;
+  margin-top: 14px;
 }
 
-.muted {
-  color: #b4a68a;
-  font-size: 13px;
-  line-height: 1.6;
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #795b2b;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
-.price {
-  font-size: 21px;
+.qty button {
+  border: 0;
+  border-radius: 0;
+  padding: 6px 12px;
+  min-width: 36px;
+}
+
+.qty span {
+  min-width: 34px;
+  text-align: center;
+}
+
+.total-line {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: center;
+  padding-top: 17px;
+}
+
+.summary {
+  position: sticky;
+  top: 130px;
+}
+
+.summary h2 { font-size: 1.5rem; }
+
+.summary .price {
+  font-size: 2.25rem;
+  font-family: Georgia,serif;
+  display: block;
+  margin: 10px 0;
+}
+
+.gold {
+  background: var(--foil);
+  color: #080705;
   font-weight: bold;
+  border-color: #d0a451;
 }
 
-.cart-total {
-  text-align: right;
-  padding-top: 20px;
-  font-size: 20px;
+.wide { width: 100%; }
+.summary .gold { padding: 14px; }
+
+.note {
+  background: #211906;
+  padding: 14px;
+  margin: 15px 0 0;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: .82rem;
 }
 
-.recommendations {
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  margin: 12px 0 18px;
+}
+
+.tabs button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 9px 0;
+  color: var(--muted);
+}
+
+.tabs [aria-pressed="true"] {
+  color: var(--gold);
+  font-weight: bold;
+  border-bottom: 2px solid var(--gold);
+}
+
+.cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: 14px;
+  margin-top: 16px;
 }
 
-.product {
-  padding: 18px;
-  background: #100e09;
-  border: 1px solid #473718;
-  border-radius: 10px;
-  transition: .25s;
-}
-
-.product:hover {
-  border-color: #d4af37;
-  box-shadow: 0 8px 25px #d4af3722;
-  transform: translateY(-5px);
-}
-
-.product img, .product .placeholder {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  background: #0a0906;
+  padding: 12px;
+  transition: transform .2s,border-color .2s;
 }
 
-.product button {
-  width: 100%;
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
 }
 
-@media(max-width: 850px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
+.card h3 {
+  font: 1.15rem Georgia,serif;
+  margin: 12px 0 6px;
+}
 
-  .summary {
-    position: static;
-  }
+.card .price {
+  margin-top: auto;
+  padding: 8px 0;
+}
+
+.card .link { margin-top: 4px; }
+
+.empty {
+  padding: 30px 0;
+  color: var(--muted);
+}
+
+.empty a {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+#message {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  max-width: 90%;
+  z-index: 30;
+  background: #211906;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 8px 30px #0009;
+}
+
+#message:empty { display: none; }
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media(max-width:900px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; grid-row: 1; }
+  .head { flex-wrap: wrap; gap: 12px; }
+  .search { order: 3; flex-basis: 100%; }
+  .head>a:last-child { margin-left: auto; }
+}
+
+@media(max-width:560px) {
+  main { padding: 20px 12px; }
+  .head { padding: 12px; }
+  .nav { padding: 10px 12px; }
+  .panel { padding: 15px; }
 
   .item {
-    grid-template-columns: 22px 85px minmax(0,1fr);
+    grid-template-columns: 20px 80px minmax(0,1fr);
     gap: 10px;
+    padding: 17px 0;
   }
 
-  .item img, .item .placeholder {
-    width: 85px;
-    height: 85px;
-  }
-
-  .item .price {
+  .item>.price {
     grid-column: 3;
+    justify-self: end;
   }
 
-  main {
-    padding: 0 12px;
-  }
+  .item h3 { font-size: 1.05rem; }
+  .actions { gap: 8px 12px; }
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .brand { font-size: 12px; }
+  .tabs { gap: 15px; }
+  .summary .price { font-size: 1.8rem; }
+}
 
-  .panel {
-    padding: 16px;
-  }
-
-  h1 {
-    font-size: 32px;
-  }
+@media(prefers-reduced-motion:reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
 }
 </style>
 </head>
@@ -243,394 +449,605 @@ button:disabled {
 <body>
 
 <header>
-  <a href="index.html">
-    <strong>ANAY MAKERS LAB</strong>
-  </a>
+  <div class="head">
+    <a class="brand" href="index.html">
+      ANAY MAKERS LAB
+      <small>3D PRINT STUDIO</small>
+    </a>
 
-  <a href="index.html">Continue shopping →</a>
+    <form class="search" id="searchForm">
+      <input id="search" type="search"
+        placeholder="Search our 3D prints"
+        aria-label="Search our products">
+      <button type="submit">Search</button>
+    </form>
+
+    <a href="cart.html" aria-label="Shopping cart">
+      Cart (<span id="cartCount">0</span>)
+    </a>
+  </div>
+
+  <nav class="nav" aria-label="Store navigation">
+    <a href="index.html#shop">All products</a>
+    <a href="index.html#planter">Decor</a>
+    <a href="index.html#play">Toys</a>
+    <a href="index.html#design">Accessories</a>
+    <a href="index.html#holiday">Gifts</a>
+    <a href="index.html#custom">Custom prints</a>
+    <a href="index.html">Continue shopping →</a>
+  </nav>
 </header>
 
 <main>
+  <div class="intro">
+    <p class="eyebrow">Your collection</p>
+    <h1>Shopping Cart</h1>
+    <p class="muted" id="cartDetails">
+      Review your items before checkout.
+    </p>
+  </div>
 
-<div class="layout">
+  <div class="layout">
 
-<div>
+    <div>
+      <section class="panel" aria-label="Cart items">
+        <div class="section-head">
+          <button class="link" id="selectAll"
+            data-action="select-all">Deselect all items</button>
 
-<section class="panel">
+          <span class="muted">Price</span>
+        </div>
 
-  <h1>Shopping Cart</h1>
+        <div id="items"></div>
 
-  <button class="link-button"
-    id="selectAll"
-    onclick="toggleAll()">
-    Deselect all items
-  </button>
+        <div class="total-line">
+          <span id="subtotalLabel">Subtotal</span>
+          <strong class="price" id="total">$0.00</strong>
+        </div>
+      </section>
 
-  <div id="items"></div>
+      <section class="panel" id="yourItems">
+        <h2>Your Items</h2>
 
-  <div class="cart-total" id="cartTotal"></div>
+        <div class="tabs" role="group" aria-label="Your saved products">
+          <button id="savedTab" data-action="saved-tab"
+            aria-pressed="true">Saved for later (0)</button>
 
-</section>
+          <button id="wishTab" data-action="wish-tab"
+            aria-pressed="false">Wishlist (0)</button>
+        </div>
 
-<section class="panel">
-  <h2>Your Items</h2>
-  <h3 id="savedHeading">Saved for later</h3>
-  <div id="savedItems"></div>
-</section>
+        <div id="savedItems"></div>
+      </section>
+    </div>
 
-</div>
+    <aside class="panel summary" aria-label="Order summary">
+      <h2>Order Summary</h2>
 
-<aside class="panel summary">
+      <p id="summaryCount" class="muted"></p>
 
-  <h2>Order Summary</h2>
+      <strong id="subtotal" class="price">$0.00</strong>
 
-  <p id="count"></p>
+      <button class="gold wide"
+        data-action="checkout" id="checkout">
+        Proceed to checkout →
+      </button>
 
-  <h2 id="subtotal">$0.00</h2>
+      <p class="note" id="checkoutNote">
+        Pay cash at pickup. Final pricing and delivery
+        options are confirmed by email.
+      </p>
+    </aside>
+  </div>
 
-  <button class="checkout" id="checkout">
-    Proceed to checkout →
-  </button>
-
-  <p class="muted" id="checkoutNotice"></p>
-
-  <p class="muted">
-    Pay cash at pickup. Final pricing and delivery
-    options will be confirmed by email.
-  </p>
-
-</aside>
-
-</div>
-
-<section class="panel">
-
-  <h2>You Might Also Like</h2>
-
-  <div class="recommendations" id="recommendations"></div>
-
-</section>
-
+  <section class="panel" id="recommendations">
+    <h2 id="recommendationTitle">You Might Also Like</h2>
+    <p class="muted" id="recommendationHint">
+      Discover more prints from our studio.
+    </p>
+    <div class="cards" id="recommendationItems"></div>
+  </section>
 </main>
+
+<footer>
+  © 2026 Anay Makers Lab ·
+  <a href="index.html#contact">Contact the studio</a>
+</footer>
+
+<div id="message" role="status" aria-live="polite"></div>
 
 <script>
 const products = {
   otter: {
     name: "Articulated Otter",
     price: 5,
-    img: "Photoroom_20261124_132825.JPG"
+    img: "Photoroom_20261124_132825.JPG",
+    category: "Toys",
+    anchor: "play"
   },
   stand: {
     name: "Phone Stand",
     price: 8,
-    img: "IMG_2575.jpeg"
+    img: "IMG_2575.jpeg",
+    category: "Accessories",
+    anchor: "design"
   },
   gift: {
     name: "Holiday Gift",
     price: 5,
-    img: ""
+    img: "",
+    category: "Gifts",
+    anchor: "holiday"
   },
   elephant: {
     name: "Dumbo Elephant Planter",
     price: 10,
-    img: "Photoroom_20261124_131804.JPG"
+    img: "Photoroom_20261124_131804.JPG",
+    category: "Decor",
+    anchor: "planter"
   }
 };
 
-function loadItems(key) {
-  try {
-    const data = JSON.parse(
-      localStorage.getItem(key) || "[]"
-    );
+const CART = "aml-cart-v1";
+const SAVED = "aml-saved-v1";
+const WISHLIST = "aml-wishlist-v1";
+const DESELECTED = "aml-cart-deselected-v1";
 
-    return Array.isArray(data)
-      ? data.filter(item =>
-          item &&
-          Object.hasOwn(products, item.id) &&
-          Number.isInteger(item.qty) &&
-          item.qty > 0
-        )
-      : [];
+const $ = id => document.getElementById(id);
+const exists = id => Object.hasOwn(products,id);
+const money = n => "$" + n.toFixed(2);
+
+function read(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
   } catch {
     return [];
   }
 }
 
-let cart = loadItems("aml-cart-v1");
-let saved = loadItems("aml-saved-v1");
-
-let deselected = new Set();
-
-function money(value) {
-  return "$" + value.toFixed(2);
+function write(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-function photo(p) {
-  return p.img
-    ? `<img src="${p.img}" alt="${p.name}">`
-    : `<div class="placeholder">🎁</div>`;
+function normalize(value) {
+  const result = [];
+
+  if (!Array.isArray(value)) return result;
+
+  for (let raw of value) {
+    const item = typeof raw === "string"
+      ? {id:raw,qty:1}
+      : raw;
+
+    if (!item || !exists(item.id) ||
+        !Number.isInteger(item.qty) || item.qty < 1) continue;
+
+    const old = result.find(x => x.id === item.id);
+
+    if (old) old.qty = Math.min(99,old.qty+item.qty);
+    else result.push({
+      id:item.id,
+      qty:Math.min(99,item.qty),
+      color:"Rainbow"
+    });
+  }
+
+  return result;
+}
+
+let cart,saved,wishes,deselected,tab="saved",timer;
+
+function load() {
+  cart = normalize(read(CART));
+  saved = normalize(read(SAVED));
+
+  const w = read(WISHLIST);
+  const d = read(DESELECTED);
+
+  wishes = new Set(Array.isArray(w) ? w.filter(exists) : []);
+
+  deselected = new Set(Array.isArray(d)
+    ? d.filter(id => cart.some(i => i.id === id))
+    : []);
+}
+
+function notify(message) {
+  $("message").textContent = message;
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    $("message").textContent = "";
+  },2700);
 }
 
 function save() {
-  localStorage.setItem(
-    "aml-cart-v1", JSON.stringify(cart)
-  );
-
-  localStorage.setItem(
-    "aml-saved-v1", JSON.stringify(saved)
-  );
-
-  render();
-}
-
-function change(id, amount) {
-  const item = cart.find(i => i.id === id);
-
-  if (!item) return;
-
-  item.qty = Math.min(99, item.qty + amount);
-
-  if (item.qty <= 0) {
-    removeItem(id);
-    return;
-  }
-
-  save();
-}
-
-function removeItem(id) {
-  cart = cart.filter(i => i.id !== id);
-  deselected.delete(id);
-  save();
-}
-
-function toggleItem(id) {
-  if (deselected.has(id)) {
-    deselected.delete(id);
-  } else {
-    deselected.add(id);
-  }
+  const ok = [
+    write(CART,cart),
+    write(SAVED,saved),
+    write(WISHLIST,[...wishes]),
+    write(DESELECTED,[...deselected])
+  ].every(Boolean);
 
   render();
+
+  if (!ok) notify("Browser storage is unavailable. Changes may not persist.");
 }
 
-function toggleAll() {
-  if (cart.every(i => !deselected.has(i.id))) {
-    deselected = new Set(cart.map(i => i.id));
-  } else {
-    deselected.clear();
-  }
+function photo(p) {
+  const fallback = '<div class="photo gift" role="img" aria-label="Gift illustration">🎁</div>';
 
-  render();
+  return p.img
+    ? '<img class="photo" src="'+p.img+'" alt="'+p.name+'" loading="lazy">'
+    : fallback;
 }
 
-function mergeItem(list, item) {
-  const existing = list.find(i => i.id === item.id);
-
-  if (existing) {
-    existing.qty = Math.min(99, existing.qty + item.qty);
-  } else {
-    list.push({...item});
-  }
+function itemLink(id) {
+  return "index.html#" + products[id].anchor;
 }
 
-function saveForLater(id) {
-  const item = cart.find(i => i.id === id);
-
-  if (!item) return;
-
-  mergeItem(saved, item);
-  removeItem(id);
+function itemCount(n) {
+  return n + " " + (n===1 ? "item" : "items");
 }
 
-function moveToCart(id) {
-  const item = saved.find(i => i.id === id);
+function cartRow(i) {
+  const p = products[i.id];
+  const on = !deselected.has(i.id);
 
-  if (!item) return;
+  return `
+    <article class="item">
+      <input type="checkbox"
+        data-action="toggle"
+        data-id="${i.id}"
+        aria-label="Select ${p.name}"
+        ${on?"checked":""}>
 
-  mergeItem(cart, item);
+      <a href="${itemLink(i.id)}">${photo(p)}</a>
 
-  saved = saved.filter(i => i.id !== id);
-  deselected.delete(id);
+      <div>
+        <h3><a href="${itemLink(i.id)}">${p.name}</a></h3>
+        <p class="muted">${p.category} · 3D-printed</p>
+        <p class="status">Availability confirmed by email</p>
+        <p>Color <strong>Rainbow</strong></p>
+        <p class="muted">${money(p.price)} each</p>
 
-  save();
+        <div class="actions">
+          <div class="qty">
+            <button data-action="minus" data-id="${i.id}"
+              aria-label="Decrease ${p.name} quantity"
+              ${i.qty===1?"disabled":""}>−</button>
+            <span>${i.qty}</span>
+            <button data-action="plus" data-id="${i.id}"
+              aria-label="Increase ${p.name} quantity"
+              ${i.qty===99?"disabled":""}>+</button>
+          </div>
+
+          <button class="link" data-action="delete"
+            data-id="${i.id}">Delete</button>
+
+          <button class="link" data-action="save"
+            data-id="${i.id}">Save for later</button>
+
+          <button class="link" data-action="share"
+            data-id="${i.id}">Share</button>
+        </div>
+      </div>
+
+      <strong class="price">${money(p.price*i.qty)}</strong>
+    </article>`;
 }
 
-function removeSaved(id) {
-  saved = saved.filter(i => i.id !== id);
-  save();
-}
+function card(id,kind,qty=1) {
+  const p = products[id];
 
-function addToCart(id) {
-  mergeItem(cart, {
-    id: id,
-    qty: 1,
-    color: "Rainbow"
-  });
+  return `
+    <article class="card">
+      <a href="${itemLink(id)}">${photo(p)}</a>
 
-  deselected.delete(id);
-  save();
+      <h3><a href="${itemLink(id)}">${p.name}</a></h3>
+
+      <p class="muted">
+        ${p.category} · Rainbow
+        ${kind==="saved"?" · Qty "+qty:""}
+      </p>
+
+      <strong class="price">
+        ${money(p.price)}${kind==="saved"?" each":""}
+      </strong>
+
+      <button class="gold wide"
+        data-action="${kind==="saved"?"move":"add"}"
+        data-id="${id}">
+        ${kind==="saved"?"Move to cart":"Add to cart"}
+      </button>
+
+      ${kind==="saved"
+        ? `<button class="link" data-action="delete-saved"
+             data-id="${id}">Delete</button>`
+        : kind==="wish"
+          ? `<button class="link" data-action="unwish"
+               data-id="${id}">Remove from wishlist</button>`
+          : `<button class="link" data-action="wish"
+               data-id="${id}">
+               ${wishes.has(id)
+                 ?"Remove from wishlist"
+                 :"♡ Save to wishlist"}
+             </button>`
+      }
+    </article>`;
 }
 
 function render() {
-  let total = 0;
-  let count = 0;
+  const count = cart.reduce((s,i) => s+i.qty,0);
 
-  document.getElementById("items").innerHTML =
-    cart.map(item => {
-      const p = products[item.id];
-      const selected = !deselected.has(item.id);
+  const active = cart.filter(i => !deselected.has(i.id));
 
-      if (selected) {
-        total += p.price * item.qty;
-        count += item.qty;
-      }
+  const selected = active.reduce((s,i) => s+i.qty,0);
+  const total = active.reduce((s,i) => s+products[i.id].price*i.qty,0);
 
-      return `
-        <article class="item">
+  $("cartCount").textContent = count;
+  $("cartDetails").textContent = itemCount(count)+" in your cart";
 
-          <input type="checkbox"
-            aria-label="Select ${p.name}"
-            ${selected ? "checked" : ""}
-            onchange="toggleItem('${item.id}')">
+  const all = cart.length>0 && active.length===cart.length;
 
-          ${photo(p)}
+  $("selectAll").textContent = all
+    ? "Deselect all items"
+    : "Select all items";
 
-          <div>
-            <h3>${p.name}</h3>
+  $("selectAll").disabled = cart.length===0;
 
-            <p class="muted">Color: Rainbow</p>
+  $("items").innerHTML =
+    cart.map(cartRow).join("") ||
+    '<div class="empty"><h3>Your cart is empty.</h3><a href="index.html#shop">Explore the collection →</a></div>';
 
-            <div class="actions">
+  $("subtotalLabel").textContent = "Subtotal ("+itemCount(selected)+")";
+  $("summaryCount").textContent = "Subtotal ("+itemCount(selected)+")";
 
-              <div class="quantity">
-                <button onclick="change('${item.id}',-1)">
-                  −
-                </button>
+  $("total").textContent = money(total);
+  $("subtotal").textContent = money(total);
 
-                <span>${item.qty}</span>
+  $("checkout").disabled = !all;
 
-                <button onclick="change('${item.id}',1)">
-                  +
-                </button>
-              </div>
+  $("checkoutNote").textContent = cart.length&&!all
+    ? "Select all items or save the remaining products for later before checkout."
+    : "Pay cash at pickup. Final pricing and delivery options are confirmed by email.";
 
-              <button class="link-button"
-                onclick="removeItem('${item.id}')">
-                Delete
-              </button>
+  $("savedTab").textContent = "Saved for later ("+saved.length+")";
+  $("wishTab").textContent = "Wishlist ("+wishes.size+")";
 
-              <button class="link-button"
-                onclick="saveForLater('${item.id}')">
-                Save for later
-              </button>
+  $("savedTab").setAttribute("aria-pressed",String(tab==="saved"));
+  $("wishTab").setAttribute("aria-pressed",String(tab==="wish"));
 
-            </div>
-          </div>
+  const list = tab==="saved"
+    ? saved.map(i => card(i.id,"saved",i.qty))
+    : [...wishes].map(id => card(id,"wish"));
 
-          <strong class="price">
-            ${money(p.price * item.qty)}
-          </strong>
+  $("savedItems").innerHTML = list.length
+    ? '<div class="cards">'+list.join("")+'</div>'
+    : '<p class="empty">'+
+      (tab==="saved"?"No saved items yet.":"Your wishlist is empty.")
+      +'</p>';
 
-        </article>
-      `;
-    }).join("") || "<h3>Your cart is empty.</h3>";
-
-  document.getElementById("selectAll").hidden =
-    cart.length === 0;
-
-  document.getElementById("selectAll").textContent =
-    cart.every(i => !deselected.has(i.id))
-      ? "Deselect all items"
-      : "Select all items";
-
-  document.getElementById("count").textContent =
-    "Subtotal (" + count + " item" +
-    (count === 1 ? "" : "s") + ")";
-
-  document.getElementById("subtotal").textContent =
-    money(total);
-
-  document.getElementById("cartTotal").textContent =
-    "Subtotal: " + money(total);
-
-  const allSelected =
-    cart.every(i => !deselected.has(i.id));
-
-  document.getElementById("checkout").disabled =
-    count === 0 || !allSelected;
-
-  document.getElementById("checkoutNotice").textContent =
-    !allSelected
-      ? "Select all items or save unwanted items for later before checkout."
-      : "";
-
-  document.getElementById("savedHeading").textContent =
-    "Saved for later (" + saved.length + ")";
-
-  document.getElementById("savedItems").innerHTML =
-    saved.map(item => {
-      const p = products[item.id];
-
-      return `
-        <article class="item">
-          <span></span>
-
-          ${photo(p)}
-
-          <div>
-            <h3>${p.name}</h3>
-            <p>Color: Rainbow</p>
-            <p>Quantity: ${item.qty}</p>
-
-            <button onclick="moveToCart('${item.id}')">
-              Move to cart
-            </button>
-
-            <button class="link-button"
-              onclick="removeSaved('${item.id}')">
-              Delete
-            </button>
-          </div>
-
-          <strong class="price">
-            ${money(p.price * item.qty)}
-          </strong>
-        </article>
-      `;
-    }).join("") ||
-    '<p class="muted">No saved items yet.</p>';
-
-  document.getElementById("recommendations").innerHTML =
-    Object.entries(products)
-      .filter(([id]) => !cart.some(i => i.id === id))
-      .map(([id,p]) => `
-        <article class="product">
-
-          ${photo(p)}
-
-          <h3>${p.name}</h3>
-
-          <p class="price">${money(p.price)}</p>
-
-          <button onclick="addToCart('${id}')">
-            Add to cart
-          </button>
-
-        </article>
-      `).join("") ||
-      '<p class="muted">Explore more products on our homepage.</p>';
+  renderRecommendations();
 }
 
-document.getElementById("checkout").onclick = () => {
-  if (
-    cart.length &&
-    cart.every(i => !deselected.has(i.id))
-  ) {
-    location.href = "index.html?view=checkout";
-  }
-};
+function renderRecommendations() {
+  const q = $("search").value.trim().toLowerCase();
 
+  const list = Object.keys(products).filter(id =>
+    q
+      ? (products[id].name+" "+products[id].category+" rainbow")
+          .toLowerCase().includes(q)
+      : !cart.some(x => x.id===id)
+  );
+
+  $("recommendationTitle").textContent =
+    q?"Search results":"You Might Also Like";
+
+  $("recommendationHint").textContent =
+    q?itemCount(list.length)+" found"
+      :"Discover more prints from our studio.";
+
+  $("recommendationItems").innerHTML =
+    list.map(id => card(id,"recommend")).join("") ||
+    '<p class="empty">'+
+      (q?"No matching products.":"You’ve explored the whole collection!")
+      +'</p>';
+}
+
+function change(id,amount) {
+  const item = cart.find(i => i.id===id);
+
+  if (!item) return;
+
+  item.qty = Math.max(1,Math.min(99,item.qty+amount));
+
+  save();
+}
+
+function add(id) {
+  const item = cart.find(i => i.id===id);
+
+  if (item && item.qty>=99) {
+    notify("Maximum quantity reached.");
+    return;
+  }
+
+  if (item) item.qty++;
+  else cart.push({id,qty:1,color:"Rainbow"});
+
+  deselected.delete(id);
+
+  save();
+  notify(products[id].name+" added to cart");
+}
+
+function transfer(id,from,to) {
+  const item = from.find(i => i.id===id);
+
+  if (!item) return;
+
+  const target = to.find(i => i.id===id);
+  const amount = Math.min(item.qty,99-(target?.qty||0));
+
+  if (amount<=0) {
+    notify("Maximum quantity reached.");
+    return;
+  }
+
+  if (target) target.qty+=amount;
+  else to.push({id,qty:amount,color:"Rainbow"});
+
+  item.qty-=amount;
+
+  if (!item.qty) from.splice(from.indexOf(item),1);
+
+  if (to===cart || !cart.some(i => i.id===id)) {
+    deselected.delete(id);
+  }
+
+  save();
+
+  notify(item.qty
+    ? "Moved "+amount+". Remaining quantity kept."
+    : to===cart?"Moved to your cart":"Saved for later");
+}
+
+async function share(id) {
+  const url = new URL(itemLink(id),location.href).href;
+
+  try {
+    await navigator.clipboard.writeText(url);
+    notify("Product link copied");
+  } catch {
+    window.prompt("Copy this product link",url);
+  }
+}
+
+document.addEventListener("click",event => {
+  const b = event.target.closest("button[data-action]");
+  if (!b) return;
+
+  const id = b.dataset.id;
+
+  switch (b.dataset.action) {
+
+    case "select-all":
+      if (cart.length && cart.every(i => !deselected.has(i.id))) {
+        deselected = new Set(cart.map(i => i.id));
+      } else {
+        deselected.clear();
+      }
+      save();
+      break;
+
+    case "plus":
+      change(id,1);
+      break;
+
+    case "minus":
+      change(id,-1);
+      break;
+
+    case "delete":
+      cart = cart.filter(i => i.id!==id);
+      deselected.delete(id);
+      save();
+      notify("Item deleted");
+      break;
+
+    case "save":
+      transfer(id,cart,saved);
+      break;
+
+    case "move":
+      transfer(id,saved,cart);
+      break;
+
+    case "delete-saved":
+      saved = saved.filter(i => i.id!==id);
+      save();
+      break;
+
+    case "add":
+      add(id);
+      break;
+
+    case "share":
+      share(id);
+      break;
+
+    case "wish":
+      if (wishes.has(id)) wishes.delete(id);
+      else wishes.add(id);
+      save();
+      break;
+
+    case "unwish":
+      wishes.delete(id);
+      save();
+      break;
+
+    case "saved-tab":
+      tab = "saved";
+      render();
+      break;
+
+    case "wish-tab":
+      tab = "wish";
+      render();
+      break;
+
+    case "checkout":
+      if (cart.length && cart.every(i => !deselected.has(i.id))) {
+        location.href = "index.html?view=checkout";
+      }
+      break;
+  }
+});
+
+document.addEventListener("change",e => {
+  if (e.target.dataset.action!=="toggle") return;
+
+  if (e.target.checked) deselected.delete(e.target.dataset.id);
+  else deselected.add(e.target.dataset.id);
+
+  save();
+});
+
+document.addEventListener("error",e => {
+  if (e.target.tagName==="IMG" &&
+      e.target.classList.contains("photo")) {
+
+    const fallback = document.createElement("div");
+    fallback.className = "photo gift";
+    fallback.textContent = "◇";
+    fallback.setAttribute("role","img");
+    fallback.setAttribute("aria-label",e.target.alt);
+    e.target.replaceWith(fallback);
+  }
+},true);
+
+$("search").addEventListener("input",renderRecommendations);
+
+$("searchForm").addEventListener("submit",e => {
+  e.preventDefault();
+  renderRecommendations();
+  $("recommendations").scrollIntoView({block:"start"});
+});
+
+window.addEventListener("storage",e => {
+  if (!e.key || [CART,SAVED,WISHLIST,DESELECTED].includes(e.key)) {
+    load();
+    render();
+  }
+});
+
+load();
 render();
 </script>
 
