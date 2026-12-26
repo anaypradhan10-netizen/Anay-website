@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Anay Makers Lab</title>
+<style>
+:root {
+  color-scheme: dark;
+  --gold: #eec36a;
+  --line: #473718;
+  --muted: #c4ad7e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #050505;
+  color: #f2d392;
+  font: 15px/1.6 Arial, sans-serif;
+}
+header {
+  padding: 22px 5%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+a { color: var(--gold); text-decoration: none; }
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 30px 24px;
+}
+h1,h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+h1 { font-size: 44px; }
+h2 { margin-top: 0; }
+.progress {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.progress span {
+  flex: 1;
+  border-top: 2px solid var(--line);
+  padding-top: 10px;
+}
+.progress .active {
+  border-color: var(--gold);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  background: linear-gradient(140deg,#151007,#0c0b09);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.choice:has(:checked) {
+  border-color: var(--gold);
+  background: #211906;
+}
+input { accent-color: var(--gold); }
+small { color: var(--muted); }
+textarea {
+  width: 100%;
+  background: #080705;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+}
+button {
+  background: #151105;
+  color: var(--gold);
+  border: 1px solid #795b2b;
+  padding: 13px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  transition: .2s;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #d4af3733;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.gold {
+  background: linear-gradient(115deg,#bf8c37,#f8d88c,#dba348);
+  color: #080705;
+  font-weight: bold;
+}
+.wide {
+  width: 100%;
+  margin-top: 10px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 95px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.photo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  background: #181305;
+  border-radius: 6px;
+}
+.gift {
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+}
+.summary {
+  position: sticky;
+  top: 20px;
+}
+.cost {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+}
+.total {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 21px;
+}
+.notice {
+  background: #211906;
+  border-radius: 6px;
+  padding: 14px;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid var(--line);
+}
+@media(max-width:850px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+@media(max-width:500px) {
+  main { padding: 18px 12px; }
+  .panel { padding: 16px; }
+  .item { grid-template-columns: 65px 1fr; }
+  .photo { width: 65px; height: 65px; }
+  .item strong { grid-column: 2; }
+  h1 { font-size: 34px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html"><strong>ANAY MAKERS LAB</strong></a>
+  <a href="cart.html">← Back to cart</a>
+</header>
+
+<main>
+  <small>ANAY MAKERS LAB · ORDER REQUEST</small>
+  <h1>Checkout</h1>
+
+  <div class="progress">
+    <span>01 · Shopping cart</span>
+    <span class="active">02 · Checkout</span>
+    <span>03 · Email request</span>
+  </div>
+
+  <div class="layout">
+    <div>
+
+      <section class="panel">
+        <h2>1. Delivery method</h2>
+
+        <label class="choice">
+          <input type="radio" name="delivery"
+            value="Pickup" checked>
+          <div>
+            <strong>Pickup</strong><br>
+            <small>Collect at an agreed time and place.</small>
+          </div>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="delivery"
+            value="Local delivery">
+          <div>
+            <strong>Local delivery</strong><br>
+            <small>Availability and fees confirmed by email.</small>
+          </div>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>2. Payment method</h2>
+        <strong id="payment">Cash at pickup</strong>
+        <p class="notice">
+          No online payment is collected.
+          Your final total will be confirmed by email.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>3. Review your items</h2>
+        <div id="items"></div>
+        <p><a href="cart.html">Edit shopping cart →</a></p>
+      </section>
+
+      <section class="panel">
+        <h2>4. Order notes</h2>
+        <label for="notes">Special product requests (optional)</label>
+        <textarea id="notes" rows="3" maxlength="500"
+          placeholder="Leave out addresses and payment details."></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>5. Review your request</h2>
+        <p>Request reference: <strong id="reference"></strong></p>
+        <textarea id="orderText" rows="12"
+          aria-label="Order request summary" readonly></textarea>
+        <button id="copy">Copy order summary</button>
+        <p id="message" role="status"></p>
+      </section>
+
+    </div>
+
+    <aside class="panel summary">
+      <h2>Order Summary</h2>
+
+      <div class="cost">
+        <span id="count">Items</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+
+      <div class="cost">
+        <span>Delivery</span>
+        <span id="deliveryCost">Pickup</span>
+      </div>
+
+      <div class="cost">
+        <span>Applicable tax</span>
+        <span>Pending</span>
+      </div>
+
+      <div class="cost total">
+        <strong>Subtotal</strong>
+        <strong id="total">$0.00</strong>
+      </div>
+
+      <button class="gold wide" id="gmail">
+        Draft order in Gmail →
+      </button>
+
+      <button class="wide" id="email">
+        Draft in email app
+      </button>
+
+      <p class="notice">
+        Review your email and press Send to request your order.
+        Your order is not confirmed until the studio replies.
+      </p>
+
+      <small>
+        Discount codes and online payments are not yet available.
+      </small>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  © 2026 Anay Makers Lab
+</footer>
+
+<script>
+// Use the same parent-approved business email as index.html.
+const BUSINESS_EMAIL = "YOUR_BUSINESS_EMAIL";
+
+const products = {
+  otter: {
+    name: "Articulated Otter",
+    price: 5,
+    img: "Photoroom_20261124_132825.JPG"
+  },
+  stand: {
+    name: "Phone Stand",
+    price: 8,
+    img: "IMG_2575.jpeg"
+  },
+  gift: {
+    name: "Holiday Gift",
+    price: 5,
+    img: ""
+  },
+  elephant: {
+    name: "Dumbo Elephant Planter",
+    price: 10,
+    img: "Photoroom_20261124_131804.JPG"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+
+let cart = [];
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("aml-cart-v1") || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+    for (const item of saved) {
+      if (!item ||
+          !Object.hasOwn(products,item.id) ||
+          item.color !== "Rainbow" ||
+          !Number.isInteger(item.qty) ||
+          item.qty < 1) continue;
+
+      const old = cart.find(i => i.id === item.id);
+
+      if (old) old.qty = Math.min(99,old.qty+item.qty);
+      else cart.push({
+        id:item.id,
+        qty:Math.min(99,item.qty)
+      });
+    }
+  }
+} catch {}
+
+const reference = "AML-" +
+  new Date().toISOString().slice(0,10).replaceAll("-","") +
+  "-" +
+  Array.from(crypto.getRandomValues(new Uint8Array(4)),
+    n => n.toString(16).padStart(2,"0")
+  ).join("").toUpperCase();
+
+$("reference").textContent = reference;
+
+function fulfillment() {
+  return document.querySelector(
+    'input[name="delivery"]:checked'
+  ).value;
+}
+
+function subtotal() {
+  return cart.reduce(
+    (sum,i) => sum+products[i.id].price*i.qty,0
+  );
+}
+
+function update() {
+  const pickup = fulfillment() === "Pickup";
+  const payment = pickup
+    ? "Cash at pickup"
+    : "To be arranged by email";
+
+  $("payment").textContent = payment;
+  $("deliveryCost").textContent = pickup
+    ? "Pickup"
+    : "Pending";
+
+  $("count").textContent =
+    "Items ("+cart.reduce((s,i)=>s+i.qty,0)+")";
+
+  $("subtotal").textContent = money(subtotal());
+  $("total").textContent = money(subtotal());
+
+  $("orderText").value = [
+    "Anay Makers Lab Order Request",
+    "Request reference: "+reference,
+    "",
+    ...cart.map(i =>
+      i.qty+" × "+products[i.id].name+
+      " (Rainbow) — "+money(products[i.id].price*i.qty)
+    ),
+    "",
+    "Subtotal: "+money(subtotal()),
+    "Requested method: "+fulfillment(),
+    "Payment: "+payment,
+    "Notes: "+($("notes").value.trim() || "None"),
+    "",
+    "Pending confirmation. No payment collected.",
+    "Please confirm availability, final price and fulfillment."
+  ].join("\n");
+
+  $("gmail").disabled = !cart.length;
+  $("email").disabled = !cart.length;
+}
+
+$("items").innerHTML = cart.map(i => {
+  const p = products[i.id];
+
+  return `
+    <article class="item">
+      ${p.img
+        ? `<img class="photo" src="${p.img}" alt="${p.name}">`
+        : `<div class="photo gift">🎁</div>`}
+      <div>
+        <b>${p.name}</b><br>
+        <small>Rainbow · Quantity: ${i.qty}</small><br>
+        <small>${money(p.price)} each</small>
+      </div>
+      <strong>${money(p.price*i.qty)}</strong>
+    </article>
+  `;
+}).join("") || "<p>Your cart is empty.</p>";
+
+function sendOrder(gmail) {
+  if (!cart.length) return;
+
+  if (!BUSINESS_EMAIL.includes("@")) {
+    $("message").textContent =
+      "The studio email has not been configured yet.";
+    return;
+  }
+
+  update();
+
+  const subject =
+    "Anay Makers Lab - New Order Request "+reference;
+
+  const body = $("orderText").value;
+
+  if (gmail) {
+    const url = new URL("https://mail.google.com/mail/");
+    url.searchParams.set("view","cm");
+    url.searchParams.set("fs","1");
+    url.searchParams.set("to",BUSINESS_EMAIL);
+    url.searchParams.set("su",subject);
+    url.searchParams.set("body",body);
+
+    window.open(url.href,"_blank","noopener,noreferrer");
+  } else {
+    location.href = "mailto:"+BUSINESS_EMAIL+
+      "?subject="+encodeURIComponent(subject)+
+      "&body="+encodeURIComponent(body);
+  }
+}
+
+$("gmail").onclick = () => sendOrder(true);
+$("email").onclick = () => sendOrder(false);
+
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("orderText").value);
+    $("message").textContent = "Order summary copied!";
+  } catch {
+    $("orderText").select();
+    $("message").textContent = "Press Ctrl+C to copy.";
+  }
+};
+
+document.querySelectorAll('input[name="delivery"]')
+  .forEach(input => input.onchange = update);
+
+$("notes").oninput = update;
+
+update();
+</script>
+</body>
+</html>
