@@ -1076,7 +1076,9 @@ function renderCart() {
     : '<button class="button dark wide" data-close="basket">Continue shopping</button>';
   installImageFallbacks();
 }
-function openCart() { renderCart(); openDialog("basket"); $("cartBody").scrollTop = 0; }
+function openCart() {
+  window.location.href = "cart.html";
+}
 function newReference() {
   const date = new Date().toISOString().slice(0,10).replaceAll("-","");
   const code = typeof crypto !== "undefined" && crypto.getRandomValues
@@ -1234,12 +1236,12 @@ document.addEventListener("click", event => {
   const item = cart.find(line => line.id === id);
   switch (button.dataset.action) {
     case "open-cart": openCart(); break;
-    case "quick-order": addToCart(id); openCart(); reviewCheckout(); break;
+    case "quick-order": addToCart(id); openCart(); break;
     case "add": addToCart(id); openCart(); break;
     case "details": showDetail(id); break;
     case "favorite": toggleFavorite(id); break;
     case "detail-add": addToCart(id,$("detailQty").value); openCart(); break;
-    case "buy": addToCart(id,$("detailQty").value); openCart(); reviewCheckout(); break;
+    case "buy": addToCart(id,$("detailQty").value); openCart(); break;
     case "increase": if (item) setCartQuantity(id,item.qty+1); break;
     case "decrease": if (item) setCartQuantity(id,item.qty-1); break;
     case "remove": setCartQuantity(id,0); break;
@@ -1410,9 +1412,9 @@ body.cart-page .drawer-bottom {
 </style>
 <script>
 if (new URLSearchParams(location.search).get("view") === "checkout") {
-  openCart();
-  checkout();
+  window.location.replace("checkout.html");
 }
+
 
 document.addEventListener("click", function(event) {
   const button = event.target.closest(
