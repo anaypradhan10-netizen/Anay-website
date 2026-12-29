@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Control Center | Anay Makers Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --gold: #d4af37;
+  --light-gold: #f1d895;
+  --muted: #999;
+  --border: #d4af3728;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  width: 245px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #111;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  overflow-y: auto;
+}
+
+.brand {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 10px 0 35px;
+}
+
+.menu {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 7px;
+  transition: .2s;
+}
+
+.menu:hover, .menu.active {
+  color: var(--light-gold);
+  background: #d4af3712;
+  border-color: var(--border);
+}
+
+main {
+  margin-left: 245px;
+  padding: 35px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top right, #211b10, #080808 60%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font: 38px Georgia, serif;
+  margin: 10px 0;
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+a {
+  color: var(--light-gold);
+  text-decoration: none;
+}
+
+.notice {
+  background: #d4af370a;
+  border: 1px solid var(--border);
+  padding: 15px 20px;
+  border-radius: 12px;
+  color: #c5b98f;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 25px 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.panel, .stat {
+  background: #131313;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.stat {
+  transition: .25s;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.stat span {
+  color: #999;
+  font-size: 13px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  color: var(--light-gold);
+  margin: 12px 0;
+}
+
+.panel {
+  margin-top: 24px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.chart {
+  height: 230px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 25px;
+}
+
+.bar-group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.bar {
+  background: linear-gradient(to top, #8c661c, #f1d895);
+  border-radius: 6px 6px 0 0;
+  min-height: 5px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  min-width: 530px;
+}
+
+th, td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #292929;
+}
+
+th {
+  color: #999;
+  font-size: 12px;
+}
+
+.badge {
+  background: #d4af3715;
+  color: var(--light-gold);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.gold {
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f1d895, #b88b30);
+  color: #111;
+  font-weight: bold;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+select, input {
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.stock-input {
+  width: 80px;
+}
+
+label {
+  display: block;
+  color: #aaa;
+  margin: 16px 0 8px;
+  font-size: 13px;
+}
+
+.progress {
+  background: #292929;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+
+.progress div {
+  background: var(--gold);
+  height: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width: 1050px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .charts { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    border-right: none;
+  }
+  .navigation {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+  }
+  .menu {
+    width: auto;
+    white-space: nowrap;
+  }
+  main { margin: 0; padding: 20px; }
+  h1 { font-size: 30px; }
+  .stat { padding: 16px; }
+  .stat strong { font-size: 24px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand">ANAY<br>MAKERS LAB</div>
+  <div class="caption">STUDIO CONTROL CENTER</div>
+
+  <nav class="navigation">
+    <button class="menu active" data-page="dashboard">▦ Dashboard</button>
+    <button class="menu" data-page="orders">📦 Orders</button>
+    <button class="menu" data-page="inventory">▤ Inventory</button>
+    <button class="menu" data-page="discounts">◇ Discounts</button>
+    <button class="menu" data-page="reviews">☆ Reviews</button>
+    <button class="menu" data-page="emails">✉ Emails</button>
+    <button class="menu" data-page="analytics">↗ Analytics</button>
+    <button class="menu" data-page="settings">⚙ Settings</button>
+  </nav>
+
+  <p><a href="index.html">← Return to Store</a></p>
+</aside>
+
+<main>
+
+<header>
+  <div>
+    <p class="eyebrow">STUDIO MANAGEMENT</p>
+    <h1 id="pageTitle">Studio Overview.</h1>
+    <p class="muted">Your business control center.</p>
+  </div>
+  <a href="index.html">View Store ↗</a>
+</header>
+
+<div class="notice">
+  Interactive demonstration — all records are fictional.
+  Changes affect this preview only and reset when you reload.
+  Real business records require secure owner authentication.
+</div>
+
+<section id="dashboard" class="page">
+
+  <div class="stats">
+    <div class="stat">
+      <span>Sample revenue</span>
+      <strong>$128.00</strong>
+    </div>
+    <div class="stat">
+      <span>Sample orders</span>
+      <strong>16</strong>
+    </div>
+    <div class="stat">
+      <span>Pending sample orders</span>
+      <strong id="pending">3</strong>
+    </div>
+    <div class="stat">
+      <span>Products</span>
+      <strong>4</strong>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div class="panel">
+      <h2>Sample Sales Overview</h2>
+      <div class="chart" id="salesChart"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Example Sales Mix</h2>
+
+      <p class="muted">Phone Stand · 40%</p>
+      <div class="progress"><div style="width:40%"></div></div>
+
+      <p class="muted">Articulated Otter · 30%</p>
+      <div class="progress"><div style="width:30%"></div></div>
+
+      <p class="muted">Elephant Planter · 20%</p>
+      <div class="progress"><div style="width:20%"></div></div>
+
+      <p class="muted">Holiday Gift · 10%</p>
+      <div class="progress"><div style="width:10%"></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Sample Orders</h2>
+    <div id="recentOrders"></div>
+  </div>
+
+</section>
+
+<section id="orders" class="page" hidden>
+  <div class="panel">
+    <h2>Manage Orders</h2>
+    <p class="muted">Try changing the production status of a fictional order.</p>
+    <div id="orderTable"></div>
+  </div>
+</section>
+
+<section id="inventory" class="page" hidden>
+  <div class="panel">
+    <h2>Product Inventory</h2>
+    <p class="muted">Adjust sample stock quantities.</p>
+    <div id="inventoryTable"></div>
+  </div>
+</section>
+
+<section id="discounts" class="page" hidden>
+  <div class="panel">
+    <h2>Discount Codes</h2>
+
+    <form id="discountForm">
+      <label for="discountCode">Sample discount code</label>
+      <input id="discountCode" maxlength="20"
+        pattern="[A-Za-z0-9]+" placeholder="DEMO10" required>
+
+      <label for="discountPercent">Percentage off</label>
+      <input id="discountPercent" type="number"
+        min="1" max="100" required>
+
+      <p><button class="gold">Create Sample Discount</button></p>
+    </form>
+
+    <div id="discountList"></div>
+  </div>
+</section>
+
+<section id="reviews" class="page" hidden>
+  <div class="panel">
+    <h2>Review Moderation</h2>
+    <p class="muted">Example review — not from a real customer.</p>
+    <p style="color:#d4af37">★★★★★</p>
+    <p>"The phone stand looks great!"</p>
+
+    <button class="gold" onclick="moderate('Approved')">Approve</button>
+    <button class="gold" onclick="moderate('Rejected')">Reject</button>
+
+    <p id="reviewStatus" class="muted" aria-live="polite">
+      Status: Pending
+    </p>
+  </div>
+</section>
+
+<section id="emails" class="page" hidden>
+  <div class="panel">
+    <h2>Order Confirmation Emails</h2>
+    <p class="muted">Example email template. Nothing is sent.</p>
+    <hr style="border-color:#333">
+    <h3>Your order has been confirmed!</h3>
+    <p>Thank you for shopping with Anay Makers Lab.</p>
+    <p>Order reference: AML-DEMO-001</p>
+    <p>We will notify you when your order is ready.</p>
+    <p>— Anay Makers Lab</p>
+  </div>
+</section>
+
+<section id="analytics" class="page" hidden>
+  <div class="panel">
+    <h2>Business Analytics</h2>
+    <p class="muted">Illustrative calculations only.</p>
+    <p>Sample revenue: $128.00</p>
+    <p>Sample expenses: $38.00</p>
+    <p style="color:#e8c477;font-size:28px">
+      Sample profit: $90.00
+    </p>
+  </div>
+</section>
+
+<section id="settings" class="page" hidden>
+  <div class="panel">
+    <h2>Store Settings</h2>
+    <p>Store: Anay Makers Lab</p>
+    <p>Currency: USD</p>
+    <p>Secure owner authentication: Not connected</p>
+    <p>Live database: Not connected</p>
+    <p>Online payments: Not connected</p>
+    <p>Automatic emails: Not connected</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+const titles = {
+  dashboard: "Studio Overview.",
+  orders: "Manage Orders.",
+  inventory: "Inventory.",
+  discounts: "Discount Codes.",
+  reviews: "Customer Reviews.",
+  emails: "Order Emails.",
+  analytics: "Business Analytics.",
+  settings: "Store Settings."
+};
+
+document.querySelectorAll(".menu").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
+    document.querySelectorAll(".page").forEach(section => {
+      section.hidden = section.id !== page;
+    });
+
+    document.querySelectorAll(".menu").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    document.getElementById("pageTitle").textContent = titles[page];
+  });
+});
+
+const orders = [
+  {id:"DEMO-001", product:"Phone Stand", total:8, status:"Printing"},
+  {id:"DEMO-002", product:"Articulated Otter", total:5, status:"Requested"},
+  {id:"DEMO-003", product:"Elephant Planter", total:10, status:"Ready"}
+];
+
+const statuses = [
+  "Requested", "Confirmed", "Printing",
+  "Ready", "Completed", "Cancelled"
+];
+
+const products = [
+  {name:"Articulated Otter", price:5, stock:12},
+  {name:"Phone Stand", price:8, stock:8},
+  {name:"Holiday Gift", price:5, stock:5},
+  {name:"Dumbo Elephant Planter", price:10, stock:6}
+];
+
+const money = n => "$" + n.toFixed(2);
+
+function renderOrders() {
+  const table = editable => `
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th><th>Product</th>
+          <th>Total</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${orders.map((o,i) => `
+          <tr>
+            <td>${o.id}</td>
+            <td>${o.product}</td>
+            <td>${money(o.total)}</td>
+            <td>${editable ? `
+              <select aria-label="Status for ${o.id}"
+                onchange="changeStatus(${i},this.value)">
+                ${statuses.map(s => `
+                  <option ${s === o.status ? "selected" : ""}>
+                    ${s}
+                  </option>
+                `).join("")}
+              </select>
+            ` : `<span class="badge">${o.status}</span>`}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+    </div>`;
+
+  document.getElementById("orderTable").innerHTML = table(true);
+  document.getElementById("recentOrders").innerHTML = table(false);
+
+  document.getElementById("pending").textContent =
+    orders.filter(o =>
+      !["Completed","Cancelled"].includes(o.status)
+    ).length;
+}
+
+function changeStatus(index,status) {
+  if (!statuses.includes(status)) return;
+  orders[index].status = status;
+  renderOrders();
+}
+
+function renderInventory() {
+  document.getElementById("inventoryTable").innerHTML = `
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Price</th><th>Sample Stock</th></tr>
+      </thead>
+      <tbody>
+        ${products.map((p,i) => `
+          <tr>
+            <td>${p.name}</td>
+            <td>${money(p.price)}</td>
+            <td>
+              <input class="stock-input" type="number"
+                aria-label="Sample stock for ${p.name}"
+                min="0" max="9999" step="1"
+                value="${p.stock}"
+                onchange="changeStock(${i},this)">
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+    </div>`;
+}
+
+function changeStock(index,input) {
+  const n = Number(input.value);
+  if (input.value !== "" && Number.isInteger(n)
+      && n >= 0 && n <= 9999) {
+    products[index].stock = n;
+  }
+  input.value = products[index].stock;
+}
+
+const discounts = [];
+
+document.getElementById("discountForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const code = document.getElementById("discountCode")
+    .value.trim().toUpperCase();
+
+  const percent = Number(
+    document.getElementById("discountPercent").value
+  );
+
+  if (!/^[A-Z0-9]{1,20}$/.test(code)) return;
+  if (!Number.isInteger(percent) || percent < 1 || percent > 100) return;
+
+  if (discounts.some(d => d.code === code)) {
+    alert("That sample code already exists.");
+    return;
+  }
+
+  discounts.push({code,percent});
+  renderDiscounts();
+  e.target.reset();
+});
+
+function renderDiscounts() {
+  const list = document.getElementById("discountList");
+  list.replaceChildren();
+
+  discounts.forEach((d,i) => {
+    const row = document.createElement("p");
+    row.textContent = d.code + " — " + d.percent + "% OFF (Sample) ";
+
+    const button = document.createElement("button");
+    button.textContent = "Remove";
+    button.className = "gold";
+    button.onclick = () => {
+      discounts.splice(i,1);
+      renderDiscounts();
+    };
+
+    row.appendChild(button);
+    list.appendChild(row);
+  });
+}
+
+function moderate(status) {
+  document.getElementById("reviewStatus").textContent =
+    "Sample review status: " + status;
+}
+
+const sales = [10,15,8,25,20,35,15];
+const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+document.getElementById("salesChart").innerHTML =
+  sales.map((value,i) => `
+    <div class="bar-group">
+      <span>$${value}</span>
+      <div class="bar" style="height:${value / 35 * 80}%"></div>
+      <span>${days[i]}</span>
+    </div>
+  `).join("");
+
+renderOrders();
+renderInventory();
+</script>
+
+</body>
+</html>
