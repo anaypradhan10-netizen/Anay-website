@@ -977,6 +977,14 @@ function renderProducts() {
       <div class="product-info">
         <span class="category-name">${product.category} · Rainbow</span>
         <button class="product-name" data-action="details" data-id="${product.id}">${product.name}</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 12px;">
+  <span style="color:#e8c477;font-size:21px;letter-spacing:2px;" aria-hidden="true">
+    ☆☆☆☆☆
+  </span>
+  <span style="color:#aaa;font-size:12px;">
+    No reviews yet
+  </span>
+</div>
         <p class="description">${product.desc}</p>
         <div class="price">${money(product.price)}</div>
         <button class="button dark wide" data-action="add" data-id="${product.id}">Add to cart</button>
