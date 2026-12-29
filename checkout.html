@@ -274,7 +274,27 @@ footer {
         <span>Applicable tax</span>
         <span>Pending</span>
       </div>
+<div style="margin:22px 0;">
+  <label for="promoCode">
+    <strong>Discount or promotional code</strong>
+  </label>
 
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <input
+      id="promoCode"
+      placeholder="Enter code"
+      maxlength="20"
+      style="width:100%;min-width:0;background:#080705;color:#eec36a;border:1px solid #795b2b;border-radius:5px;padding:12px;"
+    >
+
+    <button type="button" class="gold"
+      onclick="document.getElementById('promoMessage').textContent='Discount redemption is not available yet.'">
+      Apply
+    </button>
+  </div>
+
+  <small id="promoMessage" role="status"></small>
+</div>
       <div class="cost total">
         <strong>Subtotal</strong>
         <strong id="total">$0.00</strong>
