@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Orders | Anay Makers Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #292015, #080808 65%);
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 24px 5%;
+  border-bottom: 1px solid #d4af3733;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+a {
+  color: #e8c477;
+  text-decoration: none;
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 20px;
+}
+
+.eyebrow {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font: 48px Georgia, serif;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.panel {
+  background: #121212;
+  border: 1px solid #d4af3744;
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.empty-icon {
+  font-size: 55px;
+}
+
+.gold {
+  display: inline-block;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #f4dc98, #b88b30);
+  color: #111;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.status {
+  color: #e8c477;
+  background: #d4af3715;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+}
+
+.product img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.price {
+  color: #e8c477;
+  font-size: 22px;
+  margin-left: auto;
+}
+
+.muted {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tracking {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 35px 0;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #333;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 12px;
+  border: 2px solid #444;
+  background: #151515;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.done .dot {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: black;
+}
+
+.done {
+  color: #e8c477;
+}
+
+.done:not(:last-child)::after {
+  background: #d4af37;
+}
+
+.current .dot {
+  border-color: #d4af37;
+  box-shadow: 0 0 18px #d4af3755;
+  color: #d4af37;
+}
+
+.current {
+  color: #e8c477;
+}
+
+details summary {
+  cursor: pointer;
+  color: #e8c477;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  h1 { font-size: 36px; }
+  .panel { padding: 18px; }
+  .product { gap: 12px; }
+  .product img { width: 70px; height: 70px; }
+  .step { font-size: 10px; }
+  .dot { width: 30px; height: 30px; }
+  .step:not(:last-child)::after { top: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">ANAY MAKERS LAB</a>
+  <nav>
+    <a href="index.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<main>
+
+<p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+<h1>Your Orders.</h1>
+
+<p class="subtitle">
+View your purchases and follow their journey from creation to delivery.
+</p>
+
+<section class="panel empty">
+  <div class="empty-icon">📦</div>
+  <h2>Online order history is coming soon.</h2>
+  <p class="muted">
+    Customer accounts and live tracking are not connected yet.
+    For existing orders, refer to your email conversation with our studio.
+  </p>
+  <a class="gold" href="index.html">CONTINUE SHOPPING</a>
+</section>
+
+<details class="panel">
+<summary>Preview our upcoming order tracking experience</summary>
+
+<div style="margin-top:25px">
+
+<p class="eyebrow">SAMPLE ORDER — NOT A REAL PURCHASE</p>
+
+<div class="order-header">
+  <div>
+    <strong>Order #AML-DEMO-001</strong>
+    <p class="muted">Example order</p>
+  </div>
+  <div class="status">Printing · Demo</div>
+</div>
+
+<div class="product">
+  <img src="IMG_2575.jpeg" alt="Phone Stand">
+  <div>
+    <strong>Phone Stand</strong>
+    <p class="muted">Rainbow · Quantity: 1</p>
+  </div>
+  <strong class="price">$8.00</strong>
+</div>
+
+<h3>Track your order</h3>
+
+<div class="tracking">
+
+  <div class="step done">
+    <div class="dot">✓</div>
+    Requested
+  </div>
+
+  <div class="step done">
+    <div class="dot">✓</div>
+    Confirmed
+  </div>
+
+  <div class="step current">
+    <div class="dot">3</div>
+    Printing
+  </div>
+
+  <div class="step">
+    <div class="dot">4</div>
+    Ready
+  </div>
+
+  <div class="step">
+    <div class="dot">5</div>
+    Completed
+  </div>
+
+</div>
+
+<p class="muted">
+This example shows how tracking will work once our secure order system is connected.
+</p>
+
+</div>
+</details>
+
+</main>
+
+<footer>
+© Anay Makers Lab · Ideas. Designed. Made Real.
+</footer>
+
+</body>
+</html>
