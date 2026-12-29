@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | Anay Makers Lab</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #241b0b, #050505 55%);
+  color: #efd18b;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+header {
+  padding: 24px 6%;
+  border-bottom: 1px solid #473718;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+a {
+  color: #eec36a;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+main {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 20px;
+}
+h1 {
+  font: 52px Georgia, serif;
+  margin: 15px 0;
+}
+h2 {
+  font: 28px Georgia, serif;
+}
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #d6ad59;
+}
+.panel {
+  background: linear-gradient(145deg, #171208, #090909);
+  border: 1px solid #473718;
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 25px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: 1px solid #c19446;
+  border-radius: 6px;
+  background: linear-gradient(115deg, #bf8c37, #f8d88c, #eab754);
+  color: #080603;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px #d4af3733;
+}
+.secondary {
+  background: transparent;
+  color: #efd18b;
+}
+p {
+  color: #bca778;
+  line-height: 1.7;
+}
+.notice {
+  border: 1px solid #735623;
+  padding: 16px;
+  border-radius: 8px;
+  color: #efd18b;
+  background: #151105;
+}
+[hidden] {
+  display: none !important;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9d875b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <strong>ANAY MAKERS LAB</strong>
+  </a>
+  <nav>
+    <a href="index.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">YOUR PERSONAL SPACE</div>
+  <h1>My Account.</h1>
+
+  <div class="notice">
+    Account preview — real registration and sign-in
+    are not available yet. No personal information
+    or passwords are collected.
+  </div>
+
+  <section id="welcome" class="panel">
+    <h2>Welcome to Makers Lab</h2>
+    <p>Your creations. Your orders. Your experience.</p>
+
+    <button onclick="preview('Sign-in')">
+      Preview Sign In
+    </button>
+
+    <button class="secondary"
+      onclick="preview('Registration')">
+      Preview Create Account
+    </button>
+  </section>
+
+  <section id="preview" class="panel" hidden>
+    <h2 id="previewTitle"></h2>
+    <p>Secure authentication will be connected
+       when our backend is ready.</p>
+
+    <button onclick="openDashboard()">
+      Explore Demo Dashboard
+    </button>
+
+    <button class="secondary" onclick="resetPage()">
+      Go Back
+    </button>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="panel">
+      <div class="eyebrow">DEMO CUSTOMER</div>
+      <h2>Welcome, Guest.</h2>
+      <p>Manage your Makers Lab experience.</p>
+    </div>
+
+    <div class="grid">
+      <article class="panel">
+        <h2>📦 Your Orders</h2>
+        <p>View your order history.</p>
+        <button onclick="showFeature('Orders')">
+          View Orders
+        </button>
+      </article>
+
+      <article class="panel">
+        <h2>🚚 Order Tracking</h2>
+        <p>Follow your creations from printing
+           to collection.</p>
+        <button onclick="showFeature('Tracking')">
+          Track Orders
+        </button>
+      </article>
+
+      <article class="panel">
+        <h2>♡ Wishlist</h2>
+        <p>Explore your saved favorites.</p>
+        <button onclick="location.href='cart.html'">
+          Open Cart &amp; Wishlist
+        </button>
+      </article>
+
+      <article class="panel">
+        <h2>⚙ Account Settings</h2>
+        <p>Manage your future customer profile.</p>
+        <button onclick="showFeature('Settings')">
+          View Settings
+        </button>
+      </article>
+    </div>
+
+    <div id="message" class="panel"
+         role="status" hidden></div>
+
+    <button class="secondary" onclick="resetPage()">
+      Exit Demo Account
+    </button>
+  </section>
+</main>
+
+<footer>© 2026 Anay Makers Lab</footer>
+
+<script>
+const el = id => document.getElementById(id);
+
+function preview(type) {
+  el("welcome").hidden = true;
+  el("preview").hidden = false;
+  el("previewTitle").textContent = type + " Preview";
+}
+
+function openDashboard() {
+  el("welcome").hidden = true;
+  el("preview").hidden = true;
+  el("dashboard").hidden = false;
+}
+
+function showFeature(type) {
+  const messages = {
+    Orders: "No real orders are connected to this demo.",
+    Tracking: "Live order tracking is coming soon.",
+    Settings: "Account settings require secure authentication."
+  };
+
+  el("message").textContent = messages[type];
+  el("message").hidden = false;
+}
+
+function resetPage() {
+  el("welcome").hidden = false;
+  el("preview").hidden = true;
+  el("dashboard").hidden = true;
+  el("message").hidden = true;
+}
+</script>
+
+</body>
+</html>
