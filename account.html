@@ -5,241 +5,277 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account | Anay Makers Lab</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: radial-gradient(ellipse at top, #241b0b, #050505 55%);
-  color: #efd18b;
+  background: radial-gradient(ellipse at top, #292015, #080808 65%);
+  color: #fff;
   font-family: Arial, sans-serif;
   min-height: 100vh;
 }
+
 header {
-  padding: 24px 6%;
-  border-bottom: 1px solid #473718;
+  padding: 24px 5%;
+  border-bottom: 1px solid #d4af3733;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
   flex-wrap: wrap;
-  gap: 20px;
 }
+
+.logo {
+  color: #d4af37;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
 a {
-  color: #eec36a;
+  color: #e8c477;
   text-decoration: none;
 }
+
 nav {
   display: flex;
   gap: 24px;
 }
+
 main {
-  max-width: 1100px;
-  margin: 60px auto;
-  padding: 20px;
-}
-h1 {
-  font: 52px Georgia, serif;
-  margin: 15px 0;
-}
-h2 {
-  font: 28px Georgia, serif;
-}
-.eyebrow {
-  letter-spacing: 4px;
-  font-size: 12px;
-  color: #d6ad59;
-}
-.panel {
-  background: linear-gradient(145deg, #171208, #090909);
-  border: 1px solid #473718;
-  border-radius: 16px;
-  padding: 30px;
-  margin-top: 25px;
-}
-.grid {
+  min-height: 80vh;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
+  place-items: center;
+  padding: 30px 20px;
 }
-button {
+
+.card {
   width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border: 1px solid #c19446;
-  border-radius: 6px;
-  background: linear-gradient(115deg, #bf8c37, #f8d88c, #eab754);
-  color: #080603;
-  font-weight: bold;
+  max-width: 460px;
+  padding: 35px;
+  background: #121212;
+  border: 1px solid #d4af3755;
+  border-radius: 24px;
+  box-shadow: 0 20px 80px #0009;
+}
+
+.eyebrow {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-align: center;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  text-align: center;
+  margin: 18px 0;
+}
+
+.subtitle {
+  color: #aaa;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 30px 0;
+}
+
+.tab {
+  flex: 1;
+  background: #1d1d1d;
+  color: #aaa;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 13px;
   cursor: pointer;
-  transition: .25s;
 }
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 25px #d4af3733;
+
+.tab.active {
+  color: #e8c477;
+  border-color: #d4af37;
 }
-.secondary {
-  background: transparent;
-  color: #efd18b;
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #ccc;
+  margin: 18px 0 8px;
 }
-p {
-  color: #bca778;
+
+input {
+  width: 100%;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  font-size: 15px;
+}
+
+input:disabled {
+  opacity: .65;
+}
+
+.gold {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f4dc98, #b88b30);
+  color: #111;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.gold:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.link {
+  display: block;
+  margin: 20px auto;
+  background: none;
+  border: none;
+  color: #e8c477;
+  cursor: pointer;
+}
+
+.notice {
+  margin-top: 25px;
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
   line-height: 1.7;
 }
-.notice {
-  border: 1px solid #735623;
-  padding: 16px;
-  border-radius: 8px;
-  color: #efd18b;
-  background: #151105;
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 25px;
 }
+
 [hidden] {
   display: none !important;
 }
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #9d875b;
-}
 </style>
 </head>
-
 <body>
 
 <header>
-  <a href="index.html">
-    <strong>ANAY MAKERS LAB</strong>
-  </a>
+  <a class="logo" href="index.html">ANAY MAKERS LAB</a>
   <nav>
     <a href="index.html">Shop</a>
     <a href="cart.html">Cart</a>
-    <a href="account.html">Account</a>
   </nav>
 </header>
 
 <main>
-  <div class="eyebrow">YOUR PERSONAL SPACE</div>
-  <h1>My Account.</h1>
+<section class="card">
 
-  <div class="notice">
-    Account preview — real registration and sign-in
-    are not available yet. No personal information
-    or passwords are collected.
-  </div>
+<p class="eyebrow">ANAY MAKERS LAB</p>
 
-  <section id="welcome" class="panel">
-    <h2>Welcome to Makers Lab</h2>
-    <p>Your creations. Your orders. Your experience.</p>
+<h1 id="heading">Welcome Back.</h1>
+<p class="subtitle" id="subtitle">
+Your personal space for everything you create.
+</p>
 
-    <button onclick="preview('Sign-in')">
-      Preview Sign In
-    </button>
+<div class="tabs">
+  <button class="tab active" id="loginTab"
+    onclick="showPage('login')">Sign In</button>
+  <button class="tab" id="registerTab"
+    onclick="showPage('register')">Create Account</button>
+</div>
 
-    <button class="secondary"
-      onclick="preview('Registration')">
-      Preview Create Account
-    </button>
-  </section>
+<div id="login">
+  <label for="loginEmail">Email address</label>
+  <input id="loginEmail" type="email"
+    placeholder="Email address" disabled>
 
-  <section id="preview" class="panel" hidden>
-    <h2 id="previewTitle"></h2>
-    <p>Secure authentication will be connected
-       when our backend is ready.</p>
+  <label for="loginPassword">Password</label>
+  <input id="loginPassword" type="password"
+    placeholder="Password" disabled>
 
-    <button onclick="openDashboard()">
-      Explore Demo Dashboard
-    </button>
+  <button class="gold" disabled>SIGN IN</button>
 
-    <button class="secondary" onclick="resetPage()">
-      Go Back
-    </button>
-  </section>
+  <button class="link" onclick="showPage('reset')">
+    Forgot your password?
+  </button>
+</div>
 
-  <section id="dashboard" hidden>
-    <div class="panel">
-      <div class="eyebrow">DEMO CUSTOMER</div>
-      <h2>Welcome, Guest.</h2>
-      <p>Manage your Makers Lab experience.</p>
-    </div>
+<div id="register" hidden>
+  <label for="name">Full name</label>
+  <input id="name" placeholder="Full name" disabled>
 
-    <div class="grid">
-      <article class="panel">
-        <h2>📦 Your Orders</h2>
-        <p>View your order history.</p>
-        <button onclick="showFeature('Orders')">
-          View Orders
-        </button>
-      </article>
+  <label for="registerEmail">Email address</label>
+  <input id="registerEmail" type="email"
+    placeholder="Email address" disabled>
 
-      <article class="panel">
-        <h2>🚚 Order Tracking</h2>
-        <p>Follow your creations from printing
-           to collection.</p>
-        <button onclick="showFeature('Tracking')">
-          Track Orders
-        </button>
-      </article>
+  <label for="registerPassword">Password</label>
+  <input id="registerPassword" type="password"
+    placeholder="Create password" disabled>
 
-      <article class="panel">
-        <h2>♡ Wishlist</h2>
-        <p>Explore your saved favorites.</p>
-        <button onclick="location.href='cart.html'">
-          Open Cart &amp; Wishlist
-        </button>
-      </article>
+  <button class="gold" disabled>CREATE ACCOUNT</button>
+</div>
 
-      <article class="panel">
-        <h2>⚙ Account Settings</h2>
-        <p>Manage your future customer profile.</p>
-        <button onclick="showFeature('Settings')">
-          View Settings
-        </button>
-      </article>
-    </div>
+<div id="reset" hidden>
+  <label for="resetEmail">Email address</label>
+  <input id="resetEmail" type="email"
+    placeholder="Email address" disabled>
 
-    <div id="message" class="panel"
-         role="status" hidden></div>
+  <button class="gold" disabled>SEND RESET LINK</button>
 
-    <button class="secondary" onclick="resetPage()">
-      Exit Demo Account
-    </button>
-  </section>
+  <button class="link" onclick="showPage('login')">
+    Back to sign in
+  </button>
+</div>
+
+<p class="notice">
+Customer accounts are coming soon.
+You can still shop and place orders without an account.
+</p>
+
+</section>
 </main>
 
-<footer>© 2026 Anay Makers Lab</footer>
+<footer>
+© Anay Makers Lab · Ideas. Designed. Made Real.
+</footer>
 
 <script>
-const el = id => document.getElementById(id);
+function showPage(page) {
+  ["login", "register", "reset"].forEach(id => {
+    document.getElementById(id).hidden = id !== page;
+  });
 
-function preview(type) {
-  el("welcome").hidden = true;
-  el("preview").hidden = false;
-  el("previewTitle").textContent = type + " Preview";
-}
-
-function openDashboard() {
-  el("welcome").hidden = true;
-  el("preview").hidden = true;
-  el("dashboard").hidden = false;
-}
-
-function showFeature(type) {
-  const messages = {
-    Orders: "No real orders are connected to this demo.",
-    Tracking: "Live order tracking is coming soon.",
-    Settings: "Account settings require secure authentication."
+  const titles = {
+    login: "Welcome Back.",
+    register: "Join the Lab.",
+    reset: "Reset Password."
   };
 
-  el("message").textContent = messages[type];
-  el("message").hidden = false;
-}
+  const subtitles = {
+    login: "Your personal space for everything you create.",
+    register: "Become part of the Anay Makers Lab community.",
+    reset: "Recover access to your customer account."
+  };
 
-function resetPage() {
-  el("welcome").hidden = false;
-  el("preview").hidden = true;
-  el("dashboard").hidden = true;
-  el("message").hidden = true;
+  document.getElementById("heading").textContent = titles[page];
+  document.getElementById("subtitle").textContent = subtitles[page];
+
+  document.getElementById("loginTab")
+    .classList.toggle("active", page === "login");
+
+  document.getElementById("registerTab")
+    .classList.toggle("active", page === "register");
 }
 </script>
 
