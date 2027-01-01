@@ -398,11 +398,11 @@ label {
 </section>
 
 <section id="inventory" class="page" hidden>
-  <div class="panel">
-    <h2>Product Inventory</h2>
-    <p class="muted">Adjust sample stock quantities.</p>
-    <div id="inventoryTable"></div>
-  </div>
+ <div class="panel">
+ <h2>Filament Inventory</h2>
+ <p class="muted">Manage sample filament spools, remaining material and printing costs.</p>
+ <div id="inventoryTable"></div>
+ </div>
 </section>
 
 <section id="discounts" class="page" hidden>
@@ -519,11 +519,9 @@ const statuses = [
   "Ready", "Completed", "Cancelled"
 ];
 
-const products = [
-  {name:"Articulated Otter", price:5, stock:12},
-  {name:"Phone Stand", price:8, stock:8},
-  {name:"Holiday Gift", price:5, stock:5},
-  {name:"Dumbo Elephant Planter", price:10, stock:6}
+const spools = [
+  {color:"Rainbow", material:"PLA", capacity:1000, remaining:800, cost:20},
+  {color:"Blue", material:"PLA", capacity:1000, remaining:200, cost:20}
 ];
 
 const money = n => "$" + n.toFixed(2);
