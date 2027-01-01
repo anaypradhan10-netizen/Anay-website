@@ -78,6 +78,7 @@ h1 {
   text-align: center;
   line-height: 1.6;
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .tabs {
@@ -132,6 +133,7 @@ input:disabled {
   color: #111;
   font-weight: bold;
   letter-spacing: 2px;
+  cursor: pointer;
 }
 
 .gold:disabled {
@@ -154,6 +156,12 @@ input:disabled {
   color: #aaa;
   font-size: 12px;
   line-height: 1.7;
+}
+
+.hint {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 footer {
@@ -184,63 +192,122 @@ footer {
 <p class="eyebrow">ANAY MAKERS LAB</p>
 
 <h1 id="heading">Welcome Back.</h1>
+
 <p class="subtitle" id="subtitle">
 Your personal space for everything you create.
 </p>
 
-<div class="tabs">
+<div class="tabs" id="tabs">
   <button class="tab active" id="loginTab"
     onclick="showPage('login')">Sign In</button>
+
   <button class="tab" id="registerTab"
     onclick="showPage('register')">Create Account</button>
 </div>
 
-<div id="login">
+<form id="login">
+
   <label for="loginEmail">Email address</label>
   <input id="loginEmail" type="email"
-    placeholder="Email address" disabled>
+    placeholder="Email address"
+    autocomplete="email" required>
 
   <label for="loginPassword">Password</label>
   <input id="loginPassword" type="password"
-    placeholder="Password" disabled>
+    placeholder="Password"
+    autocomplete="current-password" required>
 
-  <button class="gold" disabled>SIGN IN</button>
+  <button class="gold" id="loginButton"
+    type="submit" disabled>SIGN IN</button>
 
-  <button class="link" onclick="showPage('reset')">
+  <button class="link" type="button"
+    onclick="showPage('reset')">
     Forgot your password?
   </button>
-</div>
 
-<div id="register" hidden>
-  <label for="name">Full name</label>
-  <input id="name" placeholder="Full name" disabled>
+</form>
+
+<form id="register" hidden>
+
+  <label for="name">Name</label>
+  <input id="name"
+    placeholder="Your name"
+    autocomplete="name"
+    maxlength="80" required>
 
   <label for="registerEmail">Email address</label>
   <input id="registerEmail" type="email"
-    placeholder="Email address" disabled>
+    placeholder="Email address"
+    autocomplete="email" required>
 
   <label for="registerPassword">Password</label>
   <input id="registerPassword" type="password"
-    placeholder="Create password" disabled>
+    placeholder="Create password"
+    autocomplete="new-password"
+    minlength="15" maxlength="4096" required>
 
-  <button class="gold" disabled>CREATE ACCOUNT</button>
-</div>
+  <p class="hint">
+    Use a unique password or passphrase
+    containing at least 15 characters.
+  </p>
 
-<div id="reset" hidden>
+  <label for="confirmPassword">Confirm password</label>
+  <input id="confirmPassword" type="password"
+    placeholder="Confirm password"
+    autocomplete="new-password"
+    minlength="15" maxlength="4096" required>
+
+  <p class="hint">
+    Please review our
+    <a href="privacy.html">Privacy Policy</a>
+    and <a href="terms.html">Terms of Service</a>
+    before creating an account.
+  </p>
+
+  <button class="gold" id="registerButton"
+    type="submit" disabled>CREATE ACCOUNT</button>
+
+</form>
+
+<form id="reset" hidden>
+
   <label for="resetEmail">Email address</label>
   <input id="resetEmail" type="email"
-    placeholder="Email address" disabled>
+    placeholder="Email address"
+    autocomplete="email" required>
 
-  <button class="gold" disabled>SEND RESET LINK</button>
+  <button class="gold" id="resetButton"
+    type="submit" disabled>SEND RESET LINK</button>
 
-  <button class="link" onclick="showPage('login')">
+  <button class="link" type="button"
+    onclick="showPage('login')">
     Back to sign in
   </button>
+
+</form>
+
+<div id="dashboard" hidden>
+
+  <p class="subtitle" id="accountName"></p>
+  <p class="subtitle" id="accountEmail"></p>
+  <p class="subtitle" id="verificationStatus"></p>
+
+  <button class="gold" id="verifyEmail">
+    VERIFY EMAIL
+  </button>
+
+  <button class="link" id="refreshVerification">
+    I've verified my email
+  </button>
+
+  <button class="gold" id="logout">
+    SIGN OUT
+  </button>
+
 </div>
 
-<p class="notice">
-Customer accounts are coming soon.
-You can still shop and place orders without an account.
+<p class="notice" id="notice" role="status">
+Loading customer accounts...
 </p>
 
 </section>
@@ -251,15 +318,19 @@ You can still shop and place orders without an account.
 </footer>
 
 <script type="module">
+
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getAuth,
+  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
   sendEmailVerification,
   onAuthStateChanged,
+  updateProfile,
+  reload,
   signOut,
   inMemoryPersistence,
   setPersistence
@@ -277,13 +348,26 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
 const $ = id => document.getElementById(id);
 
-const notice = document.querySelector(".notice");
-notice.setAttribute("role", "status");
-notice.textContent = "Customer account testing only.";
+// Keep false until your parent approves registration testing.
+const REGISTRATION_ENABLED = false;
+
+function message(text, error = false) {
+  $("notice").textContent = text;
+  $("notice").style.color = error ? "#ff9999" : "#aaa";
+}
 
 window.showPage = function(page) {
+
+  if (auth.currentUser) return;
+
+  if (page === "register" && !REGISTRATION_ENABLED) {
+    message("Customer registration is coming soon.");
+    return;
+  }
+
   ["login", "register", "reset"].forEach(id => {
     $(id).hidden = id !== page;
   });
@@ -296,132 +380,348 @@ window.showPage = function(page) {
 
   const subtitles = {
     login: "Your personal space for everything you create.",
-    register: "Registration is coming soon.",
+    register: "Become part of the Anay Makers Lab community.",
     reset: "Recover access to your customer account."
   };
 
   $("heading").textContent = titles[page];
   $("subtitle").textContent = subtitles[page];
 
-  $("loginTab").classList.toggle("active", page === "login");
-  $("registerTab").classList.toggle("active", page === "register");
+  $("loginTab").classList.toggle(
+    "active", page === "login"
+  );
+
+  $("registerTab").classList.toggle(
+    "active", page === "register"
+  );
+
+  $("loginPassword").value = "";
+  $("registerPassword").value = "";
+  $("confirmPassword").value = "";
+
+  message("");
 };
 
-$("registerTab").hidden = true;
+function renderAccount(user) {
 
-const loginButton = document.querySelector("#login .gold");
-const resetButton = document.querySelector("#reset .gold");
+  $("dashboard").hidden = !user;
+  $("tabs").hidden = !!user;
 
-const dashboard = document.createElement("div");
-dashboard.hidden = true;
-dashboard.innerHTML = `
-  <p id="accountEmail" class="subtitle"></p>
-  <p id="verificationStatus" class="subtitle"></p>
-  <button class="gold" id="verifyEmail">
-    VERIFY EMAIL
-  </button>
-  <button class="gold" id="logout">
-    SIGN OUT
-  </button>
-`;
+  if (user) {
 
-notice.before(dashboard);
+    ["login", "register", "reset"].forEach(id => {
+      $(id).hidden = true;
+    });
+
+    $("heading").textContent = "My Account.";
+    $("subtitle").textContent = "Welcome to the Lab.";
+
+    $("accountName").textContent =
+      user.displayName || "";
+
+    $("accountEmail").textContent =
+      user.email || "";
+
+    $("verificationStatus").textContent =
+      user.emailVerified
+        ? "Email verified"
+        : "Email verification required";
+
+    $("verificationStatus").style.color =
+      user.emailVerified ? "#78c99a" : "#e8c477";
+
+    $("verifyEmail").hidden = user.emailVerified;
+    $("refreshVerification").hidden = user.emailVerified;
+
+  } else {
+    window.showPage("login");
+  }
+}
+
+function authError(error) {
+
+  switch (error.code) {
+
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+
+    case "auth/invalid-credential":
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+      return "Incorrect email or password.";
+
+    case "auth/weak-password":
+    case "auth/password-does-not-meet-requirements":
+      return "Use a password with at least 15 characters.";
+
+    case "auth/email-already-in-use":
+      return "Unable to create an account. Try signing in or resetting your password.";
+
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+
+    case "auth/network-request-failed":
+      return "Check your internet connection and try again.";
+
+    case "auth/operation-not-allowed":
+    case "auth/admin-restricted-operation":
+      return "This account operation is currently unavailable.";
+
+    default:
+      return "Unable to complete your request. Please try again.";
+  }
+}
+
+$("login").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  $("loginButton").disabled = true;
+  message("Signing in...");
+
+  try {
+
+    await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+
+    message("Signed in successfully.");
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  } finally {
+
+    $("loginPassword").value = "";
+    $("loginButton").disabled = false;
+
+  }
+});
+
+$("register").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  if (!REGISTRATION_ENABLED) {
+    message("Registration is currently unavailable.", true);
+    return;
+  }
+
+  const name = $("name").value.trim();
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  const confirm = $("confirmPassword").value;
+
+  if (!name) {
+    message("Please enter your name.", true);
+    return;
+  }
+
+  if (password.length < 15) {
+    message("Your password must contain at least 15 characters.", true);
+    return;
+  }
+
+  if (password !== confirm) {
+    message("Your passwords do not match.", true);
+    return;
+  }
+
+  $("registerButton").disabled = true;
+  message("Creating your account...");
+
+  let user;
+
+  try {
+
+    const credential =
+      await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+    user = credential.user;
+
+  } catch (error) {
+
+    message(authError(error), true);
+    $("registerButton").disabled = false;
+    return;
+
+  } finally {
+
+    $("registerPassword").value = "";
+    $("confirmPassword").value = "";
+
+  }
+
+  let profileSaved = true;
+
+  try {
+    await updateProfile(user, {
+      displayName: name
+    });
+  } catch {
+    profileSaved = false;
+  }
+
+  renderAccount(user);
+
+  try {
+
+    await sendEmailVerification(user);
+
+    message(
+      profileSaved
+        ? "Account created! Check your inbox to verify your email."
+        : "Account created and verification sent, but your name could not be saved."
+    );
+
+  } catch {
+
+    message(
+      "Account created. Use VERIFY EMAIL to request a verification message later.",
+      true
+    );
+
+  } finally {
+
+    $("registerButton").disabled = false;
+
+  }
+});
+
+$("reset").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  $("resetButton").disabled = true;
+
+  try {
+
+    await sendPasswordResetEmail(
+      auth,
+      $("resetEmail").value.trim()
+    );
+
+    message(
+      "If an eligible account exists, check its inbox for reset instructions."
+    );
+
+  } catch (error) {
+
+    if (
+      error.code === "auth/network-request-failed" ||
+      error.code === "auth/too-many-requests"
+    ) {
+
+      message(authError(error), true);
+
+    } else {
+
+      message(
+        "If an eligible account exists, check its inbox for reset instructions."
+      );
+
+    }
+
+  } finally {
+
+    $("resetButton").disabled = false;
+
+  }
+});
+
+$("verifyEmail").onclick = async () => {
+
+  if (!auth.currentUser) return;
+
+  $("verifyEmail").disabled = true;
+
+  try {
+
+    await sendEmailVerification(auth.currentUser);
+
+    message("Verification email sent. Check your inbox.");
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  } finally {
+
+    $("verifyEmail").disabled = false;
+
+  }
+};
+
+$("refreshVerification").onclick = async () => {
+
+  if (!auth.currentUser) return;
+
+  $("refreshVerification").disabled = true;
+
+  try {
+
+    await reload(auth.currentUser);
+
+    await auth.currentUser.getIdToken(true);
+
+    renderAccount(auth.currentUser);
+
+    message(
+      auth.currentUser.emailVerified
+        ? "Your email has been verified!"
+        : "Email verification is still pending."
+    );
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  } finally {
+
+    $("refreshVerification").disabled = false;
+
+  }
+};
+
+$("logout").onclick = async () => {
+
+  try {
+
+    await signOut(auth);
+    message("You have signed out.");
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  }
+};
 
 async function setup() {
+
   await setPersistence(auth, inMemoryPersistence);
 
-  $("loginEmail").disabled = false;
-  $("loginPassword").disabled = false;
-  $("resetEmail").disabled = false;
-  loginButton.disabled = false;
-  resetButton.disabled = false;
+  $("loginButton").disabled = false;
+  $("resetButton").disabled = false;
 
-  loginButton.onclick = async () => {
-    loginButton.disabled = true;
-    notice.textContent = "Signing in...";
+  $("registerTab").hidden = !REGISTRATION_ENABLED;
+  $("registerButton").disabled = !REGISTRATION_ENABLED;
 
-    try {
-      await signInWithEmailAndPassword(
-        auth,
-        $("loginEmail").value.trim(),
-        $("loginPassword").value
-      );
-      notice.textContent = "Signed in successfully.";
-    } catch {
-      notice.textContent =
-        "Unable to sign in. Check your credentials.";
-    } finally {
-      $("loginPassword").value = "";
-      loginButton.disabled = false;
-    }
-  };
+  onAuthStateChanged(auth, renderAccount);
 
-  resetButton.onclick = async () => {
-    resetButton.disabled = true;
+  message("");
 
-    try {
-      await sendPasswordResetEmail(
-        auth,
-        $("resetEmail").value.trim()
-      );
-    } catch {
-      // Avoid revealing whether an account exists.
-    } finally {
-      notice.textContent =
-        "If an eligible account exists, check its email for reset instructions.";
-      resetButton.disabled = false;
-    }
-  };
-
-  $("verifyEmail").onclick = async () => {
-    if (!auth.currentUser) return;
-
-    try {
-      await sendEmailVerification(auth.currentUser);
-      notice.textContent = "Verification email sent.";
-    } catch {
-      notice.textContent =
-        "Unable to send verification email. Try again later.";
-    }
-  };
-
-  $("logout").onclick = async () => {
-    try {
-      await signOut(auth);
-      notice.textContent = "You have signed out.";
-    } catch {
-      notice.textContent = "Unable to sign out. Try again.";
-    }
-  };
-
-  onAuthStateChanged(auth, user => {
-    dashboard.hidden = !user;
-    document.querySelector(".tabs").hidden = !!user;
-
-    if (user) {
-      ["login", "register", "reset"].forEach(id => {
-        $(id).hidden = true;
-      });
-
-      $("heading").textContent = "My Account.";
-      $("subtitle").textContent = "Welcome to the Lab.";
-      $("accountEmail").textContent = user.email || "";
-
-      $("verificationStatus").textContent =
-        user.emailVerified
-          ? "Email verified"
-          : "Email verification required";
-
-      $("verifyEmail").hidden = user.emailVerified;
-    } else {
-      window.showPage("login");
-    }
-  });
 }
 
 setup().catch(() => {
-  notice.textContent = "Authentication is unavailable.";
+  message("Authentication is currently unavailable.", true);
 });
+
 </script>
 
 </body>
