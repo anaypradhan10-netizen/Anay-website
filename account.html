@@ -174,6 +174,44 @@ footer {
 [hidden] {
   display: none !important;
 }
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 76px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1b1b1b;
+  border: 1px solid #473718;
+  border-radius: 7px;
+  color: #e8c477;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.password-meter {
+  height: 6px;
+  background: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.password-meter span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #d4af37;
+  transition: width .15s;
+}
+
 </style>
 </head>
 <body>
@@ -213,9 +251,22 @@ Your personal space for everything you create.
     autocomplete="email" required>
 
   <label for="loginPassword">Password</label>
-  <input id="loginPassword" type="password"
-    placeholder="Password"
-    autocomplete="current-password" required>
+
+  <div class="password-wrap">
+
+    <input id="loginPassword" type="password"
+      placeholder="Password"
+      autocomplete="current-password" required>
+
+    <button type="button"
+      class="password-toggle"
+      data-password="loginPassword"
+      aria-controls="loginPassword"
+      aria-label="Show password">
+      Show
+    </button>
+
+  </div>
 
   <button class="gold" id="loginButton"
     type="submit" disabled>SIGN IN</button>
@@ -241,21 +292,58 @@ Your personal space for everything you create.
     autocomplete="email" required>
 
   <label for="registerPassword">Password</label>
-  <input id="registerPassword" type="password"
-    placeholder="Create password"
-    autocomplete="new-password"
-    minlength="15" maxlength="4096" required>
+
+  <div class="password-wrap">
+
+    <input id="registerPassword" type="password"
+      placeholder="Create password"
+      autocomplete="new-password"
+      minlength="15" maxlength="4096" required>
+
+    <button type="button"
+      class="password-toggle"
+      data-password="registerPassword"
+      aria-controls="registerPassword"
+      aria-label="Show password">
+      Show
+    </button>
+
+  </div>
+
+  <div class="password-meter" aria-hidden="true">
+    <span id="passwordProgress"></span>
+  </div>
+
+  <p class="hint" id="passwordLength" role="status">
+    0 / 15 characters
+  </p>
 
   <p class="hint">
-    Use a unique password or passphrase
-    containing at least 15 characters.
+    Try four unrelated words, separated by spaces.
+    Use a unique passphrase or let your password
+    manager generate one.
   </p>
 
   <label for="confirmPassword">Confirm password</label>
-  <input id="confirmPassword" type="password"
-    placeholder="Confirm password"
-    autocomplete="new-password"
-    minlength="15" maxlength="4096" required>
+
+  <div class="password-wrap">
+
+    <input id="confirmPassword" type="password"
+      placeholder="Confirm password"
+      autocomplete="new-password"
+      minlength="15" maxlength="4096" required>
+
+    <button type="button"
+      class="password-toggle"
+      data-password="confirmPassword"
+      aria-controls="confirmPassword"
+      aria-label="Show confirmation password">
+      Show
+    </button>
+
+  </div>
+
+  <p class="hint" id="passwordMatch" role="status"></p>
 
   <p class="hint">
     Please review our
@@ -351,7 +439,99 @@ const auth = getAuth(app);
 
 const $ = id => document.getElementById(id);
 
-// Keep false until your parent approves registration testing.
+function updatePasswordFeedback() {
+
+  const password = $("registerPassword").value;
+  const confirm = $("confirmPassword").value;
+  const length = password.length;
+
+  const valid = length >= 15 && length <= 4096;
+
+  $("passwordProgress").style.width =
+    Math.min(length / 15 * 100, 100) + "%";
+
+  $("passwordProgress").style.background =
+    valid ? "#78c99a" : "#d4af37";
+
+  $("passwordLength").textContent =
+    valid
+      ? length + " characters — length requirement met"
+      : length + " / 15 characters";
+
+  $("passwordLength").style.color =
+    valid ? "#78c99a" : "#aaa";
+
+  $("passwordMatch").textContent =
+    !confirm
+      ? ""
+      : password === confirm
+        ? "Passwords match"
+        : "Passwords do not match";
+
+  $("passwordMatch").style.color =
+    password === confirm ? "#78c99a" : "#ff9999";
+
+}
+
+function resetPasswordVisibility() {
+
+  document.querySelectorAll(".password-toggle")
+    .forEach(button => {
+
+      $(button.dataset.password).type = "password";
+
+      button.textContent = "Show";
+
+      button.setAttribute(
+        "aria-label",
+        "Show password"
+      );
+
+    });
+
+  updatePasswordFeedback();
+
+}
+
+document.querySelectorAll(".password-toggle")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const field = $(button.dataset.password);
+
+      const reveal = field.type === "password";
+
+      field.type = reveal ? "text" : "password";
+
+      button.textContent = reveal ? "Hide" : "Show";
+
+      button.setAttribute(
+        "aria-label",
+        reveal ? "Hide password" : "Show password"
+      );
+
+    });
+
+  });
+
+["registerPassword", "confirmPassword"]
+  .forEach(id => {
+
+    $(id).addEventListener(
+      "input",
+      updatePasswordFeedback
+    );
+
+    $(id).addEventListener(
+      "change",
+      updatePasswordFeedback
+    );
+
+  });
+
+// Registration form is visible for supervised testing.
+// Firebase controls whether account creation is allowed.
 const REGISTRATION_ENABLED = true;
 
 function message(text, error = false) {
@@ -398,6 +578,8 @@ window.showPage = function(page) {
   $("loginPassword").value = "";
   $("registerPassword").value = "";
   $("confirmPassword").value = "";
+
+  resetPasswordVisibility();
 
   message("");
 };
@@ -496,6 +678,9 @@ $("login").addEventListener("submit", async event => {
   } finally {
 
     $("loginPassword").value = "";
+
+    resetPasswordVisibility();
+
     $("loginButton").disabled = false;
 
   }
@@ -555,16 +740,22 @@ $("register").addEventListener("submit", async event => {
     $("registerPassword").value = "";
     $("confirmPassword").value = "";
 
+    resetPasswordVisibility();
+
   }
 
   let profileSaved = true;
 
   try {
+
     await updateProfile(user, {
       displayName: name
     });
+
   } catch {
+
     profileSaved = false;
+
   }
 
   renderAccount(user);
