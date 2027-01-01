@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping & Pickup | Anay Makers Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #292015, #080808 65%);
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 5%;
+  border-bottom: 1px solid #d4af3744;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+a {
+  color: #e8c477;
+  text-decoration: none;
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 65px 20px;
+}
+
+.eyebrow {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+h1 {
+  font: clamp(36px, 6vw, 60px) Georgia, serif;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  line-height: 1.7;
+  margin-bottom: 45px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: linear-gradient(135deg, #18140c, #101010);
+  border: 1px solid #d4af3744;
+  border-radius: 15px;
+  padding: 30px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: #d4af37;
+  box-shadow: 0 8px 30px #d4af3715;
+}
+
+.number {
+  color: #d4af37;
+  font: 38px Georgia, serif;
+}
+
+h2 {
+  color: #e8c477;
+  font: 27px Georgia, serif;
+}
+
+p {
+  color: #bbb;
+  line-height: 1.8;
+}
+
+.section {
+  margin-top: 45px;
+}
+
+.notice {
+  padding: 22px;
+  border-left: 3px solid #d4af37;
+  background: #17130b;
+  margin-top: 30px;
+  line-height: 1.8;
+  color: #e8c477;
+}
+
+.contact {
+  text-align: center;
+  padding: 35px 20px;
+  border: 1px solid #d4af3744;
+  border-radius: 18px;
+  margin-top: 45px;
+}
+
+.gold {
+  display: inline-block;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #f4dc98, #b88b30);
+  color: #111;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  border-top: 1px solid #d4af3722;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">ANAY MAKERS LAB</a>
+  <nav>
+    <a href="index.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<main>
+
+<p class="eyebrow">FROM OUR STUDIO TO YOU</p>
+
+<h1>Shipping & Pickup.</h1>
+
+<p class="subtitle">
+Carefully created. Thoughtfully prepared.
+Discover how to receive your next creation.
+</p>
+
+<div class="grid">
+
+  <article class="card">
+    <div class="number">01</div>
+    <h2>Local Pickup</h2>
+    <p>
+      Select pickup during checkout. Our studio will
+      confirm a pickup time and approved location
+      by email once your order is ready.
+    </p>
+    <p>Cash payment is available at pickup.</p>
+  </article>
+
+  <article class="card">
+    <div class="number">02</div>
+    <h2>Local Delivery</h2>
+    <p>
+      Local delivery may be available depending on
+      your area. Delivery availability, timing and
+      any additional fees will be confirmed by email
+      before your order is finalized.
+    </p>
+  </article>
+
+  <article class="card">
+    <div class="number">03</div>
+    <h2>Shipping</h2>
+    <p>
+      Standard parcel shipping is not currently
+      offered through our online checkout.
+      Contact our studio with any special requests.
+    </p>
+  </article>
+
+</div>
+
+<section class="section">
+
+  <p class="eyebrow">THE PROCESS</p>
+  <h2>From Order to Creation.</h2>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="number">01</div>
+      <h2>Order Request</h2>
+      <p>Choose your products and send your order request by email.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">02</div>
+      <h2>Confirmation</h2>
+      <p>Our studio confirms availability, pricing and estimated production time.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">03</div>
+      <h2>Production</h2>
+      <p>Your products are prepared, inspected and packaged for fulfillment.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">04</div>
+      <h2>Ready for You</h2>
+      <p>We contact you when your order is ready for the agreed pickup or delivery.</p>
+    </article>
+
+  </div>
+
+</section>
+
+<div class="notice">
+  <strong>Important information</strong><br>
+  Production times vary by product, quantity and availability.
+  Your order is not confirmed until our studio replies.
+  No online payment is collected at checkout.
+</div>
+
+<section class="contact">
+  <p class="eyebrow">CUSTOMER SUPPORT</p>
+  <h2>Need an Order Update?</h2>
+  <p>Contact our studio with your order reference.</p>
+  <a class="gold" href="index.html#contact">CONTACT US</a>
+</section>
+
+</main>
+
+<footer>
+© 2027 Anay Makers Lab · Ideas. Designed. Made Real.
+</footer>
+
+</body>
+</html>
