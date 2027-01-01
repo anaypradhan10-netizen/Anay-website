@@ -250,10 +250,42 @@ You can still shop and place orders without an account.
 © Anay Makers Lab · Ideas. Designed. Made Real.
 </footer>
 
-<script>
-function showPage(page) {
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  onAuthStateChanged,
+  signOut,
+  inMemoryPersistence,
+  setPersistence
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFuOpCqcT1-YK2EFqaBBlzHv7AiMaFVTs",
+  authDomain: "anay-makers-lab.firebaseapp.com",
+  projectId: "anay-makers-lab",
+  storageBucket: "anay-makers-lab.firebasestorage.app",
+  messagingSenderId: "431035392409",
+  appId: "1:431035392409:web:91307d41a7086a0b3fb308"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+
+const notice = document.querySelector(".notice");
+notice.setAttribute("role", "status");
+notice.textContent = "Customer account testing only.";
+
+window.showPage = function(page) {
   ["login", "register", "reset"].forEach(id => {
-    document.getElementById(id).hidden = id !== page;
+    $(id).hidden = id !== page;
   });
 
   const titles = {
@@ -264,19 +296,132 @@ function showPage(page) {
 
   const subtitles = {
     login: "Your personal space for everything you create.",
-    register: "Become part of the Anay Makers Lab community.",
+    register: "Registration is coming soon.",
     reset: "Recover access to your customer account."
   };
 
-  document.getElementById("heading").textContent = titles[page];
-  document.getElementById("subtitle").textContent = subtitles[page];
+  $("heading").textContent = titles[page];
+  $("subtitle").textContent = subtitles[page];
 
-  document.getElementById("loginTab")
-    .classList.toggle("active", page === "login");
+  $("loginTab").classList.toggle("active", page === "login");
+  $("registerTab").classList.toggle("active", page === "register");
+};
 
-  document.getElementById("registerTab")
-    .classList.toggle("active", page === "register");
+$("registerTab").hidden = true;
+
+const loginButton = document.querySelector("#login .gold");
+const resetButton = document.querySelector("#reset .gold");
+
+const dashboard = document.createElement("div");
+dashboard.hidden = true;
+dashboard.innerHTML = `
+  <p id="accountEmail" class="subtitle"></p>
+  <p id="verificationStatus" class="subtitle"></p>
+  <button class="gold" id="verifyEmail">
+    VERIFY EMAIL
+  </button>
+  <button class="gold" id="logout">
+    SIGN OUT
+  </button>
+`;
+
+notice.before(dashboard);
+
+async function setup() {
+  await setPersistence(auth, inMemoryPersistence);
+
+  $("loginEmail").disabled = false;
+  $("loginPassword").disabled = false;
+  $("resetEmail").disabled = false;
+  loginButton.disabled = false;
+  resetButton.disabled = false;
+
+  loginButton.onclick = async () => {
+    loginButton.disabled = true;
+    notice.textContent = "Signing in...";
+
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        $("loginEmail").value.trim(),
+        $("loginPassword").value
+      );
+      notice.textContent = "Signed in successfully.";
+    } catch {
+      notice.textContent =
+        "Unable to sign in. Check your credentials.";
+    } finally {
+      $("loginPassword").value = "";
+      loginButton.disabled = false;
+    }
+  };
+
+  resetButton.onclick = async () => {
+    resetButton.disabled = true;
+
+    try {
+      await sendPasswordResetEmail(
+        auth,
+        $("resetEmail").value.trim()
+      );
+    } catch {
+      // Avoid revealing whether an account exists.
+    } finally {
+      notice.textContent =
+        "If an eligible account exists, check its email for reset instructions.";
+      resetButton.disabled = false;
+    }
+  };
+
+  $("verifyEmail").onclick = async () => {
+    if (!auth.currentUser) return;
+
+    try {
+      await sendEmailVerification(auth.currentUser);
+      notice.textContent = "Verification email sent.";
+    } catch {
+      notice.textContent =
+        "Unable to send verification email. Try again later.";
+    }
+  };
+
+  $("logout").onclick = async () => {
+    try {
+      await signOut(auth);
+      notice.textContent = "You have signed out.";
+    } catch {
+      notice.textContent = "Unable to sign out. Try again.";
+    }
+  };
+
+  onAuthStateChanged(auth, user => {
+    dashboard.hidden = !user;
+    document.querySelector(".tabs").hidden = !!user;
+
+    if (user) {
+      ["login", "register", "reset"].forEach(id => {
+        $(id).hidden = true;
+      });
+
+      $("heading").textContent = "My Account.";
+      $("subtitle").textContent = "Welcome to the Lab.";
+      $("accountEmail").textContent = user.email || "";
+
+      $("verificationStatus").textContent =
+        user.emailVerified
+          ? "Email verified"
+          : "Email verification required";
+
+      $("verifyEmail").hidden = user.emailVerified;
+    } else {
+      window.showPage("login");
+    }
+  });
 }
+
+setup().catch(() => {
+  notice.textContent = "Authentication is unavailable.";
+});
 </script>
 
 </body>
