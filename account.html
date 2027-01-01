@@ -352,7 +352,7 @@ const auth = getAuth(app);
 const $ = id => document.getElementById(id);
 
 // Keep false until your parent approves registration testing.
-const REGISTRATION_ENABLED = false;
+const REGISTRATION_ENABLED = true;
 
 function message(text, error = false) {
   $("notice").textContent = text;
