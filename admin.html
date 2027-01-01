@@ -401,7 +401,12 @@ label {
  <div class="panel">
  <h2>Filament Inventory</h2>
  <p class="muted">Manage sample filament spools, remaining material and printing costs.</p>
- <div id="inventoryTable"></div>
+ <p>
+  <button class="gold" onclick="addSpool()">
+    + Add Filament Spool
+  </button>
+</p>
+   <div id="inventoryTable"></div>
  </div>
 </section>
 
@@ -575,39 +580,97 @@ function changeStatus(index,status) {
 
 function renderInventory() {
   document.getElementById("inventoryTable").innerHTML = `
+    <div class="stats">
+      <div class="stat">
+        <span>Total Spools</span>
+        <strong>${spools.length}</strong>
+      </div>
+      <div class="stat">
+        <span>Filament Remaining</span>
+        <strong>${spools.reduce((sum,s) => sum+s.remaining,0)} g</strong>
+      </div>
+      <div class="stat">
+        <span>Material Value</span>
+        <strong>${money(spools.reduce((sum,s) =>
+          sum+s.remaining/s.capacity*s.cost,0))}</strong>
+      </div>
+      <div class="stat">
+        <span>Low Filament</span>
+        <strong>${spools.filter(s => s.remaining<=200).length}</strong>
+      </div>
+    </div>
+
     <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Product</th><th>Price</th><th>Sample Stock</th></tr>
-      </thead>
-      <tbody>
-        ${products.map((p,i) => `
+      <table>
+        <thead>
           <tr>
-            <td>${p.name}</td>
-            <td>${money(p.price)}</td>
-            <td>
-              <input class="stock-input" type="number"
-                aria-label="Sample stock for ${p.name}"
-                min="0" max="9999" step="1"
-                value="${p.stock}"
-                onchange="changeStock(${i},this)">
-            </td>
+            <th>Color</th>
+            <th>Material</th>
+            <th>Remaining (g)</th>
+            <th>Cost per Gram</th>
+            <th>Status</th>
           </tr>
-        `).join("")}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          ${spools.map((s,i) => `
+            <tr>
+              <td>${s.color}</td>
+              <td>${s.material}</td>
+              <td>
+                <input class="stock-input" type="number"
+                  min="0" max="${s.capacity}"
+                  step="1" value="${s.remaining}"
+                  onchange="changeStock(${i},this)">
+              </td>
+              <td>$${(s.cost/s.capacity).toFixed(3)}</td>
+              <td style="color:${s.remaining<=200?'#ffb347':'#78c99a'}">
+                ${s.remaining<=200?'Running Low':'Available'}
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
     </div>`;
 }
 
 function changeStock(index,input) {
   const n = Number(input.value);
-  if (input.value !== "" && Number.isInteger(n)
-      && n >= 0 && n <= 9999) {
-    products[index].stock = n;
-  }
-  input.value = products[index].stock;
-}
 
+  if (input.value !== "" &&
+      Number.isInteger(n) &&
+      n >= 0 &&
+      n <= spools[index].capacity) {
+    spools[index].remaining = n;
+  }
+
+  renderInventory();
+}
+function addSpool() {
+  const color = prompt("Filament color:");
+  if (!color || !/^[a-zA-Z0-9 -]{1,40}$/.test(color.trim())) return;
+
+  const material = prompt("Material:", "PLA");
+  if (!material || !/^[a-zA-Z0-9 -]{1,30}$/.test(material.trim())) return;
+
+  const capacity = Number(prompt("Original weight in grams:", "1000"));
+  if (!Number.isInteger(capacity) || capacity <= 0) return;
+
+  const costInput = prompt("Purchase price in dollars:", "20");
+  if (costInput === null || costInput.trim() === "") return;
+
+  const cost = Number(costInput);
+  if (!Number.isFinite(cost) || cost < 0) return;
+
+  spools.push({
+    color: color.trim(),
+    material: material.trim(),
+    capacity: capacity,
+    remaining: capacity,
+    cost: cost
+  });
+
+  renderInventory();
+}
 const discounts = [];
 
 document.getElementById("discountForm").addEventListener("submit", e => {
