@@ -106,6 +106,7 @@ h1 {
   padding: 10px 15px;
   border-radius: 30px;
   font-size: 13px;
+  align-self: flex-start;
 }
 
 .product {
@@ -136,7 +137,7 @@ h1 {
 
 .tracking {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   margin: 35px 0;
 }
 
@@ -206,14 +207,63 @@ footer {
   font-size: 12px;
 }
 
+/* Order dashboard additions */
+
+[hidden] {
+  display: none !important;
+}
+
+.order-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.info-box {
+  background: #191919;
+  border: 1px solid #333;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.info-box span {
+  display: block;
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.info-box strong {
+  color: #e8c477;
+  font-size: 16px;
+}
+
+.live-label {
+  color: #78c99a;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.cancelled {
+  color: #ff9999;
+  background: #ff555515;
+}
+
+.order-header strong {
+  overflow-wrap: anywhere;
+}
+
 @media(max-width: 600px) {
   h1 { font-size: 36px; }
   .panel { padding: 18px; }
   .product { gap: 12px; }
   .product img { width: 70px; height: 70px; }
-  .step { font-size: 10px; }
+  .step { font-size: 9px; }
   .dot { width: 30px; height: 30px; }
   .step:not(:last-child)::after { top: 14px; }
+  .order-info { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -238,83 +288,590 @@ footer {
 View your purchases and follow their journey from creation to delivery.
 </p>
 
-<section class="panel empty">
-  <div class="empty-icon">📦</div>
-  <h2>Need an update on your order?</h2>
-  <p class="muted">
-    For order updates, reply to your order confirmation email.
-Our studio will help you with your order status.
-  </p>
-  <a class="gold" href="index.html">CONTINUE SHOPPING</a>
-</section>
-
-<details class="panel" hidden>
-<summary>Preview our upcoming order tracking experience</summary>
-
-<div style="margin-top:25px">
-
-<p class="eyebrow">SAMPLE ORDER — NOT A REAL PURCHASE</p>
-
-<div class="order-header">
-  <div>
-    <strong>Order #AML-DEMO-001</strong>
-    <p class="muted">Example order</p>
-  </div>
-  <div class="status">Printing · Demo</div>
-</div>
-
-<div class="product">
-  <img src="IMG_2575.jpeg" alt="Phone Stand">
-  <div>
-    <strong>Phone Stand</strong>
-    <p class="muted">Rainbow · Quantity: 1</p>
-  </div>
-  <strong class="price">$8.00</strong>
-</div>
-
-<h3>Track your order</h3>
-
-<div class="tracking">
-
-  <div class="step done">
-    <div class="dot">✓</div>
-    Requested
-  </div>
-
-  <div class="step done">
-    <div class="dot">✓</div>
-    Confirmed
-  </div>
-
-  <div class="step current">
-    <div class="dot">3</div>
-    Printing
-  </div>
-
-  <div class="step">
-    <div class="dot">4</div>
-    Ready
-  </div>
-
-  <div class="step">
-    <div class="dot">5</div>
-    Completed
-  </div>
-
-</div>
-
-<p class="muted">
-This example shows how tracking will work once our secure order system is connected.
+<p class="live-label" id="liveLabel" hidden>
+  ● LIVE ORDER TRACKING
 </p>
 
-</div>
-</details>
+<section class="panel empty" id="messagePanel">
+
+  <div class="empty-icon" id="messageIcon">📦</div>
+
+  <h2 id="messageTitle">
+    Need an update on your order?
+  </h2>
+
+  <p class="muted" id="messageText">
+    For order updates, reply to your order confirmation email.
+    Our studio will help you with your order status.
+  </p>
+
+  <a class="gold" id="messageButton" href="index.html">
+    CONTINUE SHOPPING
+  </a>
+
+</section>
+
+<div id="ordersList"></div>
 
 </main>
 
 <footer>
 © Anay Makers Lab · Ideas. Designed. Made Real.
 </footer>
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  query,
+  where,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFuOpCqcT1-YK2EFqaBBlzHv7AiMaFVTs",
+  authDomain: "anay-makers-lab.firebaseapp.com",
+  projectId: "anay-makers-lab",
+  storageBucket: "anay-makers-lab.firebasestorage.app",
+  messagingSenderId: "431035392409",
+  appId: "1:431035392409:web:91307d41a7086a0b3fb308"
+};
+
+/*
+  Keep disabled until security rules,
+  authentication persistence and email
+  verification have been tested.
+*/
+
+const ORDERS_ENABLED = false;
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let unsubscribeOrders = null;
+let generation = 0;
+
+const stages = [
+  "Requested",
+  "Confirmed",
+  "Printing",
+  "Quality Check",
+  "Ready",
+  "Completed"
+];
+
+const productImages = {
+  "Phone Stand": "IMG_2575.jpeg",
+  "Articulated Otter": "Photoroom_20261124_132825.JPG",
+  "Dumbo Elephant Planter": "Photoroom_20261124_131804.JPG"
+};
+
+/* SAFE ELEMENT CREATION */
+
+function element(tag, className, text) {
+
+  const node = document.createElement(tag);
+
+  if (className) {
+    node.className = className;
+  }
+
+  if (text !== undefined) {
+    node.textContent = String(text);
+  }
+
+  return node;
+
+}
+
+/* MESSAGE PANEL */
+
+function showMessage(
+  icon,
+  title,
+  text,
+  buttonText,
+  buttonLink
+) {
+
+  $("messagePanel").hidden = false;
+  $("liveLabel").hidden = true;
+
+  $("messageIcon").textContent = icon;
+  $("messageTitle").textContent = title;
+  $("messageText").textContent = text;
+
+  $("messageButton").textContent = buttonText;
+  $("messageButton").href = buttonLink;
+
+  $("ordersList").replaceChildren();
+
+}
+
+/* MONEY FORMATTING */
+
+function formatMoney(amount, currency) {
+
+  if (
+    typeof amount !== "number" ||
+    !Number.isFinite(amount) ||
+    amount < 0 ||
+    currency !== "USD"
+  ) {
+    return "Total pending";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(amount);
+
+}
+
+/* TRACKING TIMELINE */
+
+function createTracking(status) {
+
+  const tracking = element("div", "tracking");
+
+  const currentIndex = stages.indexOf(status);
+
+  stages.forEach((stage, index) => {
+
+    const step = element("div", "step");
+
+    let marker = index + 1;
+
+    if (
+      currentIndex >= 0 &&
+      (index < currentIndex ||
+      status === "Completed")
+    ) {
+
+      step.classList.add("done");
+      marker = "✓";
+
+    } else if (index === currentIndex) {
+
+      step.classList.add("current");
+      step.setAttribute("aria-current", "step");
+
+    }
+
+    const dot = element("div", "dot", marker);
+
+    step.append(
+      dot,
+      element("span", "", stage)
+    );
+
+    tracking.appendChild(step);
+
+  });
+
+  return tracking;
+
+}
+
+/* ORDER INFORMATION BOX */
+
+function createInfoBox(label, value) {
+
+  const box = element("div", "info-box");
+
+  box.append(
+    element("span", "", label),
+    element("strong", "", value)
+  );
+
+  return box;
+
+}
+
+/* CREATE ORDER CARD */
+
+function createOrderCard(order, documentId) {
+
+  const panel = element("section", "panel");
+
+  const validStatuses = [
+    ...stages,
+    "Cancelled"
+  ];
+
+  const status = validStatuses.includes(order.status)
+    ? order.status
+    : "Status pending";
+
+  const productName =
+    typeof order.productName === "string"
+    ? order.productName
+    : "Product";
+
+  const quantity =
+    Number.isSafeInteger(order.quantity) &&
+    order.quantity > 0
+    ? order.quantity
+    : "Pending";
+
+  /* ORDER HEADER */
+
+  const header = element("div", "order-header");
+
+  const heading = element("div");
+
+  heading.append(
+    element(
+      "strong",
+      "",
+      "Order #" + (order.orderId || documentId)
+    ),
+    element("p", "muted", "Anay Makers Lab")
+  );
+
+  const statusBadge = element(
+    "div",
+    "status",
+    status
+  );
+
+  if (status === "Cancelled") {
+    statusBadge.classList.add("cancelled");
+  }
+
+  header.append(heading, statusBadge);
+
+  panel.appendChild(header);
+
+  /* PRODUCT */
+
+  const product = element("div", "product");
+
+  const imagePath = Object.hasOwn(
+    productImages,
+    productName
+  ) ? productImages[productName] : null;
+
+  if (imagePath) {
+
+    const image = document.createElement("img");
+
+    image.src = imagePath;
+    image.alt = productName;
+    image.loading = "lazy";
+
+    image.addEventListener("error", () => {
+      image.remove();
+    });
+
+    product.appendChild(image);
+
+  }
+
+  const productDetails = element("div");
+
+  productDetails.append(
+    element("strong", "", productName),
+    element("p", "muted", "Quantity: " + quantity)
+  );
+
+  const price = element(
+    "strong",
+    "price",
+    formatMoney(order.total, order.currency)
+  );
+
+  product.append(productDetails, price);
+
+  panel.appendChild(product);
+
+  /* TRACKING */
+
+  panel.appendChild(
+    element("h3", "", "Track your order")
+  );
+
+  if (status === "Cancelled") {
+
+    panel.appendChild(
+      element(
+        "p",
+        "muted",
+        "This order has been cancelled."
+      )
+    );
+
+  } else {
+
+    panel.appendChild(createTracking(status));
+
+  }
+
+  /* PAYMENT AND FULFILLMENT */
+
+  const info = element("div", "order-info");
+
+  const paymentStatus = [
+    "Paid",
+    "Unpaid",
+    "Refunded"
+  ].includes(order.paymentStatus)
+    ? order.paymentStatus
+    : "Pending";
+
+  const fulfillment = [
+    "Pickup",
+    "Delivery"
+  ].includes(order.fulfillment)
+    ? order.fulfillment
+    : "To be confirmed";
+
+  info.append(
+    createInfoBox(
+      "PAYMENT STATUS",
+      paymentStatus
+    ),
+    createInfoBox(
+      "FULFILLMENT",
+      fulfillment
+    )
+  );
+
+  panel.appendChild(info);
+
+  panel.appendChild(
+    element(
+      "p",
+      "muted",
+      "For questions about this order, reply to your order confirmation email."
+    )
+  );
+
+  return panel;
+
+}
+
+/* STOP EXISTING ORDER LISTENER */
+
+function stopOrders() {
+
+  generation++;
+
+  if (unsubscribeOrders) {
+
+    unsubscribeOrders();
+    unsubscribeOrders = null;
+
+  }
+
+  $("ordersList").replaceChildren();
+  $("liveLabel").hidden = true;
+
+}
+
+/* LOAD CUSTOMER ORDERS */
+
+function loadOrders(user) {
+
+  stopOrders();
+
+  const currentGeneration = generation;
+
+  showMessage(
+    "📦",
+    "Loading your orders...",
+    "Connecting to your personal order history.",
+    "CONTINUE SHOPPING",
+    "index.html"
+  );
+
+  const ordersQuery = query(
+    collection(db, "orders"),
+    where("customerId", "==", user.uid),
+    where("isTest", "==", false)
+  );
+
+  unsubscribeOrders = onSnapshot(
+
+    ordersQuery,
+
+    { includeMetadataChanges: true },
+
+    snapshot => {
+
+      if (
+        generation !== currentGeneration ||
+        auth.currentUser?.uid !== user.uid ||
+        !auth.currentUser?.emailVerified
+      ) {
+        return;
+      }
+
+      if (snapshot.metadata.fromCache) {
+
+        showMessage(
+          "📦",
+          "Connecting...",
+          "Waiting for a secure connection to your orders.",
+          "CONTINUE SHOPPING",
+          "index.html"
+        );
+
+        return;
+
+      }
+
+      $("ordersList").replaceChildren();
+
+      if (snapshot.empty) {
+
+        showMessage(
+          "📦",
+          "No orders yet.",
+          "Your confirmed orders will appear here.",
+          "EXPLORE PRODUCTS",
+          "index.html"
+        );
+
+        return;
+
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      snapshot.forEach(documentSnapshot => {
+
+        const order = documentSnapshot.data();
+
+        if (
+          order.customerId !== user.uid ||
+          order.isTest !== false
+        ) {
+          return;
+        }
+
+        fragment.appendChild(
+          createOrderCard(
+            order,
+            documentSnapshot.id
+          )
+        );
+
+      });
+
+      if (!fragment.childNodes.length) {
+
+        showMessage(
+          "📦",
+          "No orders yet.",
+          "Your orders will appear here.",
+          "EXPLORE PRODUCTS",
+          "index.html"
+        );
+
+        return;
+
+      }
+
+      $("messagePanel").hidden = true;
+      $("liveLabel").hidden = false;
+
+      $("ordersList").appendChild(fragment);
+
+    },
+
+    error => {
+
+      if (generation !== currentGeneration) {
+        return;
+      }
+
+      console.error("Order loading failed:", error.code);
+
+      showMessage(
+        "🔒",
+        "Orders temporarily unavailable.",
+        "Your order history could not be loaded. Please try again later or reply to your order confirmation email.",
+        "MY ACCOUNT",
+        "account.html"
+      );
+
+    }
+
+  );
+
+}
+
+/* AUTHENTICATION CHECK */
+
+if (ORDERS_ENABLED) {
+
+  onAuthStateChanged(auth, user => {
+
+    stopOrders();
+
+    if (!user) {
+
+      showMessage(
+        "🔒",
+        "Sign in to view your orders.",
+        "Access your personal order history through your Anay Makers Lab account.",
+        "SIGN IN",
+        "account.html"
+      );
+
+      return;
+
+    }
+
+    if (!user.emailVerified) {
+
+      showMessage(
+        "✉️",
+        "Verify your email.",
+        "Please verify your email address before accessing your order history.",
+        "MY ACCOUNT",
+        "account.html"
+      );
+
+      return;
+
+    }
+
+    loadOrders(user);
+
+  });
+
+} else {
+
+  showMessage(
+    "📦",
+    "Need an update on your order?",
+    "For order updates, reply to your order confirmation email. Our studio will help you with your order status.",
+    "CONTINUE SHOPPING",
+    "index.html"
+  );
+
+}
+
+window.addEventListener("pagehide", stopOrders);
+
+</script>
 
 </body>
 </html>
