@@ -211,7 +211,53 @@ footer {
   background: #d4af37;
   transition: width .15s;
 }
+.google-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  background: #fff;
+  color: #202124;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
+.google-button:hover {
+  background: #f1f3f4;
+}
+
+.google-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.google-logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #4285f4;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #473718;
+}
 </style>
 </head>
 <body>
@@ -244,7 +290,15 @@ Your personal space for everything you create.
 </div>
 
 <form id="login">
+<button type="button" id="googleLogin"
+  class="google-button" disabled>
+  <span class="google-logo" aria-hidden="true">G</span>
+  Continue with Google
+</button>
 
+<div class="login-divider">
+  <span>or sign in with email</span>
+</div>
   <label for="loginEmail">Email address</label>
   <input id="loginEmail" type="email"
     placeholder="Email address"
@@ -415,8 +469,10 @@ import { initializeApp } from
 
 import {
   getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
   sendPasswordResetEmail,
   sendEmailVerification,
   onAuthStateChanged,
@@ -900,12 +956,43 @@ $("logout").onclick = async () => {
 
   }
 };
+const GOOGLE_LOGIN_ENABLED = false;
 
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
+
+$("googleLogin").onclick = async () => {
+
+  if (!GOOGLE_LOGIN_ENABLED) return;
+
+  $("googleLogin").disabled = true;
+  message("Connecting to Google...");
+
+  try {
+
+    await signInWithPopup(auth, googleProvider);
+
+    message("Signed in successfully.");
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  } finally {
+
+    $("googleLogin").disabled = !GOOGLE_LOGIN_ENABLED;
+
+  }
+};
 async function setup() {
 
   await setPersistence(auth, browserSessionPersistence);
 
   $("loginButton").disabled = false;
+  $("googleLogin").disabled = !GOOGLE_LOGIN_ENABLED;
   $("resetButton").disabled = false;
 
   $("registerTab").hidden = !REGISTRATION_ENABLED;
