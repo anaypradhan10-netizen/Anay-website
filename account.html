@@ -387,7 +387,10 @@ Your personal space for everything you create.
   <button class="link" id="refreshVerification">
     I've verified my email
   </button>
-
+<button class="gold" id="viewOrders"
+  type="button" hidden>
+  VIEW MY ORDERS
+</button>
   <button class="gold" id="logout">
     SIGN OUT
   </button>
@@ -420,7 +423,8 @@ import {
   updateProfile,
   reload,
   signOut,
-  inMemoryPersistence,
+  browserSessionPersistence
+,
   setPersistence
 } from
   "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -532,7 +536,7 @@ document.querySelectorAll(".password-toggle")
 
 // Registration form is visible for supervised testing.
 // Firebase controls whether account creation is allowed.
-const REGISTRATION_ENABLED = true;
+const REGISTRATION_ENABLED = false;
 
 function message(text, error = false) {
   $("notice").textContent = text;
@@ -613,7 +617,7 @@ function renderAccount(user) {
       user.emailVerified ? "#78c99a" : "#e8c477";
 
     $("verifyEmail").hidden = user.emailVerified;
-    $("refreshVerification").hidden = user.emailVerified;
+    $("viewOrders").hidden = !user.emailVerified;
 
   } else {
     window.showPage("login");
@@ -878,7 +882,11 @@ $("refreshVerification").onclick = async () => {
 
   }
 };
-
+$("viewOrders").onclick = () => {
+  if (auth.currentUser?.emailVerified) {
+    window.location.href = "orders.html";
+  }
+};
 $("logout").onclick = async () => {
 
   try {
@@ -895,7 +903,7 @@ $("logout").onclick = async () => {
 
 async function setup() {
 
-  await setPersistence(auth, inMemoryPersistence);
+  await setPersistence(auth, browserSessionPersistence);
 
   $("loginButton").disabled = false;
   $("resetButton").disabled = false;
