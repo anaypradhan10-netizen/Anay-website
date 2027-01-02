@@ -450,6 +450,20 @@ Your personal space for everything you create.
   type="button" hidden>
   VIEW MY ORDERS
 </button>
+  <button class="google-button"
+  id="connectGoogle"
+  type="button"
+  hidden disabled>
+
+  <img
+    src="https://developers.google.com/identity/images/g-logo.png"
+    width="20"
+    height="20"
+    alt=""
+  >
+
+  Connect Google Account
+</button>
   <button class="gold" id="logout">
     SIGN OUT
   </button>
@@ -476,6 +490,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+linkWithPopup,
 createUserWithEmailAndPassword,
 signInWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -679,7 +694,17 @@ function renderAccount(user) {
 
     $("verifyEmail").hidden = user.emailVerified;
     $("viewOrders").hidden = !user.emailVerified;
+const hasGoogle = user.providerData.some(
+  provider => provider.providerId === "google.com"
+);
 
+$("connectGoogle").hidden =
+  !GOOGLE_LINKING_ENABLED ||
+  !user.emailVerified ||
+  hasGoogle;
+
+$("connectGoogle").disabled =
+  $("connectGoogle").hidden;
   } else {
     window.showPage("login");
   }
@@ -962,7 +987,7 @@ $("logout").onclick = async () => {
   }
 };
 const GOOGLE_LOGIN_ENABLED = false;
-
+const GOOGLE_LOGIN_ENABLED = false;
 const googleProvider = new GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
@@ -992,7 +1017,35 @@ $("googleLogin").onclick = async () => {
 
   }
 };
-async function setup() {
+$("connectGoogle").onclick = async () => {
+
+  const user = auth.currentUser;
+
+  if (!GOOGLE_LINKING_ENABLED || !user?.emailVerified) {
+    return;
+  }
+
+  $("connectGoogle").disabled = true;
+
+  try {
+
+    await linkWithPopup(user, googleProvider);
+
+    renderAccount(auth.currentUser);
+
+    message("Google account connected successfully.");
+
+  } catch (error) {
+
+    message(authError(error), true);
+
+  } finally {
+
+    $("connectGoogle").disabled = !GOOGLE_LINKING_ENABLED;
+
+  }
+};
+  async function setup() {
 
   await setPersistence(auth, browserSessionPersistence);
 
